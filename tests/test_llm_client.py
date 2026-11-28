@@ -326,6 +326,12 @@ def test_openai_compatible_json_schema_fallback_to_json_object(tmp_path: Path) -
     assert res == SampleSchema(item="fb", qty=7)
     assert len(seen_bodies) == 2
 
+    # Second distinct call (cache miss) must go straight to json_object in 1 HTTP request
+    res2 = client.generate_json("Be concise.", "Pick another item.", SampleSchema)
+    assert res2 == SampleSchema(item="fb", qty=7)
+    assert len(seen_bodies) == 3
+    assert seen_bodies[2]["response_format"] == {"type": "json_object"}
+
 
 def test_load_settings_defaults(tmp_path: Path) -> None:
     cfg = load_settings(config_path=Path("config/settings.yaml"), env_path=None)

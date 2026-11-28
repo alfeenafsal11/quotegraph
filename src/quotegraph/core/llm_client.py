@@ -61,6 +61,7 @@ class LLMClient:
             timeout=settings.llm.timeout_seconds,
             transport=transport,
         )
+        self._json_schema_unsupported: set[tuple[str, str]] = set()
 
     def close(self) -> None:
         """Close the underlying HTTP client."""
@@ -346,31 +347,13 @@ class LLMClient:
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key.get_secret_value()}",
         }
-        body: dict[str, Any] = {
-            "model": self.settings.env.llm_model,
-            "messages": messages,
-            "temperature": temperature,
-        }
-        if json_schema is not None:
-            body["response_format"] = {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": "response",
-                    "strict": True,
-                    "schema": json_schema,
-                },
-            }
+        provider_model = (
+            self.settings.env.llm_provider,
+            self.settings.env.llm_model,
+        )
 
-        resp = self._http.post(url, headers=headers, json=body)
-        if (
-            json_schema is not None
-            and resp.status_code in {400, 422}
-        ):
-            self._logger.info(
-                "json_schema rejected (HTTP %d); falling back to json_object",
-                resp.status_code,
-            )
-            fallback_messages = [dict(m) for m in messages]
+        def _prepare_json_object_body(base_msgs: list[dict[str, str]]) -> dict[str, Any]:
+            fallback_messages = [dict(m) for m in base_msgs]
             has_json_word = any(
                 "json" in m["content"].lower() for m in fallback_messages
             )
@@ -381,9 +364,43 @@ class LLMClient:
                     fallback_messages.insert(
                         0, {"role": "system", "content": "Respond in JSON."}
                     )
-            body["messages"] = fallback_messages
-            body["response_format"] = {"type": "json_object"}
+            return {
+                "model": self.settings.env.llm_model,
+                "messages": fallback_messages,
+                "temperature": temperature,
+                "response_format": {"type": "json_object"},
+            }
+
+        if json_schema is not None and provider_model in self._json_schema_unsupported:
+            resp = self._http.post(
+                url, headers=headers, json=_prepare_json_object_body(messages)
+            )
+        else:
+            body: dict[str, Any] = {
+                "model": self.settings.env.llm_model,
+                "messages": messages,
+                "temperature": temperature,
+            }
+            if json_schema is not None:
+                body["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "response",
+                        "strict": True,
+                        "schema": json_schema,
+                    },
+                }
+
             resp = self._http.post(url, headers=headers, json=body)
+            if json_schema is not None and resp.status_code in {400, 422}:
+                self._logger.info(
+                    "json_schema rejected (HTTP %d); falling back to json_object",
+                    resp.status_code,
+                )
+                self._json_schema_unsupported.add(provider_model)
+                resp = self._http.post(
+                    url, headers=headers, json=_prepare_json_object_body(messages)
+                )
 
         resp.raise_for_status()
         data = resp.json()
