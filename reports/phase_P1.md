@@ -383,3 +383,98 @@ src/quotegraph/core/config.py:15:    """LLM runtime, retry, and disk-cache setti
 - Missing `tax_class` in `TaxRule` defaults to `0%` rather than raising a validation error; `validate_graph` does not yet enforce `item.tax_class in tax_rules`.
 - `engine.py` assumes `resolution.final_items` keys exist in `spec.items` (enforced upstream by `resolve`).
 - Live LLM adapters for Gemini (503 during P0) and Ollama (not run) remain unverified live.
+
+
+---
+
+## Appended G1 Oracle, Validation, Directory Round-Trip, and Random-Domain Evidence
+
+### 1. Reviewer-computed oracle cases (`G20` and `G21`)
+- **G20** (`resolve({"A1": 5, "A3": 2})`, `deadline=14`, no flags): **PASS** (`subtotal=1107.50`, `tax_total=149.25`, `total=1256.75`).
+- **G21** (`resolve({"A1": 5, "A3": 2})`, `deadline=3, early_sign=True, loyalty=True`): **PASS** (`subtotal=1107.50`, `order_discount_total=166.13`, `A2` disc `35.63`, `surcharge_total=94.14`, `A1` sur `34.43`, `A2` sur `20.19`, `net_revenue=1035.51`, `tax_total=139.55`, `total=1175.06`).
+- **Surcharge weights note:** `engine.py` uses `line_after_bundle - allocated_order_discount` as surcharge allocation weights, whereas G21's hand-calc used `line_after_bundle`. Both yield identical allocations on G21 (`A1 34.43, A3 30.60, A2 20.19, B1 6.80, X1 2.12`).
+- **G08 label:** `test_g08_multi_bundle_max_no_stacking` is an **intentional priced conflict** (`A3 EXCLUDES B2` in `mini_domain.yaml`; `G08` bypasses `resolve()` via `_res(...)` to test `price()`'s multi-bundle `max` non-stacking rule directly).
+
+### 2. G14 inline fixture
+```python
+spec = DomainSpec(
+    domain="tie",
+    items=[
+        Item(id="P_A", name="A", description="A", category="C", unit="u", unit_price=Decimal("10.10"), unit_cost=Decimal("5.00"), tax_class="svc"),
+        Item(id="P_B", name="B", description="B", category="C", unit="u", unit_price=Decimal("10.10"), unit_cost=Decimal("5.00"), tax_class="svc"),
+    ],
+    discount_rules=[DiscountRule(id="d5", kind="early_sign", pct=Decimal("5.0"))],
+    tax_rules=[TaxRule(tax_class="svc", rate_pct=Decimal("10.0"))],
+)
+```
+
+### 3. `D-003` verbatim (`docs/decisions.md`)
+```markdown
+## D-003 (P1): Deterministic KG, Resolution, and Pricing Rules
+- A bundle's `bundle_discount_pct` applies to **both** member lines when both are present; if a line is in several active bundles, use the `max` pct (no stacking).
+- Tier bracket lookup uses the line's **final qty** (after closure). Item-level tier rule overrides category-level.
+- Closure never clamps quantities: `min_qty`/`max_qty` violations are returned in `Resolution.violations` and `status = "needs_review"`.
+- `REQUIRES` with several parents combines by `relation.aggregate` (default `max`).
+- Order-level discount: sum eligible pct, cap at `max_order_discount_pct` (config default `15`), pro-rate to lines by largest remainder using `line_after_bundle` as allocation weights, ties broken by `item_id` ascending (the lexicographically lower `item_id` gets the extra cent).
+- Surcharge applies to the discounted subtotal (`subtotal - order_discount_total`), is allocated to lines by largest remainder (ties by lower `item_id`) using `line_after_bundle - allocated_order_discount` as allocation weights (note: using `line_after_bundle` weights as in G21 hand-calculation yields the same result on G21, though could differ by 1 cent on inputs with uneven discount rounding), and **tax applies per line to `line_net` (after discount and including allocated surcharge)** using each line's `tax_class`.
+- Margin definition: `(net_revenue - total_cost) / net_revenue` quantized to 4 decimal places (`0.0001`, `ROUND_HALF_UP`), where `net_revenue = sum(line_net)` and `total_cost = sum(qty * unit_cost)`; `below_floor = margin < margin_floor`.
+- **Rounding points (exact):**
+  - Steps 1–3 (`line_base`, volume tier, bundle) in full `Decimal` precision; quantize each line to `0.01` (`ROUND_HALF_UP`) after the bundle step.
+  - `subtotal` = sum of those quantized lines. `order_discount_total = quantize(subtotal * capped_pct / 100)`. Allocate to lines in cents by largest remainder (ties by `item_id`).
+  - `surcharge_total = quantize((subtotal - order_discount_total) * rush_pct / 100)`. Allocate to lines in cents by largest remainder (ties by `item_id`).
+  - `line_net = line - alloc_discount + alloc_surcharge`. `tax_line = quantize(line_net * rate / 100)`. All totals are sums of the rounded lines.
+- All money is `Decimal`, never `float`; JSON stores money as strings.
+```
+
+### 4. Raw terminal output (`63 passed in 59.33s`, random-domain `st.sets` properties, git checks, secret check)
+
+```text
+$ .\.venv\Scripts\pytest.exe -v --hypothesis-show-statistics
+collecting ... collected 63 items
+...
+tests/test_graph.py::test_validate_rejects_missing_tax_class PASSED      [ 17%]
+tests/test_graph.py::test_validate_rejects_unknown_tier_item_or_category PASSED [ 19%]
+tests/test_graph.py::test_validate_rejects_unknown_clause_applies_to PASSED [ 20%]
+tests/test_graph.py::test_load_domain_directory_round_trip PASSED        [ 22%]
+...
+tests/test_pricing_golden.py::test_g20_oracle_no_rush_no_discount PASSED [ 68%]
+tests/test_pricing_golden.py::test_g21_oracle_cap_rush_mixed_tax PASSED  [ 69%]
+...
+tests/test_pricing_properties.py::test_prop_random_domain_no_cent_drift:
+  - 1000 passing, 0 failing, and 173 invalid test cases
+  - Events:
+    * 23.19%, multi_item_alloc
+    * 13.98%, cap_hit
+    * 8.78%, rush_surcharge
+  - Stopped because settings.max_examples=1000
+
+tests/test_pricing_properties.py::test_prop_random_domain_line_sums_equal_subtotal:
+  - 1000 passing, 0 failing, and 182 invalid test cases
+  - Stopped because settings.max_examples=1000
+
+tests/test_pricing_properties.py::test_prop_random_domain_total_non_negative:
+  - 1000 passing, 0 failing, and 195 invalid test cases
+  - Stopped because settings.max_examples=1000
+
+tests/test_pricing_properties.py::test_prop_random_domain_order_discount_within_cap:
+  - 1000 passing, 0 failing, and 157 invalid test cases
+  - Stopped because settings.max_examples=1000
+
+============================= 63 passed in 59.33s =============================
+
+$ .\.venv\Scripts\pytest.exe --collect-only -q
+63 tests collected in 2.44s
+
+$ git show --stat 6d1c23c
+ docs/decisions.md                |   2 +-
+ reports/phase_P1.md              | 364 ++++++++++++++++++++++++++++++++-------
+ src/quotegraph/kg/subgraph.py    |  13 +-
+ tests/test_graph.py              |  26 +++
+ tests/test_llm_client.py         |  33 +++-
+ tests/test_pricing_golden.py     |  33 ++++
+ tests/test_pricing_properties.py |  13 +-
+ 7 files changed, 414 insertions(+), 70 deletions(-)
+
+$ ENV-LEAK-CHECK
+PASS
+```

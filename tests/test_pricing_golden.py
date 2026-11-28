@@ -85,6 +85,7 @@ def test_g07_incomplete_bundle_no_discount() -> None:
 
 
 def test_g08_multi_bundle_max_no_stacking() -> None:
+    # Intentional priced conflict (A3 EXCLUDES B2): bypasses resolve() to test price() multi-bundle max rule
     # A1(1) + A3(2) + B2(1):
     # A1 in (A1,A3 @ 10%) and (A1,B2 @ 5%) -> max(10%, 5%) = 10% -> 90.00, tax 9.00
     # A3 in (A1,A3 @ 10%) -> 360.00, tax 72.00
@@ -236,6 +237,45 @@ def test_g18_rush_boundary_deadline_7_no_rush() -> None:
     assert q.total == Decimal("110.00")
 
 
+def test_g20_oracle_no_rush_no_discount() -> None:
+    # Reviewer-computed oracle: resolve({A1:5, A3:2}) -> A1:5, A3:2, A2:5, B1:2, X1:1
+    # A1 500 -> 450 (item tier 10%) -> 405.00 (bundle A1-A3 10%, multiplicative)
+    # A3 400 -> 360.00 (bundle); A2 250 -> 237.50 (category tier 5%); B1 80.00; X1 25.00
+    # subtotal 1107.50; tax A1 40.50, A3 72.00, A2 23.75, B1 8.00, X1 5.00 = 149.25; TOTAL 1256.75
+    spec = load_domain(MINI_PATH)
+    res = resolve({"A1": 5, "A3": 2}, build_graph(spec))
+    assert res.final_items == {"A1": 5, "A2": 5, "A3": 2, "B1": 2, "X1": 1}
+    assert res.conflicts == []
+    assert res.status == "ready"
+    q = price(res, OrderContext(segment="smb", deadline_days=14), spec)
+    assert q.subtotal == Decimal("1107.50")
+    assert q.tax_total == Decimal("149.25")
+    assert q.total == Decimal("1256.75")
+
+
+def test_g21_oracle_cap_rush_mixed_tax() -> None:
+    # Reviewer-computed oracle: resolve({A1:5, A3:2}), deadline=3, early_sign=True, loyalty=True
+    # order discount: 18% capped at 15% -> 1107.50 * 0.15 = 166.125 -> 166.13
+    # discount alloc: A1 60.75, A3 54.00, A2 35.63, B1 12.00, X1 3.75
+    # surcharge: 941.37 * 10% = 94.137 -> 94.14; alloc: A1 34.43, A3 30.60, A2 20.19, B1 6.80, X1 2.12
+    # nets: A1 378.68, A3 336.60, A2 222.06, B1 74.80, X1 23.37 (sum 1035.51)
+    # tax: A1 37.87, A3 67.32, A2 22.21, B1 7.48, X1 4.67 = 139.55; TOTAL 1175.06
+    spec = load_domain(MINI_PATH)
+    res = resolve({"A1": 5, "A3": 2}, build_graph(spec))
+    ctx = OrderContext(segment="smb", deadline_days=3, early_sign=True, loyalty=True)
+    q = price(res, ctx, spec)
+    by_id = {ln.item_id: ln for ln in q.lines}
+    assert q.subtotal == Decimal("1107.50")
+    assert q.order_discount_total == Decimal("166.13")
+    assert by_id["A2"].allocated_order_discount == Decimal("35.63")
+    assert q.surcharge_total == Decimal("94.14")
+    assert by_id["A1"].allocated_surcharge == Decimal("34.43")
+    assert by_id["A2"].allocated_surcharge == Decimal("20.19")
+    assert q.net_revenue == Decimal("1035.51")
+    assert q.tax_total == Decimal("139.55")
+    assert q.total == Decimal("1175.06")
+
+
 def test_g19_rush_boundary_deadline_none_no_rush() -> None:
     # A1 qty=1 (100.00), deadline_days=None (no rush):
     # net = 100.00, tax 10% = 10.00, total = 110.00
@@ -245,3 +285,42 @@ def test_g19_rush_boundary_deadline_none_no_rush() -> None:
     assert q.surcharge_total == Decimal("0.00")
     assert q.net_revenue == Decimal("100.00")
     assert q.total == Decimal("110.00")
+
+
+def test_g20_oracle_no_rush_no_discount() -> None:
+    # Reviewer-computed oracle: resolve({A1:5, A3:2}) -> A1:5, A3:2, A2:5, B1:2, X1:1
+    # A1 500 -> 450 (item tier 10%) -> 405.00 (bundle A1-A3 10%, multiplicative)
+    # A3 400 -> 360.00 (bundle); A2 250 -> 237.50 (category tier 5%); B1 80.00; X1 25.00
+    # subtotal 1107.50; tax A1 40.50, A3 72.00, A2 23.75, B1 8.00, X1 5.00 = 149.25; TOTAL 1256.75
+    spec = load_domain(MINI_PATH)
+    res = resolve({"A1": 5, "A3": 2}, build_graph(spec))
+    assert res.final_items == {"A1": 5, "A2": 5, "A3": 2, "B1": 2, "X1": 1}
+    assert res.conflicts == []
+    assert res.status == "ready"
+    q = price(res, OrderContext(segment="smb", deadline_days=14), spec)
+    assert q.subtotal == Decimal("1107.50")
+    assert q.tax_total == Decimal("149.25")
+    assert q.total == Decimal("1256.75")
+
+
+def test_g21_oracle_cap_rush_mixed_tax() -> None:
+    # Reviewer-computed oracle: resolve({A1:5, A3:2}), deadline=3, early_sign=True, loyalty=True
+    # order discount: 18% capped at 15% -> 1107.50 * 0.15 = 166.125 -> 166.13
+    # discount alloc: A1 60.75, A3 54.00, A2 35.63, B1 12.00, X1 3.75
+    # surcharge: 941.37 * 10% = 94.137 -> 94.14; alloc: A1 34.43, A3 30.60, A2 20.19, B1 6.80, X1 2.12
+    # nets: A1 378.68, A3 336.60, A2 222.06, B1 74.80, X1 23.37 (sum 1035.51)
+    # tax: A1 37.87, A3 67.32, A2 22.21, B1 7.48, X1 4.67 = 139.55; TOTAL 1175.06
+    spec = load_domain(MINI_PATH)
+    res = resolve({"A1": 5, "A3": 2}, build_graph(spec))
+    ctx = OrderContext(segment="smb", deadline_days=3, early_sign=True, loyalty=True)
+    q = price(res, ctx, spec)
+    by_id = {ln.item_id: ln for ln in q.lines}
+    assert q.subtotal == Decimal("1107.50")
+    assert q.order_discount_total == Decimal("166.13")
+    assert by_id["A2"].allocated_order_discount == Decimal("35.63")
+    assert q.surcharge_total == Decimal("94.14")
+    assert by_id["A1"].allocated_surcharge == Decimal("34.43")
+    assert by_id["A2"].allocated_surcharge == Decimal("20.19")
+    assert q.net_revenue == Decimal("1035.51")
+    assert q.tax_total == Decimal("139.55")
+    assert q.total == Decimal("1175.06")

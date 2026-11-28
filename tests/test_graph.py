@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from quotegraph.core.schema import DomainSpec, Item, Relation, TierRule
+from quotegraph.core.schema import Clause, DomainSpec, Item, Relation, TaxRule, TierRule
 from quotegraph.kg.builder import GraphValidationError, build_graph, load_domain, validate_graph
 from quotegraph.kg.subgraph import expand, to_context_text
 
@@ -39,6 +39,7 @@ def _base_spec() -> DomainSpec:
                 tax_class="std",
             ),
         ],
+        tax_rules=[TaxRule(tax_class="std", rate_pct=Decimal("10.0"))],
     )
 
 
@@ -140,3 +141,66 @@ def test_subgraph_to_context_text_truncation_never_cuts_mid_record() -> None:
     assert len(trunc_lines) < len(full_lines)
     assert trunc_lines == full_lines[: len(trunc_lines)]
     assert truncated == to_context_text(sub, max_tokens=40)
+
+
+def test_validate_rejects_missing_tax_class() -> None:
+    spec = _base_spec()
+    spec.items[0].tax_class = "unconfigured_tax"
+    with pytest.raises(GraphValidationError, match="Missing TaxRule for tax_class"):
+        validate_graph(build_graph(spec))
+
+
+def test_validate_rejects_unknown_tier_item_or_category() -> None:
+    spec1 = _base_spec()
+    spec1.tier_rules = [TierRule(item_id="NO_SUCH_ITEM", brackets=[(5, Decimal("5.0"))])]
+    with pytest.raises(GraphValidationError, match="Dangling reference in TierRule"):
+        validate_graph(build_graph(spec1))
+
+    spec2 = _base_spec()
+    spec2.tier_rules = [TierRule(category="NO_SUCH_CAT", brackets=[(5, Decimal("5.0"))])]
+    with pytest.raises(GraphValidationError, match="Unknown category in TierRule"):
+        validate_graph(build_graph(spec2))
+
+
+def test_validate_rejects_unknown_clause_applies_to() -> None:
+    spec = _base_spec()
+    spec.clauses = [
+        Clause(id="C_BAD", title="Bad", text="Text", applies_to=["NO_SUCH_ITEM"])
+    ]
+    with pytest.raises(GraphValidationError, match="Dangling reference in GOVERNED_BY"):
+        validate_graph(build_graph(spec))
+
+
+def test_load_domain_directory_round_trip(tmp_path: Path) -> None:
+    import json
+    from quotegraph.core.schema import OrderContext
+    from quotegraph.kg.resolver import resolve
+    from quotegraph.pricing.engine import price
+
+    yaml_spec = load_domain(MINI_PATH)
+    dom_dir = tmp_path / "mini_domain"
+    dom_dir.mkdir()
+    dumped = yaml_spec.model_dump(mode="json")
+
+    (dom_dir / "catalog.json").write_text(json.dumps(dumped["items"], indent=2), encoding="utf-8")
+    (dom_dir / "relations.json").write_text(json.dumps(dumped["relations"], indent=2), encoding="utf-8")
+    (dom_dir / "clauses.json").write_text(json.dumps(dumped["clauses"], indent=2), encoding="utf-8")
+    rules_payload = {
+        "currency": dumped["currency"],
+        "tier_rules": dumped["tier_rules"],
+        "discount_rules": dumped["discount_rules"],
+        "tax_rules": dumped["tax_rules"],
+        "max_order_discount_pct": dumped["max_order_discount_pct"],
+        "rush_deadline_days": dumped["rush_deadline_days"],
+        "rush_surcharge_pct": dumped["rush_surcharge_pct"],
+        "margin_floor": dumped["margin_floor"],
+    }
+    (dom_dir / "rules.json").write_text(json.dumps(rules_payload, indent=2), encoding="utf-8")
+
+    dir_spec = load_domain(dom_dir)
+    assert dir_spec == yaml_spec
+
+    ctx = OrderContext(segment="smb", deadline_days=3, early_sign=True)
+    q_yaml = price(resolve({"A1": 5, "A3": 2}, build_graph(yaml_spec)), ctx, yaml_spec)
+    q_dir = price(resolve({"A1": 5, "A3": 2}, build_graph(dir_spec)), ctx, dir_spec)
+    assert q_dir == q_yaml

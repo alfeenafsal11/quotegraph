@@ -101,8 +101,16 @@ def validate_graph(graph: nx.MultiDiGraph) -> None:
     item_nodes = {
         n for n, data in graph.nodes(data=True) if data.get("kind") == "Item"
     }
+    item_categories = {
+        graph.nodes[n]["item"].category for n in item_nodes
+    }
+    tax_classes = {
+        data["rule"].tax_class
+        for _, data in graph.nodes(data=True)
+        if data.get("kind") == "TaxRule"
+    }
 
-    # 1. Item quantity bounds
+    # 1. Item quantity bounds and tax_class coverage
     for n in sorted(item_nodes):
         item: Item = graph.nodes[n]["item"]
         if item.min_qty < 1:
@@ -114,14 +122,22 @@ def validate_graph(graph: nx.MultiDiGraph) -> None:
                 f"Invalid quantity bounds for {item.id}: "
                 f"min_qty ({item.min_qty}) > max_qty ({item.max_qty})"
             )
+        if item.tax_class not in tax_classes:
+            raise GraphValidationError(
+                f"Missing TaxRule for tax_class '{item.tax_class}' on item '{item.id}'"
+            )
 
-    # 2. Tier brackets strictly increasing & tier item_id referential integrity
+    # 2. Tier brackets strictly increasing & tier item_id/category referential integrity
     for n, data in graph.nodes(data=True):
         if data.get("kind") == "TierRule":
             rule = data["rule"]
             if rule.item_id is not None and rule.item_id not in item_nodes:
                 raise GraphValidationError(
                     f"Dangling reference in TierRule: item_id '{rule.item_id}' not found"
+                )
+            if rule.category is not None and rule.category not in item_categories:
+                raise GraphValidationError(
+                    f"Unknown category in TierRule: category '{rule.category}' not found"
                 )
             brackets = rule.brackets
             if not brackets:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from pathlib import Path
 
-from quotegraph.core.schema import DomainSpec, Item, Relation
+from quotegraph.core.schema import DomainSpec, Item, Relation, TaxRule
 from quotegraph.kg.builder import build_graph, load_domain, validate_graph
 from quotegraph.kg.resolver import resolve
 
@@ -51,7 +51,14 @@ def test_multi_parent_aggregate_max_and_sum() -> None:
         Relation(type="REQUIRES", src="P1", dst="D_SUM", qty_rule="fixed", qty=2, aggregate="sum"),
         Relation(type="REQUIRES", src="P2", dst="D_SUM", qty_rule="fixed", qty=5, aggregate="sum"),
     ]
-    graph = build_graph(DomainSpec(domain="agg", items=items, relations=rels))
+    graph = build_graph(
+        DomainSpec(
+            domain="agg",
+            items=items,
+            relations=rels,
+            tax_rules=[TaxRule(tax_class="t", rate_pct=Decimal("0"))],
+        )
+    )
     validate_graph(graph)
     res = resolve({"P1": 1, "P2": 1}, graph)
     assert res.final_items["D_MAX"] == 5

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from hypothesis import event, given, settings, strategies as st
 
-from quotegraph.core.schema import DomainSpec, Item, OrderContext, Relation, Resolution
+from quotegraph.core.schema import DiscountRule, DomainSpec, Item, OrderContext, Relation, Resolution, TaxRule, TierRule
 from quotegraph.kg.builder import build_graph, load_domain, validate_graph
 from quotegraph.kg.resolver import resolve
 from quotegraph.pricing.engine import price
@@ -140,7 +140,14 @@ def test_prop_closure_terminates_on_random_dags(data: st.DataObject) -> None:
                         aggregate=agg,
                     )
                 )
-    g = build_graph(DomainSpec(domain="dag", items=items, relations=rels))
+    g = build_graph(
+        DomainSpec(
+            domain="dag",
+            items=items,
+            relations=rels,
+            tax_rules=[TaxRule(tax_class="t", rate_pct=Decimal("0"))],
+        )
+    )
     validate_graph(g)
     seed_id = data.draw(st.sampled_from(ids))
     seed_qty = data.draw(st.integers(min_value=1, max_value=5))
@@ -177,3 +184,114 @@ def test_prop_allocations_sum_exactly_no_cent_drift(
     assert sum_tax == q.tax_total
     assert sum_tot == q.total
     assert q.net_revenue + q.tax_total == q.total
+
+
+@st.composite
+def random_domain_and_selection(
+    draw: st.DrawFn,
+) -> tuple[DomainSpec, dict[str, int], OrderContext]:
+    n_items = draw(st.integers(min_value=1, max_value=6))
+    tax_classes = ["t0", "t1", "t2"]
+    tax_rules = [
+        TaxRule(
+            tax_class=tc,
+            rate_pct=Decimal(str(draw(st.integers(min_value=0, max_value=25)))),
+        )
+        for tc in tax_classes
+    ]
+    items = []
+    tier_rules = []
+    for idx in range(n_items):
+        iid = f"R{idx}"
+        cents = draw(st.integers(min_value=1, max_value=999999))
+        u_price = (Decimal(cents) / Decimal("100")).quantize(Decimal("0.01"))
+        u_cost = (u_price * Decimal("0.60")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        items.append(
+            Item(
+                id=iid,
+                name=iid,
+                description=iid,
+                category="Gen",
+                unit="u",
+                unit_price=u_price,
+                unit_cost=u_cost,
+                tax_class=draw(st.sampled_from(tax_classes)),
+            )
+        )
+        if draw(st.booleans()):
+            b1 = draw(st.integers(min_value=5, max_value=20))
+            b2 = b1 + draw(st.integers(min_value=5, max_value=30))
+            p1 = Decimal(str(draw(st.integers(min_value=2, max_value=10))))
+            p2 = p1 + Decimal(str(draw(st.integers(min_value=2, max_value=10))))
+            tier_rules.append(TierRule(item_id=iid, brackets=[(b1, p1), (b2, p2)]))
+
+    chosen = sorted(
+        draw(st.sets(st.sampled_from([it.id for it in items]), min_size=1, max_size=n_items))
+    )
+    sel = {iid: draw(st.integers(min_value=1, max_value=500)) for iid in chosen}
+    disc_rules = [
+        DiscountRule(id="es", kind="early_sign", pct=Decimal("10.0")),
+        DiscountRule(id="ly", kind="loyalty", pct=Decimal("8.0")),
+    ]
+    spec = DomainSpec(
+        domain="rand",
+        items=items,
+        tier_rules=tier_rules,
+        discount_rules=disc_rules,
+        tax_rules=tax_rules,
+    )
+    ctx = draw(order_contexts())
+    return spec, sel, ctx
+
+
+@PROP_SETTINGS
+@given(bundle=random_domain_and_selection())
+def test_prop_random_domain_no_cent_drift(
+    bundle: tuple[DomainSpec, dict[str, int], OrderContext],
+) -> None:
+    spec, sel, ctx = bundle
+    q = price(Resolution(initial_selection=sel, final_items=sel), ctx, spec)
+    if len(q.lines) >= 2 and (q.order_discount_total > 0 or q.surcharge_total > 0):
+        event("multi_item_alloc")
+    if ctx.early_sign and ctx.loyalty:
+        event("cap_hit")
+    if q.surcharge_total > 0:
+        event("rush_surcharge")
+    assert sum((ln.allocated_order_discount for ln in q.lines), Decimal("0.00")) == q.order_discount_total
+    assert sum((ln.allocated_surcharge for ln in q.lines), Decimal("0.00")) == q.surcharge_total
+    assert sum((ln.line_net for ln in q.lines), Decimal("0.00")) == q.net_revenue
+    assert sum((ln.tax_amount for ln in q.lines), Decimal("0.00")) == q.tax_total
+    assert sum((ln.line_total for ln in q.lines), Decimal("0.00")) == q.total
+
+
+@PROP_SETTINGS
+@given(bundle=random_domain_and_selection())
+def test_prop_random_domain_line_sums_equal_subtotal(
+    bundle: tuple[DomainSpec, dict[str, int], OrderContext],
+) -> None:
+    spec, sel, ctx = bundle
+    q = price(Resolution(initial_selection=sel, final_items=sel), ctx, spec)
+    assert sum((ln.line_after_bundle for ln in q.lines), Decimal("0.00")) == q.subtotal
+
+
+@PROP_SETTINGS
+@given(bundle=random_domain_and_selection())
+def test_prop_random_domain_total_non_negative(
+    bundle: tuple[DomainSpec, dict[str, int], OrderContext],
+) -> None:
+    spec, sel, ctx = bundle
+    q = price(Resolution(initial_selection=sel, final_items=sel), ctx, spec)
+    assert q.total >= Decimal("0.00")
+
+
+@PROP_SETTINGS
+@given(bundle=random_domain_and_selection())
+def test_prop_random_domain_order_discount_within_cap(
+    bundle: tuple[DomainSpec, dict[str, int], OrderContext],
+) -> None:
+    spec, sel, ctx = bundle
+    q = price(Resolution(initial_selection=sel, final_items=sel), ctx, spec)
+    max_allowed = (q.subtotal * spec.max_order_discount_pct / Decimal("100")).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
+    assert q.order_discount_total <= max_allowed

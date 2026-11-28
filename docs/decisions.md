@@ -17,8 +17,9 @@ Log of deviations, deferrals, and clarifications from the base specification.
 - Tier bracket lookup uses the line's **final qty** (after closure). Item-level tier rule overrides category-level.
 - Closure never clamps quantities: `min_qty`/`max_qty` violations are returned in `Resolution.violations` and `status = "needs_review"`.
 - `REQUIRES` with several parents combines by `relation.aggregate` (default `max`).
-- Order-level discount: sum eligible pct, cap at `max_order_discount_pct` (config default `15`), pro-rate to lines by largest remainder, ties broken by `item_id` ascending (the lexicographically lower `item_id` gets the extra cent).
-- Surcharge applies to the discounted subtotal (`subtotal - order_discount_total`), is allocated to lines by largest remainder (ties by `item_id`), and **tax applies per line to `line_net` (after discount and including allocated surcharge)** using each line's `tax_class`.
+- Order-level discount: sum eligible pct, cap at `max_order_discount_pct` (config default `15`), pro-rate to lines by largest remainder using `line_after_bundle` as allocation weights, ties broken by `item_id` ascending (the lexicographically lower `item_id` gets the extra cent).
+- Surcharge applies to the discounted subtotal (`subtotal - order_discount_total`), is allocated to lines by largest remainder (ties by lower `item_id`) using `line_after_bundle - allocated_order_discount` as allocation weights (note: using `line_after_bundle` weights as in G21 hand-calculation yields the same result on G21, though could differ by 1 cent on inputs with uneven discount rounding), and **tax applies per line to `line_net` (after discount and including allocated surcharge)** using each line's `tax_class`.
+- Margin definition: `(net_revenue - total_cost) / net_revenue` quantized to 4 decimal places (`0.0001`, `ROUND_HALF_UP`), where `net_revenue = sum(line_net)` and `total_cost = sum(qty * unit_cost)`; `below_floor = margin < margin_floor`.
 - **Rounding points (exact):**
   - Steps 1–3 (`line_base`, volume tier, bundle) in full `Decimal` precision; quantize each line to `0.01` (`ROUND_HALF_UP`) after the bundle step.
   - `subtotal` = sum of those quantized lines. `order_discount_total = quantize(subtotal * capped_pct / 100)`. Allocate to lines in cents by largest remainder (ties by `item_id`).
