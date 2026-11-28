@@ -79,8 +79,13 @@ def to_context_text(subgraph: nx.MultiDiGraph, max_tokens: int = 800) -> str:
             cl = subgraph.nodes[c]["clause"]
             lines.append(f"- {cl.id} ({cl.title}): {cl.text}")
 
-    text = "\n".join(lines)
     max_chars = max_tokens * 4
-    if len(text) > max_chars:
-        text = text[: max_chars - 3].rstrip() + "..."
-    return text
+    kept: list[str] = []
+    current_len = 0
+    for line in lines:
+        added_len = len(line) + (1 if kept else 0)
+        if current_len + added_len > max_chars:
+            break
+        kept.append(line)
+        current_len += added_len
+    return "\n".join(kept)

@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-from hypothesis import given, settings, strategies as st
+from hypothesis import event, given, settings, strategies as st
 
 from quotegraph.core.schema import DomainSpec, Item, OrderContext, Relation, Resolution
 from quotegraph.kg.builder import build_graph, load_domain, validate_graph
@@ -154,6 +154,17 @@ def test_prop_allocations_sum_exactly_no_cent_drift(
     sel: dict[str, int], ctx: OrderContext
 ) -> None:
     q = price(Resolution(initial_selection=sel, final_items=sel), ctx, MINI_SPEC)
+    if any(ln.bundle_discount_pct > 0 for ln in q.lines):
+        event("active_bundle")
+    if ctx.early_sign and ctx.loyalty:
+        event("order_discount_cap_hit")
+    if q.surcharge_total > 0:
+        event("rush_surcharge")
+    if any(ln.qty in {5, 10} and ln.tier_discount_pct > 0 for ln in q.lines):
+        event("tier_boundary")
+    if len(q.lines) >= 2 and (q.order_discount_total > 0 or q.surcharge_total > 0):
+        event("multi_item_largest_remainder")
+
     sum_disc = sum((ln.allocated_order_discount for ln in q.lines), Decimal("0.00"))
     sum_sur = sum((ln.allocated_surcharge for ln in q.lines), Decimal("0.00"))
     sum_net = sum((ln.line_net for ln in q.lines), Decimal("0.00"))

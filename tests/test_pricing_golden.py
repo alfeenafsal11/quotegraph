@@ -212,3 +212,36 @@ def test_g16_margin_below_floor_flags_needs_review() -> None:
     assert q.margin == Decimal("0.2941")
     assert q.below_floor is True
     assert q.status == "needs_review"
+
+
+def test_g17_rush_boundary_deadline_6() -> None:
+    # A1 qty=1 (100.00), deadline_days=6 (< 7 -> rush 10% = 10.00):
+    # net = 110.00, tax 10% = 11.00, total = 121.00
+    spec = load_domain(MINI_PATH)
+    ctx = OrderContext(segment="smb", deadline_days=6)
+    q = price(_res({"A1": 1}), ctx, spec)
+    assert q.surcharge_total == Decimal("10.00")
+    assert q.net_revenue == Decimal("110.00")
+    assert q.total == Decimal("121.00")
+
+
+def test_g18_rush_boundary_deadline_7_no_rush() -> None:
+    # A1 qty=1 (100.00), deadline_days=7 (not < 7 -> 0% rush):
+    # net = 100.00, tax 10% = 10.00, total = 110.00
+    spec = load_domain(MINI_PATH)
+    ctx = OrderContext(segment="smb", deadline_days=7)
+    q = price(_res({"A1": 1}), ctx, spec)
+    assert q.surcharge_total == Decimal("0.00")
+    assert q.net_revenue == Decimal("100.00")
+    assert q.total == Decimal("110.00")
+
+
+def test_g19_rush_boundary_deadline_none_no_rush() -> None:
+    # A1 qty=1 (100.00), deadline_days=None (no rush):
+    # net = 100.00, tax 10% = 10.00, total = 110.00
+    spec = load_domain(MINI_PATH)
+    ctx = OrderContext(segment="smb", deadline_days=None)
+    q = price(_res({"A1": 1}), ctx, spec)
+    assert q.surcharge_total == Decimal("0.00")
+    assert q.net_revenue == Decimal("100.00")
+    assert q.total == Decimal("110.00")

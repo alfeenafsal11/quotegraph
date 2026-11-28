@@ -17,7 +17,7 @@ Log of deviations, deferrals, and clarifications from the base specification.
 - Tier bracket lookup uses the line's **final qty** (after closure). Item-level tier rule overrides category-level.
 - Closure never clamps quantities: `min_qty`/`max_qty` violations are returned in `Resolution.violations` and `status = "needs_review"`.
 - `REQUIRES` with several parents combines by `relation.aggregate` (default `max`).
-- Order-level discount: sum eligible pct, cap at `max_order_discount_pct` (config default `15`), pro-rate to lines by largest remainder, ties broken by `item_id` order.
+- Order-level discount: sum eligible pct, cap at `max_order_discount_pct` (config default `15`), pro-rate to lines by largest remainder, ties broken by `item_id` ascending (the lexicographically lower `item_id` gets the extra cent).
 - Surcharge applies to the discounted subtotal (`subtotal - order_discount_total`), is allocated to lines by largest remainder (ties by `item_id`), and **tax applies per line to `line_net` (after discount and including allocated surcharge)** using each line's `tax_class`.
 - **Rounding points (exact):**
   - Steps 1–3 (`line_base`, volume tier, bundle) in full `Decimal` precision; quantize each line to `0.01` (`ROUND_HALF_UP`) after the bundle step.

@@ -326,8 +326,37 @@ def test_openai_compatible_json_schema_fallback_to_json_object(tmp_path: Path) -
     assert res == SampleSchema(item="fb", qty=7)
     assert len(seen_bodies) == 2
 
-    # Second distinct call (cache miss) must go straight to json_object in 1 HTTP request
-    res2 = client.generate_json("Be concise.", "Pick another item.", SampleSchema)
+
+def test_openai_compatible_json_schema_fallback_memoized_per_provider_model(
+    tmp_path: Path,
+) -> None:
+    seen_bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        seen_bodies.append(body)
+        if len(seen_bodies) == 1:
+            return httpx.Response(
+                400,
+                json={"error": {"message": "response_format json_schema not supported"}},
+            )
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"item": "fb", "qty": 7}'}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            },
+        )
+
+    client = LLMClient(
+        _make_settings(tmp_path, provider="openai_compatible", model="llama-3.3-70b-versatile"),
+        transport=httpx.MockTransport(handler),
+    )
+    client.generate_json("Be concise.", "Pick item 1.", SampleSchema)
+    assert len(seen_bodies) == 2
+
+    # Second distinct call (cache miss) must make 1 HTTP request directly using json_object
+    res2 = client.generate_json("Be concise.", "Pick item 2.", SampleSchema)
     assert res2 == SampleSchema(item="fb", qty=7)
     assert len(seen_bodies) == 3
     assert seen_bodies[2]["response_format"] == {"type": "json_object"}

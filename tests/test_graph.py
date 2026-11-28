@@ -114,3 +114,29 @@ def test_subgraph_expand_and_context_deterministic() -> None:
     assert txt1 == txt2
     assert "A1" in txt1 and "A2" in txt1 and "B1" in txt1
     assert "C1" in txt1
+
+
+def test_subgraph_expand_hops_1_vs_2() -> None:
+    spec = load_domain(MINI_PATH)
+    graph = build_graph(spec)
+    sub1 = expand(graph, ["A1"], hops=1)
+    sub2 = expand(graph, ["A1"], hops=2)
+    items_1 = {n for n, d in sub1.nodes(data=True) if d.get("kind") == "Item"}
+    items_2 = {n for n, d in sub2.nodes(data=True) if d.get("kind") == "Item"}
+    # Hop 1 from A1 reaches A2, A3, B2; Hop 2 additionally reaches B1 (via A2)
+    assert "B1" not in items_1
+    assert "B1" in items_2
+    assert items_1.issubset(items_2)
+
+
+def test_subgraph_to_context_text_truncation_never_cuts_mid_record() -> None:
+    spec = load_domain(MINI_PATH)
+    graph = build_graph(spec)
+    sub = expand(graph, ["A1"], hops=2)
+    full_lines = to_context_text(sub, max_tokens=800).splitlines()
+    truncated = to_context_text(sub, max_tokens=40)
+    assert len(truncated) <= 40 * 4
+    trunc_lines = truncated.splitlines()
+    assert len(trunc_lines) < len(full_lines)
+    assert trunc_lines == full_lines[: len(trunc_lines)]
+    assert truncated == to_context_text(sub, max_tokens=40)
