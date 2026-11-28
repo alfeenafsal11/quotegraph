@@ -1,0 +1,262 @@
+"""Unit tests for config, SecretStr handling, and LLMClient."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import httpx
+import pytest
+from pydantic import BaseModel, Field
+
+from quotegraph.core.config import EnvConfig, LLMConfig, Settings, load_settings
+from quotegraph.core.llm_client import LLMClient, LLMResponseError
+
+
+class SampleSchema(BaseModel):
+    item: str
+    qty: int = Field(gt=0)
+
+
+class OtherSchema(BaseModel):
+    item: str
+    qty: int
+
+
+def _make_settings(
+    tmp_path: Path,
+    provider: str = "gemini",
+    model: str = "gemini-2.5-flash",
+    max_repair_retries: int = 2,
+    max_backoff_retries: int = 3,
+) -> Settings:
+    return Settings(
+        seed=42,
+        llm=LLMConfig(
+            temperature=0.0,
+            max_repair_retries=max_repair_retries,
+            max_backoff_retries=max_backoff_retries,
+            backoff_base_seconds=0.5,
+            cache_dir=tmp_path / "llm_cache",
+        ),
+        env=EnvConfig(
+            llm_provider=provider,  # type: ignore[arg-type]
+            llm_model=model,
+            gemini_api_key="secret-gemini-key",  # type: ignore[arg-type]
+            openai_api_key="secret-openai-key",  # type: ignore[arg-type]
+            openai_base_url="https://api.example.com/v1",
+            ollama_base_url="http://localhost:11434",
+        ),
+    )
+
+
+def _gemini_ok(text: str, prompt_tok: int = 10, comp_tok: int = 5) -> httpx.Response:
+    return httpx.Response(
+        200,
+        json={
+            "candidates": [{"content": {"parts": [{"text": text}]}}],
+            "usageMetadata": {
+                "promptTokenCount": prompt_tok,
+                "candidatesTokenCount": comp_tok,
+            },
+        },
+    )
+
+
+def test_secret_str_never_leaks_in_repr(tmp_path: Path) -> None:
+    settings = _make_settings(tmp_path)
+    rendered = repr(settings) + str(settings)
+    assert "secret-gemini-key" not in rendered
+    assert "secret-openai-key" not in rendered
+
+
+def test_cache_hit_miss_and_key_dimensions(tmp_path: Path) -> None:
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return _gemini_ok('{"item": "widget", "qty": 3}')
+
+    settings = _make_settings(tmp_path)
+    client = LLMClient(settings, transport=httpx.MockTransport(handler))
+
+    res1 = client.generate_json("sys", "usr", SampleSchema)
+    assert res1 == SampleSchema(item="widget", qty=3)
+    assert client.counters.live_calls == 1
+    assert client.counters.cache_hits == 0
+
+    # Identical call hits cache
+    res2 = client.generate_json("sys", "usr", SampleSchema)
+    assert res2 == res1
+    assert client.counters.live_calls == 1
+    assert client.counters.cache_hits == 1
+    assert calls == 1
+
+    # Different schema misses cache
+    res3 = client.generate_json("sys", "usr", OtherSchema)
+    assert res3 == OtherSchema(item="widget", qty=3)
+    assert client.counters.live_calls == 2
+
+    # Different temperature misses cache
+    client.generate_json("sys", "usr", SampleSchema, temperature=0.2)
+    assert client.counters.live_calls == 3
+
+    # Text generation cache hit/miss
+    txt_client = LLMClient(
+        settings,
+        transport=httpx.MockTransport(lambda req: _gemini_ok("hello world")),
+    )
+    assert txt_client.generate_text("sys", "hello") == "hello world"
+    assert txt_client.generate_text("sys", "hello") == "hello world"
+    assert txt_client.counters.live_calls == 1
+    assert txt_client.counters.cache_hits == 1
+
+
+def test_repair_retry_passes_validation_error_and_caches_only_valid(
+    tmp_path: Path,
+) -> None:
+    seen_bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        seen_bodies.append(body)
+        if len(seen_bodies) == 1:
+            # Fails Pydantic validation: qty must be > 0
+            return _gemini_ok('```json\n{"item": "widget", "qty": -2}\n```')
+        return _gemini_ok('{"item": "widget", "qty": 2}')
+
+    settings = _make_settings(tmp_path)
+    client = LLMClient(settings, transport=httpx.MockTransport(handler))
+
+    res = client.generate_json("sys", "usr", SampleSchema)
+    assert res == SampleSchema(item="widget", qty=2)
+    assert client.counters.live_calls == 2
+    assert client.counters.repair_retries == 1
+
+    # Verify the Pydantic error was fed back in the second call
+    second_contents = seen_bodies[1]["contents"]
+    repair_prompt = second_contents[-1]["parts"][0]["text"]
+    assert "greater than 0" in repair_prompt or "qty" in repair_prompt
+
+    # Subsequent identical call hits cache with the validated result
+    res_cached = client.generate_json("sys", "usr", SampleSchema)
+    assert res_cached == res
+    assert client.counters.cache_hits == 1
+    assert client.counters.live_calls == 2
+
+
+def test_schema_rejection_after_max_retries_never_caches(tmp_path: Path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return _gemini_ok("not valid json at all")
+
+    settings = _make_settings(tmp_path, max_repair_retries=2)
+    client = LLMClient(settings, transport=httpx.MockTransport(handler))
+
+    with pytest.raises(LLMResponseError):
+        client.generate_json("sys", "usr", SampleSchema)
+
+    # 1 initial + 2 repair retries = 3 live calls
+    assert client.counters.live_calls == 3
+    assert client.counters.repair_retries == 2
+    assert list((tmp_path / "llm_cache").glob("*.json")) == []
+
+
+def test_backoff_on_rate_limit_and_exhaustion(tmp_path: Path) -> None:
+    attempts = 0
+    sleeps: list[float] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            return httpx.Response(429, text="rate limited")
+        return _gemini_ok('{"item": "bolt", "qty": 5}')
+
+    settings = _make_settings(tmp_path, max_backoff_retries=2)
+    client = LLMClient(
+        settings,
+        transport=httpx.MockTransport(handler),
+        sleep_fn=sleeps.append,
+    )
+    res = client.generate_json("sys", "usr", SampleSchema)
+    assert res.qty == 5
+    assert client.counters.backoff_retries == 1
+    assert sleeps == [0.5]
+
+    # Exhausting backoff retries raises LLMResponseError
+    def always_429(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, text="still limited")
+
+    client2 = LLMClient(
+        _make_settings(tmp_path / "sub", max_backoff_retries=2),
+        transport=httpx.MockTransport(always_429),
+        sleep_fn=lambda _: None,
+    )
+    with pytest.raises(LLMResponseError):
+        client2.generate_json("sys", "usr", SampleSchema)
+    assert client2.counters.backoff_retries == 2
+
+
+def test_all_three_provider_adapters_mocked_http(tmp_path: Path) -> None:
+    # 1. Gemini adapter
+    def gemini_handler(request: httpx.Request) -> httpx.Response:
+        assert "generativelanguage.googleapis.com" in str(request.url)
+        assert request.headers["x-goog-api-key"] == "secret-gemini-key"
+        return _gemini_ok('{"item": "g", "qty": 1}', prompt_tok=12, comp_tok=4)
+
+    c_gem = LLMClient(
+        _make_settings(tmp_path / "g", provider="gemini"),
+        transport=httpx.MockTransport(gemini_handler),
+    )
+    assert c_gem.generate_json("s", "u", SampleSchema).item == "g"
+    assert c_gem.counters.prompt_tokens == 12
+
+    # 2. OpenAI-compatible adapter
+    def openai_handler(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == "https://api.example.com/v1/chat/completions"
+        assert request.headers["authorization"] == "Bearer secret-openai-key"
+        body = json.loads(request.content.decode("utf-8"))
+        assert body["response_format"] == {"type": "json_object"}
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"item": "o", "qty": 2}'}}],
+                "usage": {"prompt_tokens": 20, "completion_tokens": 8},
+            },
+        )
+
+    c_oai = LLMClient(
+        _make_settings(tmp_path / "o", provider="openai_compatible", model="gpt-4o-mini"),
+        transport=httpx.MockTransport(openai_handler),
+    )
+    assert c_oai.generate_json("s", "u", SampleSchema).item == "o"
+    assert c_oai.counters.completion_tokens == 8
+
+    # 3. Ollama adapter
+    def ollama_handler(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == "http://localhost:11434/api/chat"
+        body = json.loads(request.content.decode("utf-8"))
+        assert body["stream"] is False
+        assert "format" in body
+        return httpx.Response(
+            200,
+            json={
+                "message": {"content": '{"item": "l", "qty": 4}'},
+                "prompt_eval_count": 15,
+                "eval_count": 6,
+            },
+        )
+
+    c_oll = LLMClient(
+        _make_settings(tmp_path / "l", provider="ollama", model="llama3.1:8b"),
+        transport=httpx.MockTransport(ollama_handler),
+    )
+    assert c_oll.generate_json("s", "u", SampleSchema).item == "l"
+    assert c_oll.counters.prompt_tokens == 15
+
+
+def test_load_settings_defaults(tmp_path: Path) -> None:
+    cfg = load_settings(config_path=Path("config/settings.yaml"), env_path=None)
+    assert cfg.seed == 42
+    assert cfg.llm.max_repair_retries == 2

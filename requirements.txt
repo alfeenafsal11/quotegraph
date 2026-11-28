@@ -1,0 +1,7 @@
+# P0 dependencies (later phase dependencies added per docs/decisions.md D-001)
+pydantic==2.14.4
+pyyaml==6.0.4
+python-dotenv==1.2.4
+httpx==0.29.0
+pytest==9.2.0
+hypothesis==6.170.23

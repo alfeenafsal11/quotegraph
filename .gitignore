@@ -1,0 +1,23 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# External and generated local stores
+data/external/
+data/stores/
+
+# OS / IDE
+.DS_Store
+Thumbs.db

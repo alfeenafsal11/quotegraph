@@ -1,0 +1,36 @@
+seed: 42
+
+llm:
+  temperature: 0.0
+  max_repair_retries: 2
+  max_backoff_retries: 3
+  backoff_base_seconds: 1.0
+  timeout_seconds: 60.0
+  cache_dir: "data/stores/llm_cache"
+
+retrieval:
+  embedding_model: "BAAI/bge-small-en-v1.5"
+  query_instruction_prefix: "Represent this sentence for searching relevant passages: "
+  reranker_model: "BAAI/bge-reranker-base"
+  dense_top_k: 20
+  bm25_top_k: 20
+  rrf_k: 60
+  rrf_top_k: 15
+  rerank_top_k: 5
+
+pricing:
+  rounding_mode: "ROUND_HALF_UP"
+  max_order_discount_pct: "20.0"
+  default_margin_floor: "0.15"
+  rush_deadline_days: 7
+  rush_surcharge_pct: "10.0"
+  stacking_default: false
+
+memory:
+  promotion_evidence_threshold: 2
+  merge_similarity_threshold: 0.90
+  prune_min_trials: 5
+  prune_min_utility: 0.30
+  lesson_top_k: 3
+  episodes_db_path: "data/stores/episodes.sqlite"
+  chroma_dir: "data/stores/chroma"

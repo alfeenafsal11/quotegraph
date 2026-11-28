@@ -1,0 +1,374 @@
+"""Provider-agnostic LLM client with disk cache, schema repair, and backoff."""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+from pathlib import Path
+from typing import Any, Callable, TypeVar
+
+import httpx
+from pydantic import BaseModel, ValidationError
+
+from quotegraph.core.config import Settings
+from quotegraph.core.util import get_logger, stable_hash
+
+T = TypeVar("T", bound=BaseModel)
+
+_CODE_FENCE_RE = re.compile(
+    r"^\s*```(?:json)?\s*\n?(.*?)\n?\s*```\s*$",
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+class LLMResponseError(RuntimeError):
+    """Raised when the LLM fails to produce valid output after retries."""
+
+
+class LLMCounters(BaseModel):
+    """Per-client call, cache, retry, and token counters."""
+
+    live_calls: int = 0
+    cache_hits: int = 0
+    repair_retries: int = 0
+    backoff_retries: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+
+
+def _strip_code_fences(raw: str) -> str:
+    match = _CODE_FENCE_RE.match(raw)
+    return match.group(1).strip() if match else raw.strip()
+
+
+class LLMClient:
+    """Unified LLM client supporting Gemini, OpenAI-compatible, and Ollama."""
+
+    def __init__(
+        self,
+        settings: Settings,
+        transport: httpx.BaseTransport | None = None,
+        sleep_fn: Callable[[float], None] = time.sleep,
+    ) -> None:
+        self.settings = settings
+        self.counters = LLMCounters()
+        self._sleep = sleep_fn
+        self._logger = get_logger("quotegraph.llm_client")
+        self._cache_dir = Path(settings.llm.cache_dir)
+        self._cache_dir.mkdir(parents=True, exist_ok=True)
+        self._http = httpx.Client(
+            timeout=settings.llm.timeout_seconds,
+            transport=transport,
+        )
+
+    def close(self) -> None:
+        """Close the underlying HTTP client."""
+        self._http.close()
+
+    def _cache_path(self, key: str) -> Path:
+        return self._cache_dir / f"{key}.json"
+
+    def _read_cache(self, key: str) -> dict[str, Any] | None:
+        path = self._cache_path(key)
+        if not path.exists():
+            return None
+        with path.open("r", encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def _write_cache(self, key: str, payload: dict[str, Any]) -> None:
+        path = self._cache_path(key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8") as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+
+    def generate_text(
+        self,
+        system: str,
+        user: str,
+        temperature: float | None = None,
+    ) -> str:
+        """Generate plain text with disk caching and rate-limit backoff."""
+        temp = self.settings.llm.temperature if temperature is None else temperature
+        cache_key = stable_hash(
+            {
+                "kind": "text",
+                "provider": self.settings.env.llm_provider,
+                "model": self.settings.env.llm_model,
+                "system": system,
+                "user": user,
+                "temperature": temp,
+            }
+        )
+        cached = self._read_cache(cache_key)
+        if cached is not None and "text" in cached:
+            self.counters.cache_hits += 1
+            return str(cached["text"])
+
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        text, p_tok, c_tok = self._call_with_backoff(
+            messages=messages,
+            temperature=temp,
+            json_schema=None,
+        )
+        self.counters.prompt_tokens += p_tok
+        self.counters.completion_tokens += c_tok
+        self._write_cache(cache_key, {"text": text})
+        return text
+
+    def generate_json(
+        self,
+        system: str,
+        user: str,
+        schema: type[T],
+        temperature: float | None = None,
+    ) -> T:
+        """Generate and validate Pydantic-typed JSON with repair retries and caching."""
+        temp = self.settings.llm.temperature if temperature is None else temperature
+        schema_dict = schema.model_json_schema()
+        cache_key = stable_hash(
+            {
+                "kind": "json",
+                "provider": self.settings.env.llm_provider,
+                "model": self.settings.env.llm_model,
+                "system": system,
+                "user": user,
+                "temperature": temp,
+                "schema": schema_dict,
+            }
+        )
+        cached = self._read_cache(cache_key)
+        if cached is not None and "data" in cached:
+            self.counters.cache_hits += 1
+            return schema.model_validate(cached["data"])
+
+        messages: list[dict[str, str]] = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        max_repairs = self.settings.llm.max_repair_retries
+        last_error: Exception | None = None
+
+        for attempt in range(max_repairs + 1):
+            raw_text, p_tok, c_tok = self._call_with_backoff(
+                messages=messages,
+                temperature=temp,
+                json_schema=schema_dict,
+            )
+            self.counters.prompt_tokens += p_tok
+            self.counters.completion_tokens += c_tok
+
+            cleaned = _strip_code_fences(raw_text)
+            try:
+                parsed = json.loads(cleaned)
+                validated = schema.model_validate(parsed)
+                self._write_cache(
+                    cache_key,
+                    {"data": validated.model_dump(mode="json")},
+                )
+                return validated
+            except (json.JSONDecodeError, ValidationError) as exc:
+                last_error = exc
+                if attempt >= max_repairs:
+                    break
+                self.counters.repair_retries += 1
+                messages.append({"role": "assistant", "content": raw_text})
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            "Your previous output failed JSON/schema validation with:\n"
+                            f"{exc}\n\n"
+                            "Return ONLY valid JSON matching the required schema."
+                        ),
+                    }
+                )
+
+        raise LLMResponseError(
+            f"Failed to produce valid {schema.__name__} after "
+            f"{max_repairs} repair retries: {last_error}"
+        )
+
+    def _call_with_backoff(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float,
+        json_schema: dict[str, Any] | None,
+    ) -> tuple[str, int, int]:
+        max_backoff = self.settings.llm.max_backoff_retries
+        base = self.settings.llm.backoff_base_seconds
+        retryable_codes = {429, 500, 502, 503, 504}
+
+        for attempt in range(max_backoff + 1):
+            try:
+                self.counters.live_calls += 1
+                return self._dispatch_provider(
+                    messages=messages,
+                    temperature=temperature,
+                    json_schema=json_schema,
+                )
+            except httpx.HTTPStatusError as exc:
+                status = exc.response.status_code
+                if status in retryable_codes and attempt < max_backoff:
+                    self.counters.backoff_retries += 1
+                    self._sleep(base * (2**attempt))
+                    continue
+                raise LLMResponseError(
+                    f"Provider HTTP error {status}: {exc.response.text[:300]}"
+                ) from exc
+            except httpx.TimeoutException as exc:
+                if attempt < max_backoff:
+                    self.counters.backoff_retries += 1
+                    self._sleep(base * (2**attempt))
+                    continue
+                raise LLMResponseError(f"Provider request timed out: {exc}") from exc
+
+        raise LLMResponseError("Exhausted backoff retries")
+
+    def _dispatch_provider(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float,
+        json_schema: dict[str, Any] | None,
+    ) -> tuple[str, int, int]:
+        provider = self.settings.env.llm_provider
+        if provider == "gemini":
+            return self._call_gemini(messages, temperature, json_schema)
+        if provider == "openai_compatible":
+            return self._call_openai_compatible(messages, temperature, json_schema)
+        if provider == "ollama":
+            return self._call_ollama(messages, temperature, json_schema)
+        raise LLMResponseError(f"Unsupported LLM_PROVIDER: {provider}")
+
+    def _call_gemini(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float,
+        json_schema: dict[str, Any] | None,
+    ) -> tuple[str, int, int]:
+        api_key = self.settings.env.gemini_api_key
+        if api_key is None:
+            raise LLMResponseError("GEMINI_API_KEY is not configured")
+
+        model = self.settings.env.llm_model
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent"
+        )
+        system_parts = [
+            {"text": m["content"]} for m in messages if m["role"] == "system"
+        ]
+        contents = [
+            {
+                "role": "model" if m["role"] == "assistant" else "user",
+                "parts": [{"text": m["content"]}],
+            }
+            for m in messages
+            if m["role"] != "system"
+        ]
+        gen_cfg: dict[str, Any] = {"temperature": temperature}
+        if json_schema is not None:
+            gen_cfg["responseMimeType"] = "application/json"
+            gen_cfg["responseJsonSchema"] = json_schema
+
+        body: dict[str, Any] = {
+            "contents": contents,
+            "generationConfig": gen_cfg,
+        }
+        if system_parts:
+            body["systemInstruction"] = {"parts": system_parts}
+
+        resp = self._http.post(
+            url,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key.get_secret_value(),
+            },
+            json=body,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+
+        candidates = data.get("candidates") or []
+        if not candidates:
+            raise LLMResponseError("Gemini response contained no candidates")
+        parts = candidates[0].get("content", {}).get("parts", [])
+        text = "".join(p.get("text", "") for p in parts)
+        usage = data.get("usageMetadata", {})
+        return (
+            text,
+            int(usage.get("promptTokenCount", 0)),
+            int(usage.get("candidatesTokenCount", 0)),
+        )
+
+    def _call_openai_compatible(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float,
+        json_schema: dict[str, Any] | None,
+    ) -> tuple[str, int, int]:
+        api_key = self.settings.env.openai_api_key
+        if api_key is None:
+            raise LLMResponseError("OPENAI_API_KEY is not configured")
+
+        base_url = self.settings.env.openai_base_url.rstrip("/")
+        url = f"{base_url}/chat/completions"
+        body: dict[str, Any] = {
+            "model": self.settings.env.llm_model,
+            "messages": messages,
+            "temperature": temperature,
+        }
+        if json_schema is not None:
+            body["response_format"] = {"type": "json_object"}
+
+        resp = self._http.post(
+            url,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key.get_secret_value()}",
+            },
+            json=body,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+
+        choices = data.get("choices") or []
+        if not choices:
+            raise LLMResponseError("OpenAI-compatible response contained no choices")
+        text = choices[0].get("message", {}).get("content", "") or ""
+        usage = data.get("usage", {})
+        return (
+            text,
+            int(usage.get("prompt_tokens", 0)),
+            int(usage.get("completion_tokens", 0)),
+        )
+
+    def _call_ollama(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float,
+        json_schema: dict[str, Any] | None,
+    ) -> tuple[str, int, int]:
+        base_url = self.settings.env.ollama_base_url.rstrip("/")
+        url = f"{base_url}/api/chat"
+        body: dict[str, Any] = {
+            "model": self.settings.env.llm_model,
+            "messages": messages,
+            "stream": False,
+            "options": {"temperature": temperature},
+        }
+        if json_schema is not None:
+            body["format"] = json_schema
+
+        resp = self._http.post(url, json=body)
+        resp.raise_for_status()
+        data = resp.json()
+        text = data.get("message", {}).get("content", "") or ""
+        return (
+            text,
+            int(data.get("prompt_eval_count", 0)),
+            int(data.get("eval_count", 0)),
+        )
