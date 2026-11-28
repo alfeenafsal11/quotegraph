@@ -1,0 +1,116 @@
+domain: machinery
+id_prefix: MC
+currency: USD
+max_order_discount_pct: "15.0"
+rush_deadline_days: 7
+rush_surcharge_pct: "10.0"
+margin_floor: "0.15"
+
+segments: [startup, smb, enterprise]
+
+tax_rules:
+  - tax_class: equipment
+    rate_pct: "12.0"
+  - tax_class: parts
+    rate_pct: "8.0"
+  - tax_class: services
+    rate_pct: "10.0"
+
+discount_rules:
+  - id: early_sign
+    kind: early_sign
+    conditions: {}
+    pct: "7.0"
+    stackable: true
+  - id: loyalty
+    kind: loyalty
+    conditions: {}
+    pct: "6.0"
+    stackable: true
+  - id: enterprise_loyalty
+    kind: loyalty
+    conditions: {segment: enterprise, min_subtotal: 10000}
+    pct: "5.0"
+    stackable: true
+
+categories:
+  - name: Machines
+    code: MA
+    count: 18
+    unit: unit
+    tax_class: equipment
+    price_mu: 9.6
+    price_sigma: 0.45
+    min_qty_choices: [1, 1, 1]
+    max_qty_choices: [5, 10, null]
+  - name: Tooling
+    code: TL
+    count: 16
+    unit: set
+    tax_class: equipment
+    price_mu: 7.5
+    price_sigma: 0.4
+    min_qty_choices: [1, 1, 2]
+    max_qty_choices: [20, 50, null]
+  - name: SpareParts
+    code: PT
+    count: 16
+    unit: pack
+    tax_class: parts
+    price_mu: 6.1
+    price_sigma: 0.45
+    min_qty_choices: [1, 2, 5]
+    max_qty_choices: [50, 100, null]
+  - name: Installation
+    code: IS
+    count: 12
+    unit: day
+    tax_class: services
+    price_mu: 7.4
+    price_sigma: 0.3
+    min_qty_choices: [1, 2, 3]
+    max_qty_choices: [15, 30, null]
+  - name: SafetyCert
+    code: SC
+    count: 12
+    unit: audit
+    tax_class: services
+    price_mu: 7.8
+    price_sigma: 0.3
+    min_qty_choices: [1, 1, 1]
+    max_qty_choices: [5, 10, null]
+  - name: Maintenance
+    code: MN
+    count: 14
+    unit: month
+    tax_class: services
+    price_mu: 6.9
+    price_sigma: 0.35
+    min_qty_choices: [1, 6, 12]
+    max_qty_choices: [36, 60, null]
+  - name: Logistics
+    code: LG
+    count: 12
+    unit: shipment
+    tax_class: services
+    price_mu: 7.0
+    price_sigma: 0.4
+    min_qty_choices: [1, 1, 2]
+    max_qty_choices: [10, 20, null]
+
+targets:
+  total_items: 100
+  near_dup_groups: 9
+  requires_edges: 40
+  max_depth: 3
+  excludes_pairs: 14
+  bundles: 9
+  tiered_item_ratio: 0.40
+  clauses: 12
+  requests:
+    stream_train: 60
+    dev: 30
+    test: 60
+  min_depth2_ratio: 0.32
+  min_bundle_or_tier_ratio: 0.18
+  min_exclusion_trap_ratio: 0.12

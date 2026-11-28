@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "EV-VN-001",
+    "name": "Grand Oak Conference Hall",
+    "description": "A spacious indoor venue with natural lighting, ideal for corporate meetings and workshops.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "3547.82",
+    "unit_cost": "2018.34",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "conference",
+      "indoor",
+      "capacity-250",
+      "citycenter"
+    ],
+    "aliases": [
+      "OakHall",
+      "GOC"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-002",
+    "name": "Riverside Pavilion",
+    "description": "Open-air pavilion overlooking the river, perfect for receptions and outdoor ceremonies.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "5284.46",
+    "unit_cost": "3343.08",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "outdoor",
+      "reception",
+      "riverview",
+      "capacity-150"
+    ],
+    "aliases": [
+      "RiverPav",
+      "RivP"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-003",
+    "name": "Skyline Rooftop Terrace",
+    "description": "Modern rooftop terrace with city skyline views, suited for cocktail events and product launches.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "6511.32",
+    "unit_cost": "4753.29",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "rooftop",
+      "cityview",
+      "cocktail",
+      "capacity-100"
+    ],
+    "aliases": [
+      "SkyTerrace",
+      "SkyTop"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-004",
+    "name": "Heritage Ballroom",
+    "description": "Elegant ballroom with historic d\u00e9cor, accommodating large banquets and gala dinners.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "8273.96",
+    "unit_cost": "5385.94",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "ballroom",
+      "elegant",
+      "capacity-300",
+      "historic"
+    ],
+    "aliases": [
+      "Heritage",
+      "HB"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-005",
+    "name": "Tech Hub Auditorium",
+    "description": "State-of-the-art auditorium equipped with AV technology for tech conferences and seminars.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "5696.95",
+    "unit_cost": "3687.61",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "auditorium",
+      "av-equipped",
+      "tech",
+      "capacity-400"
+    ],
+    "aliases": [
+      "TechAud",
+      "THA"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-006",
+    "name": "Garden Grove Event Lawn",
+    "description": "Lush garden lawn offering a serene setting for weddings and outdoor festivals.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "4529.08",
+    "unit_cost": "3587.94",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "garden",
+      "outdoor",
+      "wedding",
+      "capacity-200"
+    ],
+    "aliases": [
+      "GroveLawn",
+      "GGEL"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-007",
+    "name": "Metro Expo Hall",
+    "description": "Large expo hall with modular booths, ideal for trade shows and exhibitions.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "2810.00",
+    "unit_cost": "1944.67",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "expo",
+      "modular",
+      "tradeshow",
+      "capacity-500"
+    ],
+    "aliases": [
+      "MetroHall",
+      "MEH"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-008",
+    "name": "Sunset Beachside Pavilion",
+    "description": "Beachside pavilion with sunset views, great for casual gatherings and beach parties.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "5432.16",
+    "unit_cost": "4228.85",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "beach",
+      "sunset",
+      "outdoor",
+      "capacity-120"
+    ],
+    "aliases": [
+      "BeachPav",
+      "SBP"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-009",
+    "name": "Standard Conference Hall",
+    "description": "A versatile hall with basic amenities, suitable for small to medium meetings.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "8143.88",
+    "unit_cost": "5189.35",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "conference",
+      "indoor",
+      "standard",
+      "capacity-150"
+    ],
+    "aliases": [
+      "StdHall",
+      "SCH"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-VN-010",
+    "name": "Premium Conference Hall",
+    "description": "An upgraded hall featuring premium lighting and sound, perfect for high\u2011profile events.",
+    "category": "Venue",
+    "unit": "day",
+    "unit_price": "3250.98",
+    "unit_cost": "2210.56",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "conference",
+      "indoor",
+      "premium",
+      "capacity-150"
+    ],
+    "aliases": [
+      "PremHall",
+      "PCH"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-AV-001",
+    "name": "Basic Sound System Package",
+    "description": "A reliable PA system with two powered speakers and a mixer for small venues.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "2683.79",
+    "unit_cost": "1604.48",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "audio",
+      "pa",
+      "small"
+    ],
+    "aliases": [
+      "basic sound",
+      "sound basic"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-002",
+    "name": "Premium Sound System Package",
+    "description": "High\u2011output speakers, subwoofers, and a digital mixer for medium to large events.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "2299.64",
+    "unit_cost": "1694.72",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "audio",
+      "pa",
+      "premium"
+    ],
+    "aliases": [
+      "premium sound",
+      "sound premium"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-003",
+    "name": "Standard Lighting Package",
+    "description": "LED wash lights and moving heads covering a 30\u2011foot stage area.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "3354.61",
+    "unit_cost": "2122.35",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "lighting",
+      "led",
+      "standard"
+    ],
+    "aliases": [
+      "std lighting",
+      "lighting std"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-004",
+    "name": "Pro Lighting Package",
+    "description": "Enhanced lighting with additional moving heads, gobos, and programmable scenes.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "2355.69",
+    "unit_cost": "1849.61",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "lighting",
+      "pro",
+      "advanced"
+    ],
+    "aliases": [
+      "pro lighting",
+      "lighting pro"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-005",
+    "name": "Video Projection Package",
+    "description": "1080p projector with a 16:9 screen and basic content playback.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "2355.47",
+    "unit_cost": "1673.07",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "video",
+      "projection",
+      "1080p"
+    ],
+    "aliases": [
+      "proj package",
+      "video proj"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-006",
+    "name": "4K Ultra HD Projection Package",
+    "description": "4K projector, high\u2011gain screen, and HDMI 2.0 support for crisp visuals.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "3084.77",
+    "unit_cost": "2049.58",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "video",
+      "4k",
+      "ultra"
+    ],
+    "aliases": [
+      "4k proj",
+      "ultra proj"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-007",
+    "name": "Live Stream Broadcast Package",
+    "description": "Standard streaming setup with a single camera, encoder, and platform integration.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "3228.48",
+    "unit_cost": "1778.54",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "streaming",
+      "live",
+      "basic"
+    ],
+    "aliases": [
+      "live stream",
+      "stream basic"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-008",
+    "name": "Enterprise Live Stream Package",
+    "description": "Multi\u2011camera switching, graphics overlay, and dedicated streaming bandwidth.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "3295.35",
+    "unit_cost": "2435.41",
+    "min_qty": 2,
+    "max_qty": 15,
+    "tags": [
+      "streaming",
+      "enterprise",
+      "advanced"
+    ],
+    "aliases": [
+      "enterprise stream",
+      "stream pro"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-009",
+    "name": "Stage Rigging Package",
+    "description": "Basic truss system, safety cables, and mounting hardware for a 20\u2011foot stage.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "2714.92",
+    "unit_cost": "1602.54",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "rigging",
+      "stage",
+      "basic"
+    ],
+    "aliases": [
+      "rigging basic",
+      "stage rig"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-010",
+    "name": "Deluxe Stage Rigging Package",
+    "description": "Extended truss, motorized lifts, and custom rigging solutions for large productions.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "3610.99",
+    "unit_cost": "2013.82",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "rigging",
+      "deluxe",
+      "large"
+    ],
+    "aliases": [
+      "rigging deluxe",
+      "stage deluxe"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-011",
+    "name": "Wireless Microphone Set",
+    "description": "Two handheld wireless mics with receiver and basic battery life.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "2343.19",
+    "unit_cost": "1726.25",
+    "min_qty": 2,
+    "max_qty": 15,
+    "tags": [
+      "audio",
+      "wireless",
+      "mic"
+    ],
+    "aliases": [
+      "wireless mic",
+      "mic set"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-012",
+    "name": "Advanced Wireless Mic Suite",
+    "description": "Four wireless mics, dual receivers, and extended battery for all\u2011day events.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "5302.84",
+    "unit_cost": "4007.41",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "audio",
+      "wireless",
+      "advanced"
+    ],
+    "aliases": [
+      "adv mic",
+      "mic suite"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-013",
+    "name": "Event DJ Console",
+    "description": "Compact DJ controller with built\u2011in mixer and basic effects.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "2329.32",
+    "unit_cost": "1773.99",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "dj",
+      "console",
+      "compact"
+    ],
+    "aliases": [
+      "dj console",
+      "dj basic"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-AV-014",
+    "name": "Professional DJ Console",
+    "description": "High\u2011end DJ setup with dual decks, performance pads, and advanced effects.",
+    "category": "AV",
+    "unit": "package",
+    "unit_price": "1550.83",
+    "unit_cost": "1168.10",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "dj",
+      "professional",
+      "highend"
+    ],
+    "aliases": [
+      "pro dj",
+      "dj pro"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-001",
+    "name": "Standard Stage Rental",
+    "description": "Provides a 20x30 ft modular stage with basic trussing and decking for up to 8 hours.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "1723.17",
+    "unit_cost": "1181.86",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "stage",
+      "rental",
+      "modular",
+      "basic"
+    ],
+    "aliases": [
+      "std-stage",
+      "stage-rental"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-002",
+    "name": "Premium Stage Rental",
+    "description": "Delivers a 30x40 ft reinforced stage with premium decking, integrated cable management, and 12\u2011hour support.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "940.31",
+    "unit_cost": "727.27",
+    "min_qty": 2,
+    "max_qty": 10,
+    "tags": [
+      "stage",
+      "rental",
+      "premium",
+      "reinforced"
+    ],
+    "aliases": [
+      "prem-stage",
+      "stage-premium"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-003",
+    "name": "Basic Stage Lighting",
+    "description": "Includes 8 LED wash lights with basic color mixing and DMX control for up to 6 fixtures.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "1605.90",
+    "unit_cost": "1132.98",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "lighting",
+      "basic",
+      "led",
+      "dmx"
+    ],
+    "aliases": [
+      "basic-light",
+      "stage-light"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-004",
+    "name": "Advanced Stage Lighting",
+    "description": "Offers 16 programmable moving head fixtures with full RGBW color and gobos, plus a lighting console.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "1668.89",
+    "unit_cost": "1315.38",
+    "min_qty": 2,
+    "max_qty": 20,
+    "tags": [
+      "lighting",
+      "advanced",
+      "movinghead",
+      "programming"
+    ],
+    "aliases": [
+      "adv-light",
+      "stage-pro-light"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-005",
+    "name": "Standard Audio System",
+    "description": "Provides a 2\u2011way speaker array, subwoofer, and wireless handheld mic for venues up to 500 attendees.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "2271.16",
+    "unit_cost": "1382.72",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "audio",
+      "standard",
+      "speakers",
+      "wireless"
+    ],
+    "aliases": [
+      "std-audio",
+      "audio-basic"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-006",
+    "name": "Pro Audio System",
+    "description": "Delivers a high\u2011output line array, dual subwoofers, and two wireless lavalier mics with advanced EQ presets.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "2926.18",
+    "unit_cost": "2062.35",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "audio",
+      "pro",
+      "linearray",
+      "lavaliers"
+    ],
+    "aliases": [
+      "pro-audio",
+      "audio-pro"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-007",
+    "name": "Stage Backdrop Kit",
+    "description": "A set of three interchangeable printed backdrops with quick\u2011change hardware for themed events.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "1879.29",
+    "unit_cost": "1167.90",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "backdrop",
+      "kit",
+      "print",
+      "quickchange"
+    ],
+    "aliases": [
+      "backdrop-kit",
+      "stage-bg"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-008",
+    "name": "Custom Stage Branding",
+    "description": "Full\u2011color vinyl graphics printed to size, applied directly to stage decking for brand visibility.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "2184.68",
+    "unit_cost": "1766.21",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "branding",
+      "custom",
+      "vinyl",
+      "graphics"
+    ],
+    "aliases": [
+      "brand-stage",
+      "custom-brand"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-009",
+    "name": "Stage Safety Barrier",
+    "description": "Modular safety rail system with lockable gates, suitable for crowd control around the stage perimeter.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "1857.65",
+    "unit_cost": "1487.73",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "safety",
+      "barrier",
+      "rail",
+      "crowdcontrol"
+    ],
+    "aliases": [
+      "safety-bar",
+      "stage-guard"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-010",
+    "name": "Rapid Assembly Service",
+    "description": "Two\u2011person crew assembles and disassembles the stage within 2 hours, including on\u2011site testing.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "1299.03",
+    "unit_cost": "831.31",
+    "min_qty": 2,
+    "max_qty": 20,
+    "tags": [
+      "service",
+      "rapid",
+      "assembly",
+      "crew"
+    ],
+    "aliases": [
+      "fast-assemble",
+      "quick-setup"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-011",
+    "name": "Extended Stage Coverage",
+    "description": "Adds 10 ft extensions to each side of the stage, increasing usable area by 33% without extra trussing.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "1063.64",
+    "unit_cost": "621.65",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "extension",
+      "coverage",
+      "stage",
+      "expand"
+    ],
+    "aliases": [
+      "stage-extend",
+      "extend-stage"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-ST-012",
+    "name": "Eco-friendly Stage Flooring",
+    "description": "Recyclable bamboo decking tiles with anti\u2011slip coating, suitable for indoor and outdoor events.",
+    "category": "Staging",
+    "unit": "unit",
+    "unit_price": "963.57",
+    "unit_cost": "738.73",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "eco",
+      "flooring",
+      "bamboo",
+      "recyclable"
+    ],
+    "aliases": [
+      "eco-floor",
+      "green-stage"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-CT-001",
+    "name": "Classic Buffet",
+    "description": "A timeless selection of hot and cold dishes served family-style for any event size.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "436.52",
+    "unit_cost": "243.63",
+    "min_qty": 2,
+    "max_qty": 100,
+    "tags": [
+      "buffet",
+      "standard",
+      "fullservice"
+    ],
+    "aliases": [
+      "classic",
+      "buffet"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-002",
+    "name": "Classic Buffet Plus",
+    "description": "Enhanced version of the Classic Buffet with premium protein options and gourmet desserts.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "1429.83",
+    "unit_cost": "809.26",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "buffet",
+      "premium",
+      "fullservice"
+    ],
+    "aliases": [
+      "plus",
+      "classicplus"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-003",
+    "name": "Elegant Plated Dinner",
+    "description": "Three-course plated dinner with chef\u2011crafted entrees and seasonal sides.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "522.91",
+    "unit_cost": "394.83",
+    "min_qty": 5,
+    "max_qty": 50,
+    "tags": [
+      "plated",
+      "elegant",
+      "fine"
+    ],
+    "aliases": [
+      "elegant",
+      "plated"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-004",
+    "name": "Cocktail Reception",
+    "description": "Assorted hors d'oeuvres and signature cocktails for a stylish standing reception.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "817.72",
+    "unit_cost": "512.52",
+    "min_qty": 1,
+    "max_qty": 100,
+    "tags": [
+      "cocktail",
+      "horsdoeuvre",
+      "standing"
+    ],
+    "aliases": [
+      "cocktail",
+      "reception"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-005",
+    "name": "Family Style Feast",
+    "description": "Large trays of comfort foods served family\u2011style for a relaxed, communal vibe.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "392.88",
+    "unit_cost": "239.44",
+    "min_qty": 2,
+    "max_qty": 100,
+    "tags": [
+      "family",
+      "comfort",
+      "casual"
+    ],
+    "aliases": [
+      "feast",
+      "family"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-006",
+    "name": "Vegan Gourmet",
+    "description": "Plant\u2011based gourmet menu featuring seasonal vegetables, legumes, and creative sauces.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "561.70",
+    "unit_cost": "457.71",
+    "min_qty": 5,
+    "max_qty": null,
+    "tags": [
+      "vegan",
+      "gourmet",
+      "healthy"
+    ],
+    "aliases": [
+      "vegan",
+      "gourmet"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-007",
+    "name": "Seafood Extravaganza",
+    "description": "Fresh seafood stations with oysters, shrimp cocktail, and grilled fish selections.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "1303.53",
+    "unit_cost": "943.04",
+    "min_qty": 1,
+    "max_qty": 100,
+    "tags": [
+      "seafood",
+      "stations",
+      "luxury"
+    ],
+    "aliases": [
+      "seafood",
+      "extravaganza"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-008",
+    "name": "BBQ Picnic",
+    "description": "Outdoor BBQ with smoked ribs, grilled veggies, and classic sides for casual gatherings.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "904.81",
+    "unit_cost": "601.27",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "bbq",
+      "outdoor",
+      "casual"
+    ],
+    "aliases": [
+      "bbq",
+      "picnic"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-009",
+    "name": "Breakfast Brunch",
+    "description": "Morning spread of pastries, eggs, fresh fruit, and coffee bar for early events.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "728.82",
+    "unit_cost": "578.82",
+    "min_qty": 2,
+    "max_qty": 100,
+    "tags": [
+      "breakfast",
+      "brunch",
+      "morning"
+    ],
+    "aliases": [
+      "brunch",
+      "breakfast"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-010",
+    "name": "International Tapas",
+    "description": "Small plates inspired by global cuisines, perfect for mingling and tasting.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "894.05",
+    "unit_cost": "572.07",
+    "min_qty": 5,
+    "max_qty": 50,
+    "tags": [
+      "tapas",
+      "global",
+      "smallplates"
+    ],
+    "aliases": [
+      "tapas",
+      "international"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-011",
+    "name": "Dessert Showcase",
+    "description": "An array of mini desserts, pastries, and a chocolate fountain for sweet endings.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "728.97",
+    "unit_cost": "477.51",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "dessert",
+      "sweet",
+      "showcase"
+    ],
+    "aliases": [
+      "dessert",
+      "showcase"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-012",
+    "name": "Coffee & Pastry Bar",
+    "description": "Artisan coffee station paired with fresh pastries and gluten\u2011free options.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "417.39",
+    "unit_cost": "296.09",
+    "min_qty": 5,
+    "max_qty": 50,
+    "tags": [
+      "coffee",
+      "pastry",
+      "break"
+    ],
+    "aliases": [
+      "coffee",
+      "pastry"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-013",
+    "name": "Mediterranean Mezze",
+    "description": "A colorful spread of dips, breads, olives, and grilled kebabs for a Mediterranean vibe.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "518.42",
+    "unit_cost": "343.75",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "mediterranean",
+      "mezze",
+      "shareable"
+    ],
+    "aliases": [
+      "mezze",
+      "med"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-CT-014",
+    "name": "Sushi & Sashimi Bar",
+    "description": "Live sushi station with master chefs preparing rolls, nigiri, and sashimi on demand.",
+    "category": "Catering",
+    "unit": "guest_tier",
+    "unit_price": "1148.82",
+    "unit_cost": "916.89",
+    "min_qty": 2,
+    "max_qty": 50,
+    "tags": [
+      "sushi",
+      "live",
+      "asian"
+    ],
+    "aliases": [
+      "sushi",
+      "bar"
+    ],
+    "tax_class": "catering"
+  },
+  {
+    "id": "EV-SF-001",
+    "name": "Event Staff \u2013 Standard Shift",
+    "description": "Provides basic event assistance including guest greeting and crowd control for a single shift.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "471.25",
+    "unit_cost": "339.39",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "staffing",
+      "event",
+      "standard",
+      "shift"
+    ],
+    "aliases": [
+      "event staff",
+      "standard"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-002",
+    "name": "Event Staff \u2013 Pro Shift",
+    "description": "Enhanced event staffing with senior personnel, advanced crowd management, and on\u2011site coordination for a single shift.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "551.55",
+    "unit_cost": "317.04",
+    "min_qty": 2,
+    "max_qty": 30,
+    "tags": [
+      "staffing",
+      "event",
+      "pro",
+      "shift"
+    ],
+    "aliases": [
+      "event pro",
+      "pro"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-003",
+    "name": "Security Guard \u2013 Day Shift",
+    "description": "Trained security personnel to monitor entrances, perform bag checks, and ensure safety during daytime hours.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "597.54",
+    "unit_cost": "333.52",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "security",
+      "day",
+      "shift",
+      "staffing"
+    ],
+    "aliases": [
+      "day guard",
+      "security"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-004",
+    "name": "Security Guard \u2013 Night Shift",
+    "description": "Experienced security officers providing 24\u2011hour venue protection, patrols, and incident response during night hours.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "451.50",
+    "unit_cost": "286.26",
+    "min_qty": 4,
+    "max_qty": 30,
+    "tags": [
+      "security",
+      "night",
+      "shift",
+      "staffing"
+    ],
+    "aliases": [
+      "night guard",
+      "security"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-005",
+    "name": "Catering Assistant \u2013 Shift",
+    "description": "Supports kitchen staff with food prep, service, and cleanup for a full event shift.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "580.95",
+    "unit_cost": "446.94",
+    "min_qty": 2,
+    "max_qty": 50,
+    "tags": [
+      "catering",
+      "assistant",
+      "food",
+      "shift"
+    ],
+    "aliases": [
+      "catering aid",
+      "assistant"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-006",
+    "name": "Audio\u2011Visual Technician \u2013 Shift",
+    "description": "Handles setup, operation, and troubleshooting of sound, lighting, and video equipment throughout the event.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "496.94",
+    "unit_cost": "315.72",
+    "min_qty": 4,
+    "max_qty": 30,
+    "tags": [
+      "av",
+      "technician",
+      "audio",
+      "visual"
+    ],
+    "aliases": [
+      "av tech",
+      "technician"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-007",
+    "name": "Usher \u2013 Shift",
+    "description": "Guides attendees to their seats, distributes programs, and assists with venue navigation.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "715.23",
+    "unit_cost": "393.45",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "usher",
+      "guest",
+      "navigation",
+      "shift"
+    ],
+    "aliases": [
+      "seat guide",
+      "usher"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-008",
+    "name": "Ticketing Agent \u2013 Shift",
+    "description": "Manages ticket sales, scans passes, and resolves entry issues for a complete event shift.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "735.17",
+    "unit_cost": "456.27",
+    "min_qty": 2,
+    "max_qty": 50,
+    "tags": [
+      "ticketing",
+      "agent",
+      "sales",
+      "shift"
+    ],
+    "aliases": [
+      "ticket agent",
+      "ticketing"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-009",
+    "name": "Stagehand \u2013 Shift",
+    "description": "Provides on\u2011stage support, set changes, and equipment handling during performances.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "310.19",
+    "unit_cost": "232.21",
+    "min_qty": 2,
+    "max_qty": 50,
+    "tags": [
+      "stage",
+      "hand",
+      "setup",
+      "shift"
+    ],
+    "aliases": [
+      "stage crew",
+      "hand"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-010",
+    "name": "Cleaning Crew \u2013 Shift",
+    "description": "Ensures venue cleanliness before, during, and after the event, handling waste and sanitation.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "428.22",
+    "unit_cost": "264.92",
+    "min_qty": 1,
+    "max_qty": 30,
+    "tags": [
+      "cleaning",
+      "crew",
+      "maintenance",
+      "shift"
+    ],
+    "aliases": [
+      "clean crew",
+      "cleaning"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-011",
+    "name": "VIP Host \u2013 Shift",
+    "description": "Offers personalized assistance to VIP guests, including lounge access, catering coordination, and special requests.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "787.91",
+    "unit_cost": "638.75",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "vip",
+      "host",
+      "service",
+      "shift"
+    ],
+    "aliases": [
+      "vip host",
+      "host"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-SF-012",
+    "name": "Logistics Coordinator \u2013 Shift",
+    "description": "Oversees equipment delivery, vendor coordination, and on\u2011site logistics for the duration of the event.",
+    "category": "Staffing",
+    "unit": "shift",
+    "unit_price": "270.05",
+    "unit_cost": "166.05",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "logistics",
+      "coordination",
+      "vendor",
+      "shift"
+    ],
+    "aliases": [
+      "logistics",
+      "coordinator"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-PM-001",
+    "name": "Standard Event Permit",
+    "description": "Covers basic permissions for indoor gatherings up to 500 attendees.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "729.09",
+    "unit_cost": "438.14",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "event",
+      "indoor",
+      "basic",
+      "permit"
+    ],
+    "aliases": [
+      "standard",
+      "event-permit"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-002",
+    "name": "Standard Event Permit \u2013 Pro",
+    "description": "Includes all standard features plus priority processing and extended support.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "581.69",
+    "unit_cost": "390.26",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "event",
+      "indoor",
+      "pro",
+      "permit"
+    ],
+    "aliases": [
+      "pro",
+      "event-pro"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-003",
+    "name": "Outdoor Concert Permit",
+    "description": "Authorizes open-air music events with sound amplification up to 10,000 attendees.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "342.20",
+    "unit_cost": "227.85",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "outdoor",
+      "concert",
+      "sound",
+      "permit"
+    ],
+    "aliases": [
+      "concert",
+      "outdoor"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-004",
+    "name": "Outdoor Concert Permit \u2013 Premium",
+    "description": "Adds crowd management services and additional noise compliance checks.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "604.01",
+    "unit_cost": "433.04",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "outdoor",
+      "concert",
+      "premium",
+      "permit"
+    ],
+    "aliases": [
+      "premium",
+      "concert-premium"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-005",
+    "name": "Food Vendor Permit",
+    "description": "Allows temporary food sales at event venues, covering health inspections.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "410.09",
+    "unit_cost": "258.93",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "food",
+      "vendor",
+      "temporary",
+      "permit"
+    ],
+    "aliases": [
+      "food",
+      "vendor"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-006",
+    "name": "Food Vendor Permit \u2013 Plus",
+    "description": "Provides extended operating hours and multiple vendor slots.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "573.84",
+    "unit_cost": "425.85",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "food",
+      "vendor",
+      "plus",
+      "permit"
+    ],
+    "aliases": [
+      "plus",
+      "food-plus"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-007",
+    "name": "Street Closure Permit",
+    "description": "Grants permission to close public streets for event setups up to 8 hours.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "557.49",
+    "unit_cost": "441.24",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "street",
+      "closure",
+      "public",
+      "permit"
+    ],
+    "aliases": [
+      "street",
+      "closure"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-008",
+    "name": "Street Closure Permit \u2013 Extended",
+    "description": "Extends closure duration to 24 hours and includes traffic reroute assistance.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "438.87",
+    "unit_cost": "241.39",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "street",
+      "closure",
+      "extended",
+      "permit"
+    ],
+    "aliases": [
+      "extended",
+      "street-extended"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-009",
+    "name": "Temporary Structure Permit",
+    "description": "Covers erection of temporary stages, tents, and booths for up to 48 hours.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "453.95",
+    "unit_cost": "301.07",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "temporary",
+      "structure",
+      "stage",
+      "permit"
+    ],
+    "aliases": [
+      "structure",
+      "temp"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-PM-010",
+    "name": "Temporary Structure Permit \u2013 Enterprise",
+    "description": "Offers unlimited duration, engineering review, and on-site inspections.",
+    "category": "Permits",
+    "unit": "permit",
+    "unit_price": "494.79",
+    "unit_cost": "402.54",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "temporary",
+      "structure",
+      "enterprise",
+      "permit"
+    ],
+    "aliases": [
+      "enterprise",
+      "temp-enterprise"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-IN-001",
+    "name": "Standard Event Liability Policy",
+    "description": "Covers third\u2011party bodily injury and property damage up to $500,000 for small to medium events.",
+    "category": "Insurance",
+    "unit": "policy",
+    "unit_price": "1359.59",
+    "unit_cost": "1023.42",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "liability",
+      "event",
+      "standard",
+      "policy"
+    ],
+    "aliases": [
+      "StdLiab",
+      "EventLiabStd"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-IN-002",
+    "name": "Premium Event Liability Policy",
+    "description": "Provides enhanced coverage up to $2\u202fmillion with added legal defense for large-scale events.",
+    "category": "Insurance",
+    "unit": "policy",
+    "unit_price": "831.76",
+    "unit_cost": "600.69",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "liability",
+      "event",
+      "premium",
+      "policy"
+    ],
+    "aliases": [
+      "PremLiab",
+      "EventLiabPro"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-IN-003",
+    "name": "Event Cancellation Coverage",
+    "description": "Reimburses non\u2011refundable deposits if the event is cancelled due to covered reasons.",
+    "category": "Insurance",
+    "unit": "policy",
+    "unit_price": "1086.09",
+    "unit_cost": "810.93",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "cancellation",
+      "event",
+      "coverage"
+    ],
+    "aliases": [
+      "CancelCov",
+      "EventCancel"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-IN-004",
+    "name": "Comprehensive Event Cancellation Coverage",
+    "description": "Extends reimbursement to include lost ticket sales and vendor fees for cancellations.",
+    "category": "Insurance",
+    "unit": "policy",
+    "unit_price": "1562.23",
+    "unit_cost": "1271.20",
+    "min_qty": 1,
+    "max_qty": 3,
+    "tags": [
+      "cancellation",
+      "comprehensive",
+      "event"
+    ],
+    "aliases": [
+      "CompCancel",
+      "FullCancel"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-IN-005",
+    "name": "Venue Damage Protection",
+    "description": "Protects against accidental damage to the venue up to $250,000.",
+    "category": "Insurance",
+    "unit": "policy",
+    "unit_price": "741.83",
+    "unit_cost": "528.63",
+    "min_qty": 1,
+    "max_qty": 3,
+    "tags": [
+      "venue",
+      "damage",
+      "protection"
+    ],
+    "aliases": [
+      "VenueProt",
+      "DamageProt"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-IN-006",
+    "name": "Venue Damage Protection Plus",
+    "description": "Adds coverage for equipment loss and higher limits up to $500,000.",
+    "category": "Insurance",
+    "unit": "policy",
+    "unit_price": "817.74",
+    "unit_cost": "530.97",
+    "min_qty": 1,
+    "max_qty": 3,
+    "tags": [
+      "venue",
+      "damage",
+      "plus",
+      "protection"
+    ],
+    "aliases": [
+      "VenuePlus",
+      "DamagePlus"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-IN-007",
+    "name": "Attendee Accident Insurance",
+    "description": "Offers medical expense coverage for attendees injured during the event.",
+    "category": "Insurance",
+    "unit": "policy",
+    "unit_price": "948.49",
+    "unit_cost": "730.92",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "attendee",
+      "accident",
+      "insurance"
+    ],
+    "aliases": [
+      "AttAcc",
+      "AccidentIns"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-IN-008",
+    "name": "Attendee Accident Insurance Pro",
+    "description": "Includes travel accident benefits and higher medical limits for premium events.",
+    "category": "Insurance",
+    "unit": "policy",
+    "unit_price": "896.29",
+    "unit_cost": "687.47",
+    "min_qty": 1,
+    "max_qty": 3,
+    "tags": [
+      "attendee",
+      "accident",
+      "pro",
+      "insurance"
+    ],
+    "aliases": [
+      "AttAccPro",
+      "AccidentPro"
+    ],
+    "tax_class": "venue"
+  },
+  {
+    "id": "EV-DC-001",
+    "name": "Starlight Ballroom Canopy",
+    "description": "A shimmering fabric canopy that adds a celestial ambience to any ballroom zone.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "1795.14",
+    "unit_cost": "1222.69",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "canopy",
+      "ballroom",
+      "celestial",
+      "fabric"
+    ],
+    "aliases": [
+      "starlight canopy",
+      "ballroom canopy"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-002",
+    "name": "Starlight Ballroom Canopy Pro",
+    "description": "Enhanced version with integrated LED lighting and modular sections for flexible coverage.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "1054.19",
+    "unit_cost": "583.34",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "canopy",
+      "ballroom",
+      "led",
+      "modular"
+    ],
+    "aliases": [
+      "starlight pro",
+      "ballroom pro"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-003",
+    "name": "Glamour Gala Arch",
+    "description": "A glittering archway perfect for entrance zones, featuring mirrored panels and rose gold accents.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "672.35",
+    "unit_cost": "519.89",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "arch",
+      "entrance",
+      "glitter",
+      "rosegold"
+    ],
+    "aliases": [
+      "gala arch",
+      "glam arch"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-004",
+    "name": "Neon Pulse LED Walls",
+    "description": "Dynamic LED wall panels that pulse with customizable colors for high\u2011energy zones.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "864.48",
+    "unit_cost": "612.05",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "led",
+      "wall",
+      "dynamic",
+      "neon"
+    ],
+    "aliases": [
+      "neon walls",
+      "pulse led"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-005",
+    "name": "Vintage Velvet Drapes",
+    "description": "Luxurious deep\u2011red velvet drapes that bring classic elegance to stage zones.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "1716.53",
+    "unit_cost": "1004.57",
+    "min_qty": 2,
+    "max_qty": 20,
+    "tags": [
+      "drapes",
+      "velvet",
+      "vintage",
+      "stage"
+    ],
+    "aliases": [
+      "velvet drapes",
+      "vintage drapes"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-006",
+    "name": "Crystal Cascade Centerpiece",
+    "description": "A towering crystal sculpture that reflects light, ideal for banquet tables.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "799.00",
+    "unit_cost": "470.64",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "centerpiece",
+      "crystal",
+      "banquet",
+      "light"
+    ],
+    "aliases": [
+      "crystal centerpiece",
+      "cascade"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-007",
+    "name": "EcoGlow Bamboo Lanterns",
+    "description": "Sustainable bamboo lanterns with solar\u2011charged LED cores for eco\u2011friendly lighting.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "784.29",
+    "unit_cost": "529.10",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "lantern",
+      "bamboo",
+      "solar",
+      "eco"
+    ],
+    "aliases": [
+      "eco lantern",
+      "bamboo glow"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-008",
+    "name": "Royal Red Carpet Runner",
+    "description": "Premium red carpet runner with gold edging, adding regal flair to entrance zones.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "1027.60",
+    "unit_cost": "832.28",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "carpet",
+      "red",
+      "royal",
+      "entrance"
+    ],
+    "aliases": [
+      "red carpet",
+      "royal runner"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-009",
+    "name": "Aurora Sky Projection Dome",
+    "description": "A dome that projects moving aurora borealis visuals, creating immersive sky effects.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "898.43",
+    "unit_cost": "513.53",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "dome",
+      "projection",
+      "aurora",
+      "immersive"
+    ],
+    "aliases": [
+      "sky dome",
+      "aurora dome"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-DC-010",
+    "name": "Midnight Mirage Lounge",
+    "description": "A lounge setup with dark fabrics and subtle backlighting for intimate evening zones.",
+    "category": "Decor",
+    "unit": "zone",
+    "unit_price": "723.33",
+    "unit_cost": "551.34",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "lounge",
+      "midnight",
+      "intimate",
+      "backlighting"
+    ],
+    "aliases": [
+      "mirage lounge",
+      "midnight lounge"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-001",
+    "name": "City Shuttle Service",
+    "description": "Standard shuttle buses providing scheduled trips between event venues and hotels.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "635.54",
+    "unit_cost": "424.26",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "shuttle",
+      "standard",
+      "bus",
+      "event"
+    ],
+    "aliases": [
+      "cityshuttle",
+      "shuttle"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-002",
+    "name": "Premium City Shuttle",
+    "description": "Enhanced shuttle service with extra legroom and onboard Wi\u2011Fi for event attendees.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "1094.15",
+    "unit_cost": "744.16",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "shuttle",
+      "premium",
+      "bus",
+      "wifi"
+    ],
+    "aliases": [
+      "cityshuttlepro",
+      "premiumshuttle"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-003",
+    "name": "Airport Express Bus",
+    "description": "Fast bus routes linking the airport to major conference centers on a per\u2011trip basis.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "868.00",
+    "unit_cost": "518.09",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "airport",
+      "express",
+      "bus"
+    ],
+    "aliases": [
+      "airbus",
+      "expressbus"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-004",
+    "name": "Luxury Limousine",
+    "description": "High\u2011end limousine rides offering door\u2011to\u2011door service for VIP guests.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "824.17",
+    "unit_cost": "587.29",
+    "min_qty": 2,
+    "max_qty": 15,
+    "tags": [
+      "limousine",
+      "luxury",
+      "vip"
+    ],
+    "aliases": [
+      "limo",
+      "luxlim"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-005",
+    "name": "Eco Bike Rental",
+    "description": "Eco\u2011friendly bicycles available for short trips around the event campus.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "1318.65",
+    "unit_cost": "880.62",
+    "min_qty": 2,
+    "max_qty": 15,
+    "tags": [
+      "bike",
+      "eco",
+      "rental"
+    ],
+    "aliases": [
+      "ecobike",
+      "bike"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-006",
+    "name": "Event Shuttle Van",
+    "description": "Mid\u2011size vans shuttling attendees between satellite venues and parking lots.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "569.44",
+    "unit_cost": "342.59",
+    "min_qty": 1,
+    "max_qty": 30,
+    "tags": [
+      "van",
+      "shuttle",
+      "event"
+    ],
+    "aliases": [
+      "evvan",
+      "shuttlevan"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-007",
+    "name": "VIP Coach",
+    "description": "Spacious coach buses with premium seating for large corporate groups.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "682.17",
+    "unit_cost": "399.24",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "coach",
+      "vip",
+      "luxury"
+    ],
+    "aliases": [
+      "vipcoach",
+      "coach"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-008",
+    "name": "Compact Golf Cart",
+    "description": "Small electric carts for quick trips across large outdoor event grounds.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "934.49",
+    "unit_cost": "679.79",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "golf",
+      "cart",
+      "compact"
+    ],
+    "aliases": [
+      "golfcart",
+      "cart"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-009",
+    "name": "Metro Rail Pass",
+    "description": "Unlimited metro rail trips for attendees staying within the city during the event.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "332.65",
+    "unit_cost": "248.26",
+    "min_qty": 2,
+    "max_qty": 15,
+    "tags": [
+      "metro",
+      "rail",
+      "pass"
+    ],
+    "aliases": [
+      "metro",
+      "railpass"
+    ],
+    "tax_class": "production"
+  },
+  {
+    "id": "EV-TR-010",
+    "name": "RideShare Pool",
+    "description": "Shared ride\u2011hailing trips that match attendees heading to the same venue.",
+    "category": "Transport",
+    "unit": "trip",
+    "unit_price": "855.32",
+    "unit_cost": "505.30",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "rideshare",
+      "pool",
+      "trip"
+    ],
+    "aliases": [
+      "pool",
+      "rideshare"
+    ],
+    "tax_class": "production"
+  }
+]

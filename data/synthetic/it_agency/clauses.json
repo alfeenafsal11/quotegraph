@@ -1,0 +1,183 @@
+[
+  {
+    "id": "CL-01",
+    "title": "Standard Payment Terms",
+    "category": "payment",
+    "text": "Payment is due within 30 days of invoice receipt.",
+    "values": {
+      "payment_days": 30
+    },
+    "applies_to": [
+      "IT-IN-005",
+      "IT-IN-010",
+      "IT-HO-004",
+      "IT-IN-002"
+    ]
+  },
+  {
+    "id": "CL-02",
+    "title": "Enterprise Net-45 Terms",
+    "category": "payment",
+    "text": "Enterprise invoices are payable within 45 days of receipt.",
+    "values": {
+      "payment_days": 45
+    },
+    "applies_to": [
+      "IT-BE-009",
+      "IT-BE-004",
+      "IT-QA-001",
+      "IT-IN-005"
+    ]
+  },
+  {
+    "id": "CL-03",
+    "title": "Upfront Deposit",
+    "category": "payment",
+    "text": "A 25% upfront deposit is required prior to commencement of services.",
+    "values": {
+      "deposit_pct": 25
+    },
+    "applies_to": [
+      "IT-IN-003",
+      "IT-HO-001",
+      "IT-LI-003",
+      "IT-FE-009"
+    ]
+  },
+  {
+    "id": "CL-04",
+    "title": "Standard Warranty",
+    "category": "warranty",
+    "text": "The deliverables are warranted for 12 months from acceptance.",
+    "values": {
+      "warranty_months": 12
+    },
+    "applies_to": [
+      "IT-TR-003",
+      "IT-HO-010",
+      "IT-HO-001",
+      "IT-TR-002"
+    ]
+  },
+  {
+    "id": "CL-05",
+    "title": "Extended Warranty",
+    "category": "warranty",
+    "text": "An extended warranty of 24 months applies to the deliverables.",
+    "values": {
+      "warranty_months": 24
+    },
+    "applies_to": [
+      "IT-DS-006",
+      "IT-FE-014",
+      "IT-SP-003",
+      "IT-QA-006"
+    ]
+  },
+  {
+    "id": "CL-06",
+    "title": "Standard Delivery SLA",
+    "category": "delivery",
+    "text": "Standard delivery shall occur within 14 days after project kickoff.",
+    "values": {
+      "delivery_days": 14
+    },
+    "applies_to": [
+      "IT-SP-003",
+      "IT-QA-009",
+      "IT-DS-003",
+      "IT-BE-009"
+    ]
+  },
+  {
+    "id": "CL-07",
+    "title": "Expedited Delivery SLA",
+    "category": "delivery",
+    "text": "Expedited delivery will be completed within 5 days of order confirmation.",
+    "values": {
+      "delivery_days": 5
+    },
+    "applies_to": [
+      "IT-IN-004",
+      "IT-SP-007",
+      "IT-HO-007",
+      "IT-TR-003"
+    ]
+  },
+  {
+    "id": "CL-08",
+    "title": "Cancellation Policy",
+    "category": "cancellation",
+    "text": "Cancellations require 14 days' notice and incur a fee of 15% of the contract value.",
+    "values": {
+      "notice_days": 14,
+      "fee_pct": 15
+    },
+    "applies_to": [
+      "IT-HO-008",
+      "IT-FE-011",
+      "IT-IN-012",
+      "IT-HO-004"
+    ]
+  },
+  {
+    "id": "CL-09",
+    "title": "Change Order Policy",
+    "category": "scope",
+    "text": "Change orders must be approved within 3 business days of submission.",
+    "values": {
+      "approval_days": 3
+    },
+    "applies_to": [
+      "IT-QA-005",
+      "IT-HO-008",
+      "IT-TR-004",
+      "IT-FE-002"
+    ]
+  },
+  {
+    "id": "CL-10",
+    "title": "Support Response SLA",
+    "category": "sla",
+    "text": "Support requests will receive an initial response within 4 hours.",
+    "values": {
+      "response_hours": 4
+    },
+    "applies_to": [
+      "IT-SP-004",
+      "IT-DS-008",
+      "IT-HO-009",
+      "IT-QA-005"
+    ]
+  },
+  {
+    "id": "CL-11",
+    "title": "Confidentiality & IP",
+    "category": "legal",
+    "text": "Confidentiality and IP obligations survive for 3 years after termination.",
+    "values": {
+      "term_years": 3
+    },
+    "applies_to": [
+      "IT-SP-007",
+      "IT-FE-012",
+      "IT-BE-009",
+      "IT-FE-008"
+    ]
+  },
+  {
+    "id": "CL-12",
+    "title": "Quote Validity",
+    "category": "general",
+    "text": "Quotes are valid for 30 days from the date of issuance.",
+    "values": {
+      "validity_days": 30
+    },
+    "applies_to": [
+      "IT-HO-002",
+      "IT-BE-014",
+      "IT-LI-007",
+      "IT-TR-001"
+    ]
+  }
+]

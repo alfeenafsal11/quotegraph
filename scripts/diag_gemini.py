@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -34,7 +35,11 @@ def _post_diag(
             text = "".join(p.get("text", "") for p in parts)
             print(f"[{label}] text={text!r}")
         else:
-            print(f"[{label}] error={resp.text[:300]}")
+            if resp.status_code == 429:
+                body_up = resp.text.upper()
+                ltype = next((t for t in ("TPD", "TPM", "RPD", "RPM") if t in body_up), "UNKNOWN")
+                print(f"[{label}] 429_limit_type={ltype}")
+            print(f"[{label}] error={resp.text[:400]}")
     except Exception as exc:
         elapsed = time.monotonic() - t0
         print(f"[{label}] exception={type(exc).__name__}: {exc} elapsed={elapsed:.2f}s")
@@ -48,10 +53,15 @@ def main() -> int:
         return 2
 
     model = (
-        settings.env.llm_model
-        if settings.env.llm_provider == "gemini"
-        else "gemini-3.8-flash"
+        os.getenv("LLM_MODEL")
+        or (
+            settings.env.llm_model
+            if settings.env.llm_provider == "gemini"
+            else "gemini-3.8-flash"
+        )
     )
+    if model.startswith("models/"):
+        model = model[len("models/") :]
     headers = {
         "Content-Type": "application/json",
         "x-goog-api-key": api_key.get_secret_value(),

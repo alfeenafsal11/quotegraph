@@ -1,0 +1,2158 @@
+[
+  {
+    "id": "MC-MA-001",
+    "name": "Hydraulic Press Standard",
+    "description": "A 10-ton hydraulic press suitable for medium-scale metal forming tasks.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "14871.76",
+    "unit_cost": "10394.94",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "hydraulic",
+      "press",
+      "metalforming"
+    ],
+    "aliases": [
+      "HP-Std",
+      "HydPress"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-002",
+    "name": "Hydraulic Press Pro",
+    "description": "An upgraded 15-ton hydraulic press with enhanced pressure control for high-precision work.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "15353.27",
+    "unit_cost": "11930.27",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "hydraulic",
+      "press",
+      "precision"
+    ],
+    "aliases": [
+      "HP-Pro",
+      "HydPressPro"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-003",
+    "name": "CNC Milling Machine X200",
+    "description": "A 5-axis CNC milling machine delivering high-precision machining for complex parts.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "13350.94",
+    "unit_cost": "9049.81",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "cnc",
+      "milling",
+      "5axis"
+    ],
+    "aliases": [
+      "X200",
+      "CNC-Mill"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-004",
+    "name": "Industrial Laser Cutter 1500W",
+    "description": "1500W fiber laser cutter for fast, clean cuts on steel and aluminum sheets.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "36914.68",
+    "unit_cost": "27374.64",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "laser",
+      "cutter",
+      "fiber"
+    ],
+    "aliases": [
+      "Laser1500",
+      "ILC"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-005",
+    "name": "Automated Assembly Robot Arm",
+    "description": "Six-axis robot arm with programmable motions for automated assembly lines.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "19564.80",
+    "unit_cost": "12183.32",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "robot",
+      "assembly",
+      "automation"
+    ],
+    "aliases": [
+      "RobotArm",
+      "AARA"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-006",
+    "name": "Heavy-Duty Conveyor Belt 5m",
+    "description": "5-meter heavy-duty conveyor belt designed for continuous material transport.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "17336.25",
+    "unit_cost": "14086.94",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "conveyor",
+      "belt",
+      "heavy-duty"
+    ],
+    "aliases": [
+      "Conv5m",
+      "HDCB"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-007",
+    "name": "Pneumatic Drill 800W",
+    "description": "800W pneumatic drill offering high torque for drilling in tough materials.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "6852.70",
+    "unit_cost": "5383.82",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "pneumatic",
+      "drill",
+      "high-torque"
+    ],
+    "aliases": [
+      "P-Drill",
+      "800W"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-008",
+    "name": "Vertical CNC Lathe V300",
+    "description": "Vertical CNC lathe with automatic tool changer for precision turning.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "14571.99",
+    "unit_cost": "11323.36",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "cnc",
+      "lathe",
+      "vertical"
+    ],
+    "aliases": [
+      "V300",
+      "VertLathe"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-009",
+    "name": "Industrial 3D Printer Pro",
+    "description": "Large-format 3D printer capable of printing metal and polymer components.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "23640.82",
+    "unit_cost": "16861.31",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "3dprinter",
+      "industrial",
+      "metal"
+    ],
+    "aliases": [
+      "3DP-Pro",
+      "Ind3D"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-010",
+    "name": "High-Capacity Forklift 3T",
+    "description": "3-ton capacity forklift with electric lift system for warehouse operations.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "12549.59",
+    "unit_cost": "8576.72",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "forklift",
+      "warehouse",
+      "electric"
+    ],
+    "aliases": [
+      "Fork3T",
+      "HC-Fork"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-011",
+    "name": "Compact Packaging Machine",
+    "description": "Compact machine for automated bagging and sealing of small products.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "13266.62",
+    "unit_cost": "9965.91",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "packaging",
+      "compact",
+      "automation"
+    ],
+    "aliases": [
+      "PackComp",
+      "CPM"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-012",
+    "name": "Robotic Paint Sprayer",
+    "description": "Robotic arm equipped with high-precision paint sprayer for uniform coating.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "5618.01",
+    "unit_cost": "4299.90",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "robot",
+      "paint",
+      "sprayer"
+    ],
+    "aliases": [
+      "PaintBot",
+      "RPS"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-013",
+    "name": "Dust Extraction Unit 1200CFM",
+    "description": "1200 CFM dust extraction unit to maintain clean air in industrial workshops.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "18278.13",
+    "unit_cost": "10883.35",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "dust",
+      "extraction",
+      "airquality"
+    ],
+    "aliases": [
+      "Dust1200",
+      "DEU"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-014",
+    "name": "Industrial Boiler 250kW",
+    "description": "250kW boiler providing reliable steam generation for manufacturing processes.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "11391.96",
+    "unit_cost": "8415.48",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "boiler",
+      "steam",
+      "industrial"
+    ],
+    "aliases": [
+      "Boiler250",
+      "IB250"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-015",
+    "name": "Electric Pallet Jack",
+    "description": "Battery-powered pallet jack for effortless movement of heavy pallets.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "11370.92",
+    "unit_cost": "6716.76",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "pallet",
+      "jack",
+      "electric"
+    ],
+    "aliases": [
+      "E-Pallet",
+      "EPJ"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-016",
+    "name": "Sheet Metal Bending Machine",
+    "description": "Precision bending machine for shaping sheet metal up to 5mm thickness.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "31510.42",
+    "unit_cost": "18436.89",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "bending",
+      "sheetmetal",
+      "precision"
+    ],
+    "aliases": [
+      "BendMach",
+      "SMB"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-017",
+    "name": "Automatic Screwdriver Station",
+    "description": "Station that automatically drives screws with adjustable torque settings.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "23385.66",
+    "unit_cost": "18265.12",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "screwdriver",
+      "automatic",
+      "torque"
+    ],
+    "aliases": [
+      "AutoScrew",
+      "ASS"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-MA-018",
+    "name": "Industrial Water Jet Cutter",
+    "description": "High-pressure water jet cutter capable of cutting metal without heat distortion.",
+    "category": "Machines",
+    "unit": "unit",
+    "unit_price": "11840.31",
+    "unit_cost": "8603.16",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "waterjet",
+      "cutter",
+      "industrial"
+    ],
+    "aliases": [
+      "WJC",
+      "WaterJet"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-001",
+    "name": "Precision Drill Set",
+    "description": "A 5\u2011piece drill set delivering high accuracy for metal and wood applications.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "3231.42",
+    "unit_cost": "1999.86",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "drill",
+      "precision",
+      "metal",
+      "wood"
+    ],
+    "aliases": [
+      "drillset",
+      "precdrill"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-002",
+    "name": "Precision Drill Set Pro",
+    "description": "Enhanced version with 8 carbide\u2011tipped bits and higher torque for demanding projects.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "3375.65",
+    "unit_cost": "1901.90",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "drill",
+      "precision",
+      "pro",
+      "carbide"
+    ],
+    "aliases": [
+      "drillsetpro",
+      "precdrillp"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-003",
+    "name": "Heavy\u2011Duty Impact Wrench Set",
+    "description": "Robust 3\u2011piece impact wrench set designed for automotive and industrial bolt tightening.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "1943.35",
+    "unit_cost": "1348.78",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "impact",
+      "wrench",
+      "heavy",
+      "automotive"
+    ],
+    "aliases": [
+      "impactset",
+      "hdwrench"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-004",
+    "name": "Modular Saw Blade Set",
+    "description": "Interchangeable saw blades covering wood, metal, and plastic cutting needs.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "1204.39",
+    "unit_cost": "722.74",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "saw",
+      "blade",
+      "modular",
+      "cutting"
+    ],
+    "aliases": [
+      "sawblade",
+      "modblade"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-005",
+    "name": "Adjustable Torque Wrench Set",
+    "description": "Set of torque wrenches with adjustable ranges from 10 to 150\u202fNm for precise fastening.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "2128.49",
+    "unit_cost": "1229.42",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "torque",
+      "wrench",
+      "adjustable",
+      "precision"
+    ],
+    "aliases": [
+      "torquewrench",
+      "adjtorque"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-006",
+    "name": "Compact Pneumatic Hammer Set",
+    "description": "Lightweight pneumatic hammer set ideal for small\u2011scale demolition and shaping.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "1656.34",
+    "unit_cost": "934.34",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "pneumatic",
+      "hammer",
+      "compact",
+      "demolition"
+    ],
+    "aliases": [
+      "pnhammer",
+      "compacthammer"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-007",
+    "name": "Corrosion\u2011Resistant Fastener Set",
+    "description": "Stainless\u2011steel fasteners including bolts, nuts, and washers for harsh environments.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "968.33",
+    "unit_cost": "558.87",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "fastener",
+      "stainless",
+      "corrosion",
+      "hardware"
+    ],
+    "aliases": [
+      "fastenerset",
+      "corrof"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-008",
+    "name": "Ergonomic Screwdriver Set",
+    "description": "7\u2011piece screwdriver set with soft\u2011grip handles to reduce hand fatigue.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "1166.64",
+    "unit_cost": "813.77",
+    "min_qty": 2,
+    "max_qty": 50,
+    "tags": [
+      "screwdriver",
+      "ergonomic",
+      "softgrip",
+      "handtool"
+    ],
+    "aliases": [
+      "screwset",
+      "ergoscrew"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-009",
+    "name": "High\u2011Temp Cutting Torch Set",
+    "description": "Oxy\u2011fuel torch set capable of cutting up to 1200\u202f\u00b0C for heavy steel work.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "5802.99",
+    "unit_cost": "4646.60",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "torch",
+      "hightemp",
+      "cutting",
+      "steel"
+    ],
+    "aliases": [
+      "cuttingtorch",
+      "hightorch"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-010",
+    "name": "Magnetic Drill Bit Set",
+    "description": "Magnetized drill bits that stay attached to metal surfaces for hands\u2011free operation.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "1586.17",
+    "unit_cost": "1298.91",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "drill",
+      "magnetic",
+      "bits",
+      "handsfree"
+    ],
+    "aliases": [
+      "magbitset",
+      "magdrill"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-011",
+    "name": "Quick\u2011Change Chuck Set",
+    "description": "Chuck set allowing tool changes in under 5\u202fseconds without additional tools.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "2458.13",
+    "unit_cost": "1783.04",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "chuck",
+      "quickchange",
+      "tool",
+      "efficiency"
+    ],
+    "aliases": [
+      "quickchuck",
+      "chuckset"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-012",
+    "name": "Laser Alignment Tool Set",
+    "description": "Laser\u2011guided alignment tools for precise assembly and leveling.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "2033.40",
+    "unit_cost": "1443.92",
+    "min_qty": 2,
+    "max_qty": 20,
+    "tags": [
+      "laser",
+      "alignment",
+      "precision",
+      "assembly"
+    ],
+    "aliases": [
+      "laseralign",
+      "alignset"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-013",
+    "name": "Industrial Rivet Gun Set",
+    "description": "Heavy\u2011duty rivet gun with interchangeable heads for various rivet sizes.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "1176.67",
+    "unit_cost": "945.57",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "rivet",
+      "gun",
+      "industrial",
+      "interchangeable"
+    ],
+    "aliases": [
+      "rivgun",
+      "rivset"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-014",
+    "name": "Silicone Grip Handle Set",
+    "description": "Set of silicone\u2011wrapped handles improving grip and damping vibration.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "2586.68",
+    "unit_cost": "1511.59",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "handle",
+      "silicone",
+      "grip",
+      "vibration"
+    ],
+    "aliases": [
+      "silhandle",
+      "gripset"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-015",
+    "name": "Variable Speed Grinder Set",
+    "description": "Grinder set with variable speed control from 500 to 3000\u202fRPM for versatile grinding.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "1186.84",
+    "unit_cost": "905.80",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "grinder",
+      "variable",
+      "speed",
+      "versatile"
+    ],
+    "aliases": [
+      "vargrinder",
+      "speedset"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-TL-016",
+    "name": "Zero\u2011Backlash Gearbox Set",
+    "description": "Gearbox set engineered to eliminate backlash, enhancing precision in motion control.",
+    "category": "Tooling",
+    "unit": "set",
+    "unit_price": "1215.40",
+    "unit_cost": "942.07",
+    "min_qty": 1,
+    "max_qty": 50,
+    "tags": [
+      "gearbox",
+      "zerobacklash",
+      "precision",
+      "motion"
+    ],
+    "aliases": [
+      "zerogear",
+      "backlashfree"
+    ],
+    "tax_class": "equipment"
+  },
+  {
+    "id": "MC-PT-001",
+    "name": "Hydraulic Pump Seal Kit - Standard",
+    "description": "A complete set of seals for standard hydraulic pumps, ensuring leak\u2011free operation.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "339.76",
+    "unit_cost": "228.25",
+    "min_qty": 2,
+    "max_qty": 100,
+    "tags": [
+      "hydraulic",
+      "seal",
+      "pump",
+      "standard"
+    ],
+    "aliases": [
+      "sealkit\u2011std",
+      "hp\u2011seal\u2011std"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-002",
+    "name": "Hydraulic Pump Seal Kit - Pro",
+    "description": "Enhanced seal kit with premium materials for high\u2011pressure hydraulic pumps.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "192.38",
+    "unit_cost": "123.41",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "hydraulic",
+      "seal",
+      "pump",
+      "pro"
+    ],
+    "aliases": [
+      "sealkit\u2011pro",
+      "hp\u2011seal\u2011pro"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-003",
+    "name": "Industrial Gearbox Bearing Pack",
+    "description": "Pack of precision bearings designed for heavy\u2011duty industrial gearboxes.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "441.62",
+    "unit_cost": "327.93",
+    "min_qty": 1,
+    "max_qty": 100,
+    "tags": [
+      "gearbox",
+      "bearing",
+      "industrial"
+    ],
+    "aliases": [
+      "gb\u2011bearings",
+      "gear\u2011bear"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-004",
+    "name": "CNC Spindle Cooling Fan Set",
+    "description": "Set of high\u2011flow cooling fans for CNC spindle temperature control.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "342.75",
+    "unit_cost": "238.93",
+    "min_qty": 5,
+    "max_qty": null,
+    "tags": [
+      "cnc",
+      "cooling",
+      "fan"
+    ],
+    "aliases": [
+      "spindle\u2011fan",
+      "cnc\u2011fan"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-005",
+    "name": "Heavy-Duty Conveyor Belt Tensioner",
+    "description": "Adjustable tensioner for maintaining optimal conveyor belt tension in harsh environments.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "420.95",
+    "unit_cost": "259.36",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "conveyor",
+      "tensioner",
+      "heavy\u2011duty"
+    ],
+    "aliases": [
+      "belt\u2011tens",
+      "conv\u2011tens"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-006",
+    "name": "Pneumatic Valve Cartridge Pack",
+    "description": "Pack of interchangeable cartridges for pneumatic control valves, compatible with most brands.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "809.95",
+    "unit_cost": "621.64",
+    "min_qty": 2,
+    "max_qty": 100,
+    "tags": [
+      "pneumatic",
+      "valve",
+      "cartridge"
+    ],
+    "aliases": [
+      "valve\u2011cart",
+      "pneum\u2011cart"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-007",
+    "name": "Laser Cutter Optic Lens Assembly",
+    "description": "Precision optic lens assembly for maintaining beam focus in laser cutting machines.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "622.66",
+    "unit_cost": "414.54",
+    "min_qty": 5,
+    "max_qty": null,
+    "tags": [
+      "laser",
+      "optic",
+      "lens"
+    ],
+    "aliases": [
+      "laser\u2011lens",
+      "opt\u2011assembly"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-008",
+    "name": "Robotic Arm Servo Motor Pack",
+    "description": "Pack of servo motors calibrated for high\u2011speed robotic arm movements.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "420.11",
+    "unit_cost": "286.73",
+    "min_qty": 5,
+    "max_qty": 100,
+    "tags": [
+      "robotic",
+      "servo",
+      "motor"
+    ],
+    "aliases": [
+      "servo\u2011pack",
+      "ra\u2011motor"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-009",
+    "name": "Excavator Track Roller Set",
+    "description": "Set of durable rollers for excavator tracks, reducing wear and improving traction.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "435.76",
+    "unit_cost": "282.39",
+    "min_qty": 1,
+    "max_qty": 100,
+    "tags": [
+      "excavator",
+      "track",
+      "roller"
+    ],
+    "aliases": [
+      "track\u2011roller",
+      "exc\u2011roller"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-010",
+    "name": "Turbocharger Wastegate Actuator",
+    "description": "Electromechanical actuator for precise wastegate control in turbocharged engines.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "583.56",
+    "unit_cost": "450.36",
+    "min_qty": 5,
+    "max_qty": 50,
+    "tags": [
+      "turbocharger",
+      "wastegate",
+      "actuator"
+    ],
+    "aliases": [
+      "tg\u2011act",
+      "waste\u2011act"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-011",
+    "name": "Mining Drill Bit Replacement Pack",
+    "description": "Pack of tungsten carbide drill bits for continuous mining operations.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "307.78",
+    "unit_cost": "201.93",
+    "min_qty": 5,
+    "max_qty": null,
+    "tags": [
+      "mining",
+      "drill",
+      "bit"
+    ],
+    "aliases": [
+      "drill\u2011bits",
+      "mine\u2011bits"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-012",
+    "name": "Factory Floor Safety Light Module",
+    "description": "LED safety light module with motion detection for factory floor hazard signaling.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "605.02",
+    "unit_cost": "412.58",
+    "min_qty": 5,
+    "max_qty": null,
+    "tags": [
+      "safety",
+      "light",
+      "factory"
+    ],
+    "aliases": [
+      "safety\u2011led",
+      "fl\u2011module"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-013",
+    "name": "High-Pressure Pipe Gasket Kit",
+    "description": "Kit of gaskets rated up to 2500 psi for high\u2011pressure piping systems.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "187.42",
+    "unit_cost": "116.90",
+    "min_qty": 5,
+    "max_qty": 100,
+    "tags": [
+      "pipe",
+      "gasket",
+      "high\u2011pressure"
+    ],
+    "aliases": [
+      "pipe\u2011gasket",
+      "hp\u2011gasket"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-014",
+    "name": "Automatic Lubrication System Nozzle Pack",
+    "description": "Pack of nozzles for automated lubrication systems, ensuring even oil distribution.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "188.21",
+    "unit_cost": "138.32",
+    "min_qty": 5,
+    "max_qty": null,
+    "tags": [
+      "lubrication",
+      "nozzle",
+      "automatic"
+    ],
+    "aliases": [
+      "lub\u2011nozz",
+      "auto\u2011nozzle"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-015",
+    "name": "Solar Panel Tracker Gear Set",
+    "description": "Gear set for solar panel tracking mechanisms, improving alignment accuracy.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "265.40",
+    "unit_cost": "179.45",
+    "min_qty": 5,
+    "max_qty": 100,
+    "tags": [
+      "solar",
+      "tracker",
+      "gear"
+    ],
+    "aliases": [
+      "solar\u2011gear",
+      "track\u2011gear"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-PT-016",
+    "name": "Warehouse Forklift Battery Management Module",
+    "description": "Battery management module that monitors charge cycles and extends forklift battery life.",
+    "category": "SpareParts",
+    "unit": "pack",
+    "unit_price": "642.35",
+    "unit_cost": "480.79",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "forklift",
+      "battery",
+      "module"
+    ],
+    "aliases": [
+      "bm\u2011module",
+      "fl\u2011batt"
+    ],
+    "tax_class": "parts"
+  },
+  {
+    "id": "MC-IS-001",
+    "name": "Hydraulic Press Installation",
+    "description": "Complete installation and testing of hydraulic presses, ensuring optimal pressure settings.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "1235.58",
+    "unit_cost": "800.76",
+    "min_qty": 2,
+    "max_qty": 15,
+    "tags": [
+      "hydraulic",
+      "press",
+      "installation",
+      "testing"
+    ],
+    "aliases": [
+      "press install",
+      "hydro press"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-002",
+    "name": "CNC Milling Machine Setup",
+    "description": "Setup and calibration of CNC milling machines for precision machining.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "2408.47",
+    "unit_cost": "1961.43",
+    "min_qty": 3,
+    "max_qty": null,
+    "tags": [
+      "cnc",
+      "milling",
+      "setup",
+      "calibration"
+    ],
+    "aliases": [
+      "cnc setup",
+      "milling install"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-003",
+    "name": "Industrial Conveyor Alignment",
+    "description": "Align and fine-tune conveyor systems to achieve seamless material flow.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "1967.70",
+    "unit_cost": "1469.50",
+    "min_qty": 1,
+    "max_qty": 30,
+    "tags": [
+      "conveyor",
+      "alignment",
+      "industrial",
+      "flow"
+    ],
+    "aliases": [
+      "conv align",
+      "belt setup"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-004",
+    "name": "Robotic Arm Integration",
+    "description": "Integrate robotic arms into production lines with programming and safety checks.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "1974.95",
+    "unit_cost": "1408.57",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "robotic",
+      "arm",
+      "integration",
+      "automation"
+    ],
+    "aliases": [
+      "robot arm",
+      "arm integration"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-005",
+    "name": "Packaging Line Commissioning",
+    "description": "Commission full packaging lines, including machine sync and performance verification.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "2680.28",
+    "unit_cost": "2139.48",
+    "min_qty": 3,
+    "max_qty": 15,
+    "tags": [
+      "packaging",
+      "line",
+      "commissioning",
+      "sync"
+    ],
+    "aliases": [
+      "pack line",
+      "commission"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-006",
+    "name": "Heavy-Duty Forklift Installation",
+    "description": "Install and certify heavy-duty forklifts for warehouse operations.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "1467.37",
+    "unit_cost": "936.42",
+    "min_qty": 1,
+    "max_qty": 30,
+    "tags": [
+      "forklift",
+      "heavy",
+      "installation",
+      "warehouse"
+    ],
+    "aliases": [
+      "forklift install",
+      "heavy lift"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-007",
+    "name": "Laser Cutting System Installation",
+    "description": "Install laser cutting systems with alignment and safety enclosure setup.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "1212.59",
+    "unit_cost": "955.84",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "laser",
+      "cutting",
+      "system",
+      "installation"
+    ],
+    "aliases": [
+      "laser install",
+      "cutting system"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-008",
+    "name": "Standard CNC Milling Machine Setup",
+    "description": "Standard setup of CNC milling machines, covering basic calibration and testing.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "1689.03",
+    "unit_cost": "997.87",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "cnc",
+      "milling",
+      "setup",
+      "standard"
+    ],
+    "aliases": [
+      "std cnc",
+      "basic milling"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-009",
+    "name": "Advanced Robotic Arm Integration",
+    "description": "Advanced integration of robotic arms with custom programming and enhanced safety protocols.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "888.47",
+    "unit_cost": "513.84",
+    "min_qty": 3,
+    "max_qty": null,
+    "tags": [
+      "robotic",
+      "arm",
+      "integration",
+      "advanced"
+    ],
+    "aliases": [
+      "adv robot",
+      "pro arm"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-010",
+    "name": "Bulk Material Handler Installation",
+    "description": "Install bulk material handlers, ensuring proper load capacity and control systems.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "1543.57",
+    "unit_cost": "987.63",
+    "min_qty": 3,
+    "max_qty": 30,
+    "tags": [
+      "material",
+      "handler",
+      "bulk",
+      "installation"
+    ],
+    "aliases": [
+      "bulk handler",
+      "material install"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-011",
+    "name": "Automated Storage Retrieval System Setup",
+    "description": "Setup automated storage and retrieval systems for high-density warehousing.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "1908.46",
+    "unit_cost": "1529.39",
+    "min_qty": 3,
+    "max_qty": null,
+    "tags": [
+      "asrs",
+      "storage",
+      "automation",
+      "setup"
+    ],
+    "aliases": [
+      "asrs setup",
+      "storage system"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-IS-012",
+    "name": "Precision Gearbox Assembly Installation",
+    "description": "Install precision gearboxes with torque verification and alignment.",
+    "category": "Installation",
+    "unit": "day",
+    "unit_price": "971.21",
+    "unit_cost": "649.25",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "gearbox",
+      "precision",
+      "installation",
+      "torque"
+    ],
+    "aliases": [
+      "gear install",
+      "precision gear"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-001",
+    "name": "Machinery Safety Audit Standard",
+    "description": "A baseline safety compliance review covering essential risk assessments for industrial equipment.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "2020.89",
+    "unit_cost": "1633.81",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "audit",
+      "safety",
+      "machinery",
+      "standard"
+    ],
+    "aliases": [
+      "std audit",
+      "basic safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-002",
+    "name": "Machinery Safety Audit Pro",
+    "description": "An advanced safety audit with detailed hazard analysis, corrective action planning, and certification support.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "3148.62",
+    "unit_cost": "1957.26",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "audit",
+      "safety",
+      "machinery",
+      "pro"
+    ],
+    "aliases": [
+      "pro audit",
+      "advanced safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-003",
+    "name": "Hydraulic Press Safety Certification",
+    "description": "Comprehensive evaluation of hydraulic press operations to ensure adherence to OSHA standards.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "2028.06",
+    "unit_cost": "1285.75",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "audit",
+      "hydraulic",
+      "press",
+      "certification"
+    ],
+    "aliases": [
+      "press cert",
+      "hydro safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-004",
+    "name": "Robotic Arm Risk Assessment",
+    "description": "Targeted risk assessment for collaborative robotic arms, focusing on pinch points and emergency stop functionality.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "1947.89",
+    "unit_cost": "1305.87",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "audit",
+      "robotic",
+      "risk",
+      "assessment"
+    ],
+    "aliases": [
+      "robotic risk",
+      "arm audit"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-005",
+    "name": "Conveyor Belt Safety Inspection",
+    "description": "On-site inspection of conveyor systems to identify guarding gaps, emergency stop accessibility, and load stability.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "3292.33",
+    "unit_cost": "2442.33",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "audit",
+      "conveyor",
+      "inspection",
+      "safety"
+    ],
+    "aliases": [
+      "belt inspect",
+      "conv safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-006",
+    "name": "CNC Machine Compliance Review",
+    "description": "Detailed compliance review for CNC machines, covering tool change safety and spindle guarding.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "2491.99",
+    "unit_cost": "1762.93",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "audit",
+      "cnc",
+      "compliance",
+      "machinery"
+    ],
+    "aliases": [
+      "cnc review",
+      "tool safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-007",
+    "name": "Forklift Operator Safety Audit",
+    "description": "Audit of forklift operation protocols, load handling, and operator training records.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "2421.75",
+    "unit_cost": "1573.59",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "audit",
+      "forklift",
+      "operator",
+      "safety"
+    ],
+    "aliases": [
+      "forklift audit",
+      "operator safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-008",
+    "name": "Industrial Boiler Safety Check",
+    "description": "Safety check for industrial boilers, including pressure vessel integrity and relief valve testing.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "1802.11",
+    "unit_cost": "1102.11",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "audit",
+      "boiler",
+      "industrial",
+      "safety"
+    ],
+    "aliases": [
+      "boiler check",
+      "steam safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-009",
+    "name": "Elevated Work Platform Certification",
+    "description": "Certification service for aerial lifts and scissor lifts, ensuring proper fall protection and load limits.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "2302.21",
+    "unit_cost": "1675.68",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "audit",
+      "elevated",
+      "platform",
+      "certification"
+    ],
+    "aliases": [
+      "ewp cert",
+      "lift safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-010",
+    "name": "Dust Explosion Hazard Audit",
+    "description": "Evaluation of dust handling processes to mitigate explosion risks and ensure proper ventilation.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "1902.20",
+    "unit_cost": "1463.80",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "audit",
+      "dust",
+      "explosion",
+      "hazard"
+    ],
+    "aliases": [
+      "dust audit",
+      "explosion risk"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-011",
+    "name": "Electrical Enclosure Safety Review",
+    "description": "Review of electrical enclosures for proper grounding, ingress protection, and lockout/tagout compliance.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "2958.76",
+    "unit_cost": "1821.41",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "audit",
+      "electrical",
+      "enclosure",
+      "safety"
+    ],
+    "aliases": [
+      "enclosure review",
+      "electrical safety"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-SC-012",
+    "name": "Machine Guarding Compliance Survey",
+    "description": "Survey of machine guarding installations to verify compliance with ISO 14120 standards.",
+    "category": "SafetyCert",
+    "unit": "audit",
+    "unit_price": "2191.25",
+    "unit_cost": "1525.67",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "audit",
+      "guarding",
+      "compliance",
+      "survey"
+    ],
+    "aliases": [
+      "guarding survey",
+      "guard compliance"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-001",
+    "name": "Standard Machinery Maintenance",
+    "description": "Monthly preventive service covering basic inspections, lubrication, and reporting for general industrial equipment.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "1131.86",
+    "unit_cost": "623.95",
+    "min_qty": 6,
+    "max_qty": 36,
+    "tags": [
+      "preventive",
+      "inspection",
+      "lubrication",
+      "reporting"
+    ],
+    "aliases": [
+      "StdMaint",
+      "BasicPlan"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-002",
+    "name": "Pro Machinery Maintenance",
+    "description": "Enhanced monthly service with advanced diagnostics, priority support, and detailed performance analytics for high\u2011value machinery.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "775.27",
+    "unit_cost": "427.65",
+    "min_qty": 1,
+    "max_qty": 60,
+    "tags": [
+      "preventive",
+      "diagnostics",
+      "analytics",
+      "support"
+    ],
+    "aliases": [
+      "ProMaint",
+      "PremiumPlan"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-003",
+    "name": "Hydraulic System Tune\u2011Up",
+    "description": "Comprehensive check and adjustment of hydraulic pressures, seals, and fluid quality to ensure optimal performance.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "2027.56",
+    "unit_cost": "1168.19",
+    "min_qty": 1,
+    "max_qty": 36,
+    "tags": [
+      "hydraulic",
+      "inspection",
+      "fluid",
+      "adjustment"
+    ],
+    "aliases": [
+      "HydroTune",
+      "HydroUp"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-004",
+    "name": "Conveyor Belt Alignment Service",
+    "description": "Monthly alignment and tension verification to prevent belt wear and reduce downtime.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "648.93",
+    "unit_cost": "358.02",
+    "min_qty": 6,
+    "max_qty": null,
+    "tags": [
+      "conveyor",
+      "alignment",
+      "tension",
+      "maintenance"
+    ],
+    "aliases": [
+      "BeltAlign",
+      "BeltCheck"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-005",
+    "name": "Industrial Robot Calibration",
+    "description": "Precision calibration of robot joints and sensors to maintain repeatable accuracy in automated processes.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "766.58",
+    "unit_cost": "543.74",
+    "min_qty": 12,
+    "max_qty": null,
+    "tags": [
+      "robotics",
+      "calibration",
+      "precision",
+      "automation"
+    ],
+    "aliases": [
+      "RobotCal",
+      "RoboCal"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-006",
+    "name": "Cooling System Flush",
+    "description": "Removal of contaminants and refill of coolant to protect heat exchangers and extend system life.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "1090.89",
+    "unit_cost": "883.82",
+    "min_qty": 12,
+    "max_qty": 36,
+    "tags": [
+      "cooling",
+      "flush",
+      "coolant",
+      "maintenance"
+    ],
+    "aliases": [
+      "CoolFlush",
+      "CoolClean"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-007",
+    "name": "Air Compressor Service",
+    "description": "Inspection, filter replacement, and pressure testing to keep compressed air reliable and efficient.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "462.85",
+    "unit_cost": "316.61",
+    "min_qty": 6,
+    "max_qty": 36,
+    "tags": [
+      "compressor",
+      "air",
+      "filter",
+      "inspection"
+    ],
+    "aliases": [
+      "CompServ",
+      "AirComp"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-008",
+    "name": "Gearbox Overhaul Package",
+    "description": "Disassembly, wear assessment, and reassembly with new bearings for critical gear drives.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "1255.25",
+    "unit_cost": "897.86",
+    "min_qty": 1,
+    "max_qty": 60,
+    "tags": [
+      "gearbox",
+      "overhaul",
+      "bearings",
+      "repair"
+    ],
+    "aliases": [
+      "GearOver",
+      "GearPack"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-009",
+    "name": "Pneumatic Valve Inspection",
+    "description": "Routine testing and cleaning of pneumatic valves to ensure consistent flow control.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "1071.86",
+    "unit_cost": "826.54",
+    "min_qty": 1,
+    "max_qty": 60,
+    "tags": [
+      "pneumatic",
+      "valve",
+      "inspection",
+      "cleaning"
+    ],
+    "aliases": [
+      "ValveCheck",
+      "PneuInspect"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-010",
+    "name": "Electrical Wiring Audit",
+    "description": "Monthly review of wiring integrity, grounding, and load distribution for safety compliance.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "577.31",
+    "unit_cost": "462.21",
+    "min_qty": 6,
+    "max_qty": null,
+    "tags": [
+      "electrical",
+      "audit",
+      "grounding",
+      "safety"
+    ],
+    "aliases": [
+      "WireAudit",
+      "ElecCheck"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-011",
+    "name": "Vibration Analysis Monitoring",
+    "description": "Sensor\u2011based vibration tracking to detect early signs of imbalance or bearing failure.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "1204.58",
+    "unit_cost": "694.89",
+    "min_qty": 12,
+    "max_qty": null,
+    "tags": [
+      "vibration",
+      "analysis",
+      "monitoring",
+      "predictive"
+    ],
+    "aliases": [
+      "VibeMon",
+      "VibeTrack"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-012",
+    "name": "Lubrication Management Service",
+    "description": "Automated lubrication scheduling and application for moving parts across the plant.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "1187.91",
+    "unit_cost": "663.50",
+    "min_qty": 12,
+    "max_qty": 60,
+    "tags": [
+      "lubrication",
+      "automation",
+      "schedule",
+      "maintenance"
+    ],
+    "aliases": [
+      "LubeMgr",
+      "LubeAuto"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-013",
+    "name": "Safety Guard Inspection",
+    "description": "Verification of machine guards and interlocks to maintain workplace safety standards.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "751.38",
+    "unit_cost": "582.40",
+    "min_qty": 12,
+    "max_qty": null,
+    "tags": [
+      "safety",
+      "guard",
+      "inspection",
+      "compliance"
+    ],
+    "aliases": [
+      "GuardCheck",
+      "SafeInspect"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-MN-014",
+    "name": "Spare Parts Inventory Management",
+    "description": "Monthly tracking and replenishment of critical spare parts to minimize repair lead times.",
+    "category": "Maintenance",
+    "unit": "month",
+    "unit_price": "582.53",
+    "unit_cost": "465.03",
+    "min_qty": 1,
+    "max_qty": 60,
+    "tags": [
+      "inventory",
+      "spareparts",
+      "tracking",
+      "logistics"
+    ],
+    "aliases": [
+      "SpareInv",
+      "PartsMgr"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-001",
+    "name": "Express Shipment Tracking",
+    "description": "Provides real-time location updates for each shipment, enabling instant visibility across the supply chain.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "1594.69",
+    "unit_cost": "1284.26",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "tracking",
+      "real-time",
+      "visibility"
+    ],
+    "aliases": [
+      "express-trk",
+      "est"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-002",
+    "name": "Bulk Freight Booking",
+    "description": "Aggregates large volumes of cargo into a single booking to secure discounted rates and streamlined scheduling.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "1916.85",
+    "unit_cost": "1499.35",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "bulk",
+      "booking",
+      "discount"
+    ],
+    "aliases": [
+      "bulk-book",
+      "bfb"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-003",
+    "name": "Temperature-Controlled Transport",
+    "description": "Ensures perishable goods remain within required temperature ranges from origin to destination.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "1094.16",
+    "unit_cost": "873.44",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "cold-chain",
+      "temperature",
+      "perishables"
+    ],
+    "aliases": [
+      "temp-transport",
+      "cct"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-004",
+    "name": "Cross-Border Customs Clearance",
+    "description": "Handles documentation and duties for international shipments, reducing delays at border checkpoints.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "1558.98",
+    "unit_cost": "1118.28",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "customs",
+      "international",
+      "duties"
+    ],
+    "aliases": [
+      "customs-clear",
+      "cbc"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-005",
+    "name": "Warehouse Pick-Pack Service",
+    "description": "Manages order fulfillment by picking items from inventory and packing them for shipment.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "1874.19",
+    "unit_cost": "1340.63",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "warehouse",
+      "fulfillment",
+      "packing"
+    ],
+    "aliases": [
+      "pick-pack",
+      "wps"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-006",
+    "name": "Freight Consolidation Standard",
+    "description": "Combines multiple small shipments into a single container to lower transport costs for standard service levels.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "595.34",
+    "unit_cost": "456.98",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "consolidation",
+      "standard",
+      "cost\u2011saving"
+    ],
+    "aliases": [
+      "consol\u2011std",
+      "fcs"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-007",
+    "name": "Freight Consolidation Pro",
+    "description": "Offers advanced routing and priority handling while consolidating shipments, ideal for time\u2011critical deliveries.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "973.40",
+    "unit_cost": "782.38",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "consolidation",
+      "pro",
+      "priority"
+    ],
+    "aliases": [
+      "consol\u2011pro",
+      "fcp"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-008",
+    "name": "Last-Mile Delivery Optimization",
+    "description": "Uses route analytics to accelerate final\u2011leg deliveries and improve on\u2011time performance.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "1279.87",
+    "unit_cost": "761.55",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "last\u2011mile",
+      "routing",
+      "efficiency"
+    ],
+    "aliases": [
+      "lmd",
+      "lastmile"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-009",
+    "name": "Real-Time Load Monitoring",
+    "description": "Equips containers with sensors to report weight, vibration, and location throughout transit.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "418.41",
+    "unit_cost": "242.68",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "monitoring",
+      "sensors",
+      "real-time"
+    ],
+    "aliases": [
+      "load\u2011monitor",
+      "rtlm"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-010",
+    "name": "Automated Billing & Invoicing",
+    "description": "Generates shipment invoices instantly after delivery, integrating with ERP systems for seamless accounting.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "700.13",
+    "unit_cost": "546.85",
+    "min_qty": 2,
+    "max_qty": 10,
+    "tags": [
+      "billing",
+      "automation",
+      "erp"
+    ],
+    "aliases": [
+      "auto\u2011bill",
+      "abi"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-011",
+    "name": "Cargo Insurance Package",
+    "description": "Provides coverage against loss, damage, or theft for shipments up to a selectable value limit.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "1041.75",
+    "unit_cost": "657.82",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "insurance",
+      "coverage",
+      "risk"
+    ],
+    "aliases": [
+      "cargo\u2011ins",
+      "cip"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "MC-LG-012",
+    "name": "Return Logistics Management",
+    "description": "Coordinates reverse\u2011flow shipments, handling pick\u2011up, inspection, and restocking of returned goods.",
+    "category": "Logistics",
+    "unit": "shipment",
+    "unit_price": "1619.64",
+    "unit_cost": "941.07",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "returns",
+      "reverse\u2011logistics",
+      "restocking"
+    ],
+    "aliases": [
+      "ret\u2011log",
+      "rlm"
+    ],
+    "tax_class": "services"
+  }
+]

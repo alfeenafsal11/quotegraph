@@ -366,3 +366,23 @@ def test_load_settings_defaults(tmp_path: Path) -> None:
     cfg = load_settings(config_path=Path("config/settings.yaml"), env_path=None)
     assert cfg.seed == 42
     assert cfg.llm.max_repair_retries == 2
+
+
+def test_finish_reason_length_raises_and_never_caches(tmp_path: Path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"item": "x"'}, "finish_reason": "length"}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 1200},
+            },
+        )
+
+    client = LLMClient(
+        _make_settings(tmp_path, provider="openai_compatible", model="openai/gpt-oss-120b"),
+        transport=httpx.MockTransport(handler),
+        max_completion_tokens=1200,
+    )
+    with pytest.raises(LLMResponseError, match="finish_reason=length"):
+        client.generate_json("s", "u", SampleSchema)
+    assert list((tmp_path / "llm_cache").glob("*.json")) == []

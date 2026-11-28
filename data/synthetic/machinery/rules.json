@@ -1,0 +1,713 @@
+{
+  "currency": "USD",
+  "tier_rules": [
+    {
+      "item_id": "MC-LG-012",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-IS-003",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-LG-009",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-SC-006",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-IS-001",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MN-012",
+      "category": null,
+      "brackets": [
+        [
+          13,
+          "5.0"
+        ],
+        [
+          18,
+          "10.0"
+        ],
+        [
+          28,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-IS-004",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MA-017",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-PT-001",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MA-011",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-TL-003",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-TL-011",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-PT-009",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-IS-009",
+      "category": null,
+      "brackets": [
+        [
+          4,
+          "5.0"
+        ],
+        [
+          9,
+          "10.0"
+        ],
+        [
+          19,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MA-013",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-TL-004",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MN-011",
+      "category": null,
+      "brackets": [
+        [
+          13,
+          "5.0"
+        ],
+        [
+          18,
+          "10.0"
+        ],
+        [
+          28,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-PT-014",
+      "category": null,
+      "brackets": [
+        [
+          6,
+          "5.0"
+        ],
+        [
+          11,
+          "10.0"
+        ],
+        [
+          21,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-LG-011",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MN-007",
+      "category": null,
+      "brackets": [
+        [
+          7,
+          "5.0"
+        ],
+        [
+          12,
+          "10.0"
+        ],
+        [
+          22,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-IS-011",
+      "category": null,
+      "brackets": [
+        [
+          4,
+          "5.0"
+        ],
+        [
+          9,
+          "10.0"
+        ],
+        [
+          19,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-SC-012",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MA-004",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MA-012",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-TL-002",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-LG-007",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MN-010",
+      "category": null,
+      "brackets": [
+        [
+          7,
+          "5.0"
+        ],
+        [
+          12,
+          "10.0"
+        ],
+        [
+          22,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-PT-010",
+      "category": null,
+      "brackets": [
+        [
+          6,
+          "5.0"
+        ],
+        [
+          11,
+          "10.0"
+        ],
+        [
+          21,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-IS-012",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-TL-006",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-TL-012",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MA-008",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MA-014",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-PT-007",
+      "category": null,
+      "brackets": [
+        [
+          6,
+          "5.0"
+        ],
+        [
+          11,
+          "10.0"
+        ],
+        [
+          21,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-LG-006",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-PT-005",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-SC-011",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-LG-001",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-MN-004",
+      "category": null,
+      "brackets": [
+        [
+          7,
+          "5.0"
+        ],
+        [
+          12,
+          "10.0"
+        ],
+        [
+          22,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "MC-LG-005",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    }
+  ],
+  "discount_rules": [
+    {
+      "id": "early_sign",
+      "kind": "early_sign",
+      "conditions": {},
+      "pct": "7.0",
+      "stackable": true
+    },
+    {
+      "id": "loyalty",
+      "kind": "loyalty",
+      "conditions": {},
+      "pct": "6.0",
+      "stackable": true
+    },
+    {
+      "id": "enterprise_loyalty",
+      "kind": "loyalty",
+      "conditions": {
+        "segment": "enterprise",
+        "min_subtotal": 10000
+      },
+      "pct": "5.0",
+      "stackable": true
+    }
+  ],
+  "tax_rules": [
+    {
+      "tax_class": "equipment",
+      "rate_pct": "12.0"
+    },
+    {
+      "tax_class": "parts",
+      "rate_pct": "8.0"
+    },
+    {
+      "tax_class": "services",
+      "rate_pct": "10.0"
+    }
+  ],
+  "max_order_discount_pct": "15.0",
+  "rush_deadline_days": 7,
+  "rush_surcharge_pct": "10.0",
+  "margin_floor": "0.15"
+}

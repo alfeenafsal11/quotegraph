@@ -1,0 +1,2100 @@
+[
+  {
+    "id": "IT-DS-001",
+    "name": "User Journey Mapping Workshop",
+    "description": "Facilitated session to visualize end\u2011to\u2011end user flows and identify pain points.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "1498.83",
+    "unit_cost": "953.48",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "discovery",
+      "ux",
+      "mapping"
+    ],
+    "aliases": [
+      "journey",
+      "ujm"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-002",
+    "name": "User Journey Mapping Pro Workshop",
+    "description": "Extended workshop with advanced analytics, stakeholder alignment, and actionable insights.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "1454.55",
+    "unit_cost": "836.53",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "discovery",
+      "ux",
+      "advanced"
+    ],
+    "aliases": [
+      "journey pro",
+      "ujp"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-003",
+    "name": "Technical Feasibility Study",
+    "description": "Assess technical constraints, integration risks, and scalability for proposed solutions.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "1190.72",
+    "unit_cost": "662.73",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "discovery",
+      "tech",
+      "feasibility"
+    ],
+    "aliases": [
+      "feasibility",
+      "techstudy"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-004",
+    "name": "Data Strategy Workshop",
+    "description": "Define data collection, governance, and analytics roadmap in a collaborative session.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "846.27",
+    "unit_cost": "631.28",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "discovery",
+      "data",
+      "strategy"
+    ],
+    "aliases": [
+      "datastrat",
+      "dws"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-005",
+    "name": "AI Opportunity Assessment",
+    "description": "Identify high\u2011impact AI use cases and evaluate organizational readiness.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "2354.81",
+    "unit_cost": "1525.60",
+    "min_qty": 2,
+    "max_qty": 5,
+    "tags": [
+      "discovery",
+      "ai",
+      "assessment"
+    ],
+    "aliases": [
+      "ai assess",
+      "aia"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-006",
+    "name": "Customer Persona Development",
+    "description": "Create detailed personas to guide product and marketing decisions.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "2253.51",
+    "unit_cost": "1646.02",
+    "min_qty": 2,
+    "max_qty": 10,
+    "tags": [
+      "discovery",
+      "persona",
+      "marketing"
+    ],
+    "aliases": [
+      "persona",
+      "cpd"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-007",
+    "name": "Competitive Landscape Analysis",
+    "description": "Map competitor offerings, strengths, and market positioning.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "1104.59",
+    "unit_cost": "726.21",
+    "min_qty": 1,
+    "max_qty": 5,
+    "tags": [
+      "discovery",
+      "competitive",
+      "analysis"
+    ],
+    "aliases": [
+      "comp analysis",
+      "cla"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-008",
+    "name": "MVP Definition Sprint",
+    "description": "Rapid workshop to scope a minimum viable product and prioritize features.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "1339.79",
+    "unit_cost": "1040.27",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "discovery",
+      "mvp",
+      "sprint"
+    ],
+    "aliases": [
+      "mvp sprint",
+      "mds"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-009",
+    "name": "Technology Stack Selection",
+    "description": "Evaluate options and choose the optimal tech stack for the project.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "1559.38",
+    "unit_cost": "864.32",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "discovery",
+      "tech",
+      "stack"
+    ],
+    "aliases": [
+      "stack select",
+      "tss"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-DS-010",
+    "name": "Roadmap Planning Session",
+    "description": "Outline a phased delivery plan aligned with business goals and timelines.",
+    "category": "Discovery",
+    "unit": "workshop",
+    "unit_price": "1675.51",
+    "unit_cost": "1107.30",
+    "min_qty": 2,
+    "max_qty": 5,
+    "tags": [
+      "discovery",
+      "roadmap",
+      "planning"
+    ],
+    "aliases": [
+      "roadmap",
+      "rps"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-001",
+    "name": "Responsive UI Sprint",
+    "description": "Deliver a fully responsive user interface across all devices within a two\u2011week sprint.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "5207.07",
+    "unit_cost": "3224.96",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "responsive",
+      "ui",
+      "frontend"
+    ],
+    "aliases": [
+      "RUI",
+      "ResponsiveUI"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-002",
+    "name": "Component Library Sprint",
+    "description": "Build a reusable component library to accelerate future frontend development.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "4239.27",
+    "unit_cost": "3268.69",
+    "min_qty": 2,
+    "max_qty": 20,
+    "tags": [
+      "components",
+      "library",
+      "reusable"
+    ],
+    "aliases": [
+      "CLib",
+      "CompLib"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-003",
+    "name": "Design System Integration Sprint",
+    "description": "Integrate the existing design system into the codebase for consistent UI patterns.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "2611.80",
+    "unit_cost": "2026.43",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "designsystem",
+      "integration",
+      "consistency"
+    ],
+    "aliases": [
+      "DSI",
+      "DesignSys"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-004",
+    "name": "Accessibility Audit Sprint",
+    "description": "Conduct an accessibility audit and implement WCAG\u2011compliant fixes.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "5487.22",
+    "unit_cost": "3843.84",
+    "min_qty": 2,
+    "max_qty": 20,
+    "tags": [
+      "accessibility",
+      "audit",
+      "wcag"
+    ],
+    "aliases": [
+      "A11y",
+      "AccAudit"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-005",
+    "name": "Performance Optimization Sprint",
+    "description": "Optimize frontend performance to achieve sub\u20112\u2011second load times.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "3138.15",
+    "unit_cost": "2217.57",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "performance",
+      "optimization",
+      "speed"
+    ],
+    "aliases": [
+      "PerfOpt",
+      "FastLoad"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-006",
+    "name": "Cross-Browser Compatibility Sprint",
+    "description": "Ensure the application works flawlessly across Chrome, Firefox, Safari, and Edge.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "3935.05",
+    "unit_cost": "2683.50",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "crossbrowser",
+      "compatibility",
+      "testing"
+    ],
+    "aliases": [
+      "CBC",
+      "CrossBrowser"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-007",
+    "name": "Interactive Prototyping Sprint",
+    "description": "Create high\u2011fidelity interactive prototypes for stakeholder validation.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "7728.86",
+    "unit_cost": "6183.56",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "prototype",
+      "interactive",
+      "validation"
+    ],
+    "aliases": [
+      "Proto",
+      "InteractProto"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-008",
+    "name": "Custom Animation Sprint",
+    "description": "Develop custom CSS and JavaScript animations to enhance user engagement.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "2562.21",
+    "unit_cost": "1832.13",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "animation",
+      "custom",
+      "engagement"
+    ],
+    "aliases": [
+      "Anim",
+      "CustomAnim"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-009",
+    "name": "SEO Frontend Sprint",
+    "description": "Implement SEO best practices on the frontend, including meta tags and structured data.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "4453.28",
+    "unit_cost": "3073.40",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "seo",
+      "frontend",
+      "metadata"
+    ],
+    "aliases": [
+      "SEOFront",
+      "SEOSprint"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-010",
+    "name": "Mobile-First Layout Sprint",
+    "description": "Design and code a mobile\u2011first layout that scales gracefully to larger screens.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "3827.08",
+    "unit_cost": "2376.19",
+    "min_qty": 1,
+    "max_qty": 20,
+    "tags": [
+      "mobilefirst",
+      "layout",
+      "responsive"
+    ],
+    "aliases": [
+      "MFL",
+      "MobileFirst"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-011",
+    "name": "E-commerce Frontend Sprint",
+    "description": "Build a product catalog and checkout UI tailored for e\u2011commerce platforms.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "1719.49",
+    "unit_cost": "1259.51",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "ecommerce",
+      "catalog",
+      "checkout"
+    ],
+    "aliases": [
+      "EcomUI",
+      "ShopFront"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-012",
+    "name": "Landing Page Sprint",
+    "description": "Create a conversion\u2011optimized landing page with A/B testing hooks.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "2656.10",
+    "unit_cost": "2020.72",
+    "min_qty": 2,
+    "max_qty": null,
+    "tags": [
+      "landing",
+      "conversion",
+      "abtest"
+    ],
+    "aliases": [
+      "LP",
+      "LandingPage"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-013",
+    "name": "Dashboard UI Sprint",
+    "description": "Develop a data dashboard with charts, filters, and real\u2011time updates.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "2906.93",
+    "unit_cost": "1813.18",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "dashboard",
+      "ui",
+      "data"
+    ],
+    "aliases": [
+      "DashUI",
+      "Dashboard"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-FE-014",
+    "name": "Enterprise Dashboard Sprint",
+    "description": "Deliver an enterprise\u2011grade dashboard with role\u2011based access and advanced analytics.",
+    "category": "Frontend",
+    "unit": "sprint",
+    "unit_price": "4853.96",
+    "unit_cost": "3336.03",
+    "min_qty": 2,
+    "max_qty": 20,
+    "tags": [
+      "dashboard",
+      "enterprise",
+      "analytics"
+    ],
+    "aliases": [
+      "EntDash",
+      "EnterpriseDash"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-001",
+    "name": "Microservice Scaffold Kit",
+    "description": "A starter pack that generates boilerplate code, CI configs, and Docker setup for new microservices.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "2842.71",
+    "unit_cost": "2017.38",
+    "min_qty": 1,
+    "max_qty": 24,
+    "tags": [
+      "microservice",
+      "scaffold",
+      "docker",
+      "ci"
+    ],
+    "aliases": [
+      "scaffold",
+      "ms-kit"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-002",
+    "name": "Real-time Data Sync Service",
+    "description": "Synchronizes data across databases and caches with sub-second latency using WebSockets.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "4064.20",
+    "unit_cost": "2420.86",
+    "min_qty": 2,
+    "max_qty": 12,
+    "tags": [
+      "realtime",
+      "sync",
+      "websocket",
+      "data"
+    ],
+    "aliases": [
+      "sync",
+      "rt-sync"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-003",
+    "name": "Payment Processing Engine",
+    "description": "Handles secure transaction processing, refunds, and recurring billing with PCI compliance.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "3774.71",
+    "unit_cost": "2538.10",
+    "min_qty": 2,
+    "max_qty": 24,
+    "tags": [
+      "payment",
+      "engine",
+      "pci",
+      "billing"
+    ],
+    "aliases": [
+      "pay-engine",
+      "payments"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-004",
+    "name": "User Authentication Service",
+    "description": "Provides OAuth2, JWT, and multi-factor authentication for web and mobile apps.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "3130.09",
+    "unit_cost": "1960.15",
+    "min_qty": 1,
+    "max_qty": 24,
+    "tags": [
+      "auth",
+      "oauth",
+      "jwt",
+      "mfa"
+    ],
+    "aliases": [
+      "auth",
+      "login"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-005",
+    "name": "Task Queue Manager",
+    "description": "Manages background jobs with priority routing and automatic retries.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "4326.12",
+    "unit_cost": "2822.95",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "queue",
+      "tasks",
+      "background",
+      "retry"
+    ],
+    "aliases": [
+      "queue",
+      "taskmgr"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-006",
+    "name": "Log Aggregation Platform",
+    "description": "Collects, indexes, and visualizes logs from all services in a centralized dashboard.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "3425.79",
+    "unit_cost": "2555.36",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "logs",
+      "aggregation",
+      "monitoring",
+      "dashboard"
+    ],
+    "aliases": [
+      "logs",
+      "loghub"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-007",
+    "name": "Cache Layer Service",
+    "description": "Provides distributed in-memory caching with TTL and cache invalidation APIs.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "1767.02",
+    "unit_cost": "1447.41",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "cache",
+      "memory",
+      "distributed",
+      "ttl"
+    ],
+    "aliases": [
+      "cache",
+      "cacher"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-008",
+    "name": "Search Index Builder",
+    "description": "Creates and updates full-text search indexes for product catalogs and documents.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "3609.26",
+    "unit_cost": "2631.26",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "search",
+      "index",
+      "fulltext",
+      "catalog"
+    ],
+    "aliases": [
+      "search",
+      "indexer"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-009",
+    "name": "API Gateway Standard",
+    "description": "A lightweight API gateway offering routing, rate limiting, and basic analytics.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "3297.71",
+    "unit_cost": "2544.22",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "api",
+      "gateway",
+      "routing",
+      "rate-limit"
+    ],
+    "aliases": [
+      "gateway",
+      "api-gw"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-010",
+    "name": "API Gateway Pro",
+    "description": "Enhanced API gateway with advanced security policies, traffic shaping, and detailed metrics.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "4085.33",
+    "unit_cost": "2438.99",
+    "min_qty": 1,
+    "max_qty": 24,
+    "tags": [
+      "api",
+      "gateway",
+      "security",
+      "metrics"
+    ],
+    "aliases": [
+      "gateway-pro",
+      "api-pro"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-011",
+    "name": "GraphQL API Builder",
+    "description": "Generates GraphQL schemas and resolvers from existing REST endpoints.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "3214.50",
+    "unit_cost": "2352.99",
+    "min_qty": 1,
+    "max_qty": 24,
+    "tags": [
+      "graphql",
+      "api",
+      "builder",
+      "schema"
+    ],
+    "aliases": [
+      "gql",
+      "builder"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-012",
+    "name": "CI/CD Pipeline Orchestrator",
+    "description": "Automates build, test, and deployment pipelines across multiple environments.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "4175.08",
+    "unit_cost": "3098.45",
+    "min_qty": 1,
+    "max_qty": 12,
+    "tags": [
+      "cicd",
+      "pipeline",
+      "automation",
+      "deploy"
+    ],
+    "aliases": [
+      "cicd",
+      "pipeline"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-013",
+    "name": "Feature Flag Service",
+    "description": "Enables dynamic feature toggles with user segmentation and rollout controls.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "5468.34",
+    "unit_cost": "3554.21",
+    "min_qty": 2,
+    "max_qty": 24,
+    "tags": [
+      "feature",
+      "flag",
+      "toggle",
+      "segmentation"
+    ],
+    "aliases": [
+      "flags",
+      "feat"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-BE-014",
+    "name": "Analytics Event Collector",
+    "description": "Collects and streams application events to data warehouses for real-time analytics.",
+    "category": "Backend",
+    "unit": "sprint",
+    "unit_price": "5169.54",
+    "unit_cost": "3852.10",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "analytics",
+      "events",
+      "stream",
+      "warehouse"
+    ],
+    "aliases": [
+      "collector",
+      "events"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-001",
+    "name": "Salesforce Connector Standard",
+    "description": "Bidirectional sync between Salesforce and your internal systems, handling contacts and leads.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "3115.19",
+    "unit_cost": "2213.18",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "crm",
+      "salesforce",
+      "sync"
+    ],
+    "aliases": [
+      "SFStd",
+      "SFConn"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-002",
+    "name": "Salesforce Connector Pro",
+    "description": "Enhanced Salesforce integration with custom object support and real-time event streaming.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "2940.00",
+    "unit_cost": "1642.22",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "crm",
+      "salesforce",
+      "advanced"
+    ],
+    "aliases": [
+      "SFPro",
+      "SFPlus"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-003",
+    "name": "HubSpot Connector",
+    "description": "Automates data flow between HubSpot marketing platform and your CRM.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "2838.34",
+    "unit_cost": "1863.46",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "crm",
+      "hubspot",
+      "marketing"
+    ],
+    "aliases": [
+      "HSConn"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-004",
+    "name": "QuickBooks Connector",
+    "description": "Synchronizes invoices, payments, and customer data between QuickBooks and your ERP.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "2185.04",
+    "unit_cost": "1463.68",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "accounting",
+      "quickbooks",
+      "finance"
+    ],
+    "aliases": [
+      "QBConn"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-005",
+    "name": "Xero Connector",
+    "description": "Keeps Xero accounting records aligned with your internal financial dashboards.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "2706.25",
+    "unit_cost": "1591.07",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "accounting",
+      "xero",
+      "finance"
+    ],
+    "aliases": [
+      "XeroSync"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-006",
+    "name": "Zendesk Connector",
+    "description": "Links Zendesk tickets with project management tools for seamless support workflows.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "3125.56",
+    "unit_cost": "2146.26",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "support",
+      "zendesk",
+      "tickets"
+    ],
+    "aliases": [
+      "ZDConn"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-007",
+    "name": "Slack Connector",
+    "description": "Posts automated alerts and updates from your services directly into Slack channels.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "2033.00",
+    "unit_cost": "1474.97",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "communication",
+      "slack",
+      "notifications"
+    ],
+    "aliases": [
+      "SlackBot"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-008",
+    "name": "Microsoft Teams Connector",
+    "description": "Delivers real-time notifications and data cards to Teams for collaborative decision making.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "2182.83",
+    "unit_cost": "1645.39",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "communication",
+      "teams",
+      "collaboration"
+    ],
+    "aliases": [
+      "TeamsSync"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-009",
+    "name": "Asana Connector",
+    "description": "Creates and updates Asana tasks based on events from your ticketing and CRM systems.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "2565.64",
+    "unit_cost": "1628.40",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "project",
+      "asana",
+      "tasks"
+    ],
+    "aliases": [
+      "AsanaSync"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-010",
+    "name": "Trello Connector",
+    "description": "Maps Trello cards to internal work items, ensuring status consistency across platforms.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "4364.26",
+    "unit_cost": "3529.25",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "project",
+      "trello",
+      "kanban"
+    ],
+    "aliases": [
+      "TrelloSync"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-011",
+    "name": "GitHub Connector",
+    "description": "Triggers workflows and syncs issue data between GitHub repositories and your devops suite.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "771.36",
+    "unit_cost": "597.78",
+    "min_qty": 1,
+    "max_qty": 15,
+    "tags": [
+      "devops",
+      "github",
+      "issues"
+    ],
+    "aliases": [
+      "GHConn"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-IN-012",
+    "name": "Jira Connector",
+    "description": "Integrates Jira issues with time-tracking and billing systems for accurate project costing.",
+    "category": "Integrations",
+    "unit": "connector",
+    "unit_price": "2559.94",
+    "unit_cost": "2054.35",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "devops",
+      "jira",
+      "project"
+    ],
+    "aliases": [
+      "JiraSync"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-HO-001",
+    "name": "Starter Shared Hosting",
+    "description": "Affordable shared hosting with 10GB SSD storage and basic email support.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "813.33",
+    "unit_cost": "485.56",
+    "min_qty": 6,
+    "max_qty": 36,
+    "tags": [
+      "shared",
+      "ssd",
+      "email"
+    ],
+    "aliases": [
+      "SH1"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-002",
+    "name": "Business Shared Hosting",
+    "description": "Enhanced shared hosting offering 50GB SSD, daily backups, and priority support.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "224.21",
+    "unit_cost": "143.24",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "shared",
+      "ssd",
+      "backup",
+      "priority"
+    ],
+    "aliases": [
+      "SH2"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-003",
+    "name": "Premium Shared Hosting",
+    "description": "High\u2011performance shared hosting with unlimited SSD storage and advanced security.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "475.69",
+    "unit_cost": "362.53",
+    "min_qty": 1,
+    "max_qty": 36,
+    "tags": [
+      "shared",
+      "unlimited",
+      "security"
+    ],
+    "aliases": [
+      "SH3"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-004",
+    "name": "Standard Cloud Hosting",
+    "description": "Scalable cloud VM with 2 vCPU, 4GB RAM, and 100GB SSD, billed monthly.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "967.52",
+    "unit_cost": "733.24",
+    "min_qty": 6,
+    "max_qty": 24,
+    "tags": [
+      "cloud",
+      "ssd",
+      "scalable"
+    ],
+    "aliases": [
+      "CH1"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-005",
+    "name": "Pro Cloud Hosting",
+    "description": "Enhanced cloud VM with 2 vCPU, 4GB RAM, 100GB SSD plus managed monitoring.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "1154.78",
+    "unit_cost": "729.74",
+    "min_qty": 1,
+    "max_qty": 36,
+    "tags": [
+      "cloud",
+      "ssd",
+      "managed"
+    ],
+    "aliases": [
+      "CH2"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-006",
+    "name": "Enterprise Cloud Hosting",
+    "description": "Dedicated cloud resources with 4 vCPU, 8GB RAM, 200GB SSD and 24/7 support.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "479.16",
+    "unit_cost": "283.79",
+    "min_qty": 6,
+    "max_qty": 24,
+    "tags": [
+      "cloud",
+      "dedicated",
+      "support"
+    ],
+    "aliases": [
+      "CH3"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-007",
+    "name": "Basic VPS Hosting",
+    "description": "Virtual private server with 1 vCPU, 2GB RAM, and 50GB SSD.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "845.20",
+    "unit_cost": "556.32",
+    "min_qty": 6,
+    "max_qty": null,
+    "tags": [
+      "vps",
+      "ssd",
+      "basic"
+    ],
+    "aliases": [
+      "VPS1"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-008",
+    "name": "Advanced VPS Hosting",
+    "description": "VPS featuring 2 vCPU, 4GB RAM, 100GB SSD and root access.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "700.72",
+    "unit_cost": "488.61",
+    "min_qty": 3,
+    "max_qty": 24,
+    "tags": [
+      "vps",
+      "root",
+      "ssd"
+    ],
+    "aliases": [
+      "VPS2"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-009",
+    "name": "Managed WordPress Hosting",
+    "description": "Optimized WordPress platform with automatic updates and CDN integration.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "520.03",
+    "unit_cost": "335.65",
+    "min_qty": 6,
+    "max_qty": null,
+    "tags": [
+      "wordpress",
+      "managed",
+      "cdn"
+    ],
+    "aliases": [
+      "WP1"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-010",
+    "name": "E\u2011commerce Hosting",
+    "description": "Secure hosting for online stores with PCI compliance and SSL certificates.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "784.69",
+    "unit_cost": "578.36",
+    "min_qty": 3,
+    "max_qty": null,
+    "tags": [
+      "ecommerce",
+      "pci",
+      "ssl"
+    ],
+    "aliases": [
+      "EC1"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-011",
+    "name": "Backup\u2011as\u2011a\u2011Service",
+    "description": "Automated daily backups for any server with 30\u2011day retention.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "314.36",
+    "unit_cost": "208.60",
+    "min_qty": 6,
+    "max_qty": 36,
+    "tags": [
+      "backup",
+      "automation",
+      "retention"
+    ],
+    "aliases": [
+      "BaaS"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-HO-012",
+    "name": "Security Monitoring Service",
+    "description": "Continuous threat detection and firewall management for hosted environments.",
+    "category": "Hosting",
+    "unit": "month",
+    "unit_price": "315.24",
+    "unit_cost": "255.99",
+    "min_qty": 3,
+    "max_qty": 36,
+    "tags": [
+      "security",
+      "monitoring",
+      "firewall"
+    ],
+    "aliases": [
+      "SecMon"
+    ],
+    "tax_class": "hosting"
+  },
+  {
+    "id": "IT-LI-001",
+    "name": "DesignPro Standard",
+    "description": "Seat\u2011based license for the DesignPro suite, giving access to core design tools for small teams.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "341.70",
+    "unit_cost": "206.49",
+    "min_qty": 10,
+    "max_qty": 100,
+    "tags": [
+      "design",
+      "standard",
+      "seat"
+    ],
+    "aliases": [
+      "dp-std",
+      "designpro"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-002",
+    "name": "DesignPro Enterprise",
+    "description": "Enterprise\u2011grade DesignPro license with advanced plugins, priority support, and unlimited seats.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "459.41",
+    "unit_cost": "295.74",
+    "min_qty": 5,
+    "max_qty": null,
+    "tags": [
+      "design",
+      "enterprise",
+      "premium"
+    ],
+    "aliases": [
+      "dp-ent",
+      "designpro-e"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-003",
+    "name": "CodeFlow Seat",
+    "description": "Seat license for CodeFlow, providing version control, CI integration, and basic reporting.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "442.44",
+    "unit_cost": "269.17",
+    "min_qty": 1,
+    "max_qty": 100,
+    "tags": [
+      "devops",
+      "seat",
+      "code"
+    ],
+    "aliases": [
+      "cf-seat",
+      "codeflow"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-004",
+    "name": "CodeFlow Pro",
+    "description": "Pro version of CodeFlow with extended pipelines, analytics dashboards, and priority support.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "301.13",
+    "unit_cost": "241.52",
+    "min_qty": 5,
+    "max_qty": 500,
+    "tags": [
+      "devops",
+      "pro",
+      "analytics"
+    ],
+    "aliases": [
+      "cf-pro",
+      "codeflow-p"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-005",
+    "name": "AnalyticsLite",
+    "description": "Lightweight analytics platform license for up to 50 seats, offering basic dashboards.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "398.40",
+    "unit_cost": "312.53",
+    "min_qty": 5,
+    "max_qty": 500,
+    "tags": [
+      "analytics",
+      "lite",
+      "seat"
+    ],
+    "aliases": [
+      "al",
+      "analytics-lite"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-006",
+    "name": "AnalyticsPro",
+    "description": "Full\u2011featured analytics suite with real\u2011time dashboards, alerts, and unlimited seats.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "210.41",
+    "unit_cost": "132.40",
+    "min_qty": 10,
+    "max_qty": 500,
+    "tags": [
+      "analytics",
+      "pro",
+      "dashboard"
+    ],
+    "aliases": [
+      "ap",
+      "analytics-pro"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-007",
+    "name": "SecureMail Basic",
+    "description": "Basic secure email encryption license per seat, covering end\u2011to\u2011end encryption.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "298.99",
+    "unit_cost": "222.79",
+    "min_qty": 1,
+    "max_qty": 500,
+    "tags": [
+      "security",
+      "email",
+      "basic"
+    ],
+    "aliases": [
+      "sm-basic",
+      "securemail"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-008",
+    "name": "SecureMail Advanced",
+    "description": "Advanced secure mail with DLP, compliance reporting, and admin controls.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "188.77",
+    "unit_cost": "118.52",
+    "min_qty": 1,
+    "max_qty": 500,
+    "tags": [
+      "security",
+      "email",
+      "advanced"
+    ],
+    "aliases": [
+      "sm-adv",
+      "securemail-adv"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-009",
+    "name": "ProjectHub Starter",
+    "description": "Starter plan for project management with task boards, timelines, and up to 20 seats.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "180.07",
+    "unit_cost": "137.09",
+    "min_qty": 10,
+    "max_qty": 500,
+    "tags": [
+      "project",
+      "starter",
+      "seat"
+    ],
+    "aliases": [
+      "ph-starter",
+      "projecthub"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-LI-010",
+    "name": "ProjectHub Premium",
+    "description": "Premium project hub with resource planning, portfolio views, and unlimited seats.",
+    "category": "Licenses",
+    "unit": "seat",
+    "unit_price": "226.71",
+    "unit_cost": "165.25",
+    "min_qty": 5,
+    "max_qty": null,
+    "tags": [
+      "project",
+      "premium",
+      "portfolio"
+    ],
+    "aliases": [
+      "ph-prem",
+      "projecthub-p"
+    ],
+    "tax_class": "software"
+  },
+  {
+    "id": "IT-SP-001",
+    "name": "Basic Support",
+    "description": "Essential ticket handling with email response within 48 hours. Ideal for startups needing occasional assistance.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "2877.90",
+    "unit_cost": "1761.37",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "email",
+      "ticket",
+      "48h"
+    ],
+    "aliases": [
+      "basic",
+      "bs"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-002",
+    "name": "Standard Support",
+    "description": "Priority phone and email support with 24\u2011hour response time and quarterly health checks.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "1145.48",
+    "unit_cost": "818.95",
+    "min_qty": 1,
+    "max_qty": 24,
+    "tags": [
+      "phone",
+      "email",
+      "24h",
+      "quarterly"
+    ],
+    "aliases": [
+      "standard",
+      "std"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-003",
+    "name": "Premium Support",
+    "description": "Dedicated account manager, 12\u2011hour response, and monthly performance reviews for fast\u2011growing firms.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "1357.78",
+    "unit_cost": "1055.25",
+    "min_qty": 3,
+    "max_qty": 36,
+    "tags": [
+      "dedicated",
+      "12h",
+      "monthly",
+      "manager"
+    ],
+    "aliases": [
+      "premium",
+      "pr"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-004",
+    "name": "Enterprise Support",
+    "description": "24/7 on\u2011call engineers, SLA under 4\u202fhours, and custom integration assistance for large enterprises.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "1055.24",
+    "unit_cost": "666.14",
+    "min_qty": 3,
+    "max_qty": 36,
+    "tags": [
+      "24/7",
+      "sla",
+      "integration",
+      "engineer"
+    ],
+    "aliases": [
+      "enterprise",
+      "ent"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-005",
+    "name": "Rapid Response Support",
+    "description": "Critical issue escalation with guaranteed response within 2\u202fhours and on\u2011site dispatch if needed.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "1350.51",
+    "unit_cost": "846.46",
+    "min_qty": 1,
+    "max_qty": 36,
+    "tags": [
+      "critical",
+      "2h",
+      "escalation",
+      "onsite"
+    ],
+    "aliases": [
+      "rapid",
+      "rr"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-006",
+    "name": "On-Demand Support",
+    "description": "Pay\u2011as\u2011you\u2011go assistance for ad\u2011hoc tasks, billed per incident with no monthly commitment.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "1366.10",
+    "unit_cost": "782.07",
+    "min_qty": 6,
+    "max_qty": null,
+    "tags": [
+      "payg",
+      "ad\u2011hoc",
+      "incident"
+    ],
+    "aliases": [
+      "ondemand",
+      "od"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-007",
+    "name": "24/7 Monitoring Support",
+    "description": "Continuous system monitoring with automated alerts and 24\u2011hour incident resolution.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "518.50",
+    "unit_cost": "327.93",
+    "min_qty": 3,
+    "max_qty": null,
+    "tags": [
+      "monitoring",
+      "alerts",
+      "24h"
+    ],
+    "aliases": [
+      "monitor",
+      "m24"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-008",
+    "name": "Proactive Maintenance",
+    "description": "Scheduled patches, performance tuning, and preventive health checks to avoid downtime.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "1016.77",
+    "unit_cost": "677.86",
+    "min_qty": 3,
+    "max_qty": null,
+    "tags": [
+      "maintenance",
+      "patches",
+      "tuning"
+    ],
+    "aliases": [
+      "proactive",
+      "pm"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-009",
+    "name": "Standard Support Plus",
+    "description": "Enhanced version of Standard Support with bi\u2011weekly health checks and extended phone hours.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "623.70",
+    "unit_cost": "402.57",
+    "min_qty": 3,
+    "max_qty": 24,
+    "tags": [
+      "phone",
+      "email",
+      "24h",
+      "biweekly"
+    ],
+    "aliases": [
+      "stdplus",
+      "sp"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-SP-010",
+    "name": "Custom SLA Support",
+    "description": "Tailored service level agreements with negotiable response times and dedicated reporting.",
+    "category": "Support",
+    "unit": "month",
+    "unit_price": "941.01",
+    "unit_cost": "621.23",
+    "min_qty": 6,
+    "max_qty": 24,
+    "tags": [
+      "custom",
+      "sla",
+      "reporting"
+    ],
+    "aliases": [
+      "customsla",
+      "csl"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-001",
+    "name": "Sprint QA Standard",
+    "description": "Manual functional testing of core user flows each sprint.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "2027.24",
+    "unit_cost": "1203.54",
+    "min_qty": 2,
+    "max_qty": 10,
+    "tags": [
+      "manual",
+      "functional",
+      "sprint"
+    ],
+    "aliases": [
+      "qa-std",
+      "sqa"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-002",
+    "name": "Sprint QA Enterprise",
+    "description": "Exploratory testing with defect triage and risk analysis per sprint.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "2761.96",
+    "unit_cost": "1734.87",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "manual",
+      "exploratory",
+      "sprint"
+    ],
+    "aliases": [
+      "qa-ent",
+      "sqae"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-003",
+    "name": "Automated Regression Sprint",
+    "description": "Run automated regression suites and generate sprint reports.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "2686.58",
+    "unit_cost": "1697.50",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "automation",
+      "regression",
+      "sprint"
+    ],
+    "aliases": [
+      "auto-reg",
+      "ars"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-004",
+    "name": "Mobile App QA Sprint",
+    "description": "Cross\u2011device functional testing for iOS and Android each sprint.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "2808.03",
+    "unit_cost": "1994.00",
+    "min_qty": 2,
+    "max_qty": 10,
+    "tags": [
+      "mobile",
+      "functional",
+      "sprint"
+    ],
+    "aliases": [
+      "mobile-qa",
+      "maq"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-005",
+    "name": "API Functional Sprint",
+    "description": "Validate endpoints and contracts for APIs every sprint.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "1158.12",
+    "unit_cost": "850.49",
+    "min_qty": 1,
+    "max_qty": 16,
+    "tags": [
+      "api",
+      "functional",
+      "sprint"
+    ],
+    "aliases": [
+      "api-qa",
+      "afs"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-006",
+    "name": "Performance Load Sprint",
+    "description": "Load and stress testing to benchmark performance each sprint.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "2502.75",
+    "unit_cost": "1902.53",
+    "min_qty": 1,
+    "max_qty": 16,
+    "tags": [
+      "performance",
+      "load",
+      "sprint"
+    ],
+    "aliases": [
+      "perf-load",
+      "pls"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-007",
+    "name": "Security PenTest Sprint",
+    "description": "Targeted penetration testing aligned with sprint deliverables.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "1332.28",
+    "unit_cost": "1071.12",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "security",
+      "pentest",
+      "sprint"
+    ],
+    "aliases": [
+      "sec-pt",
+      "sps"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-008",
+    "name": "Accessibility Compliance Sprint",
+    "description": "WCAG checks for web interfaces to ensure accessibility each sprint.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "1619.61",
+    "unit_cost": "957.80",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "accessibility",
+      "compliance",
+      "sprint"
+    ],
+    "aliases": [
+      "a11y",
+      "acc-s"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-009",
+    "name": "Test Management Dashboard Sprint",
+    "description": "Setup dashboards and report metrics for sprint QA activities.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "1023.87",
+    "unit_cost": "607.37",
+    "min_qty": 1,
+    "max_qty": 16,
+    "tags": [
+      "dashboard",
+      "metrics",
+      "sprint"
+    ],
+    "aliases": [
+      "tm-dashboard",
+      "tmd"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-QA-010",
+    "name": "CI Integration QA Sprint",
+    "description": "Integrate QA tests into CI pipelines for continuous sprint validation.",
+    "category": "QA",
+    "unit": "sprint",
+    "unit_price": "3286.22",
+    "unit_cost": "1909.21",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "ci",
+      "integration",
+      "sprint"
+    ],
+    "aliases": [
+      "ci-qa",
+      "ciq"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-TR-001",
+    "name": "Agile Sprint Planning Workshop",
+    "description": "Hands\u2011on session teaching teams how to plan, execute, and review sprints effectively.",
+    "category": "Training",
+    "unit": "session",
+    "unit_price": "799.21",
+    "unit_cost": "645.11",
+    "min_qty": 2,
+    "max_qty": 10,
+    "tags": [
+      "agile",
+      "sprint",
+      "planning"
+    ],
+    "aliases": [
+      "agile sprint",
+      "sprint workshop"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-TR-002",
+    "name": "Advanced DevOps Automation Session",
+    "description": "Deep dive into CI/CD pipelines, infrastructure as code, and automated testing.",
+    "category": "Training",
+    "unit": "session",
+    "unit_price": "1516.83",
+    "unit_cost": "1170.32",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "devops",
+      "automation",
+      "ci/cd"
+    ],
+    "aliases": [
+      "devops advanced",
+      "automation"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-TR-003",
+    "name": "Cloud Security Fundamentals Training",
+    "description": "Introductory session covering cloud security best practices and compliance basics.",
+    "category": "Training",
+    "unit": "session",
+    "unit_price": "1010.83",
+    "unit_cost": "671.52",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "cloud",
+      "security",
+      "basics"
+    ],
+    "aliases": [
+      "cloud sec",
+      "sec fundamentals"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-TR-004",
+    "name": "Cloud Security Advanced Session",
+    "description": "Advanced techniques for threat modeling, encryption, and incident response in cloud environments.",
+    "category": "Training",
+    "unit": "session",
+    "unit_price": "706.26",
+    "unit_cost": "409.81",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "cloud",
+      "security",
+      "advanced"
+    ],
+    "aliases": [
+      "cloud sec pro",
+      "sec advanced"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-TR-005",
+    "name": "UI/UX Design Sprint",
+    "description": "Interactive session guiding designers through rapid prototyping and user testing.",
+    "category": "Training",
+    "unit": "session",
+    "unit_price": "891.94",
+    "unit_cost": "595.13",
+    "min_qty": 2,
+    "max_qty": 20,
+    "tags": [
+      "ui",
+      "ux",
+      "design"
+    ],
+    "aliases": [
+      "design sprint",
+      "ui ux"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-TR-006",
+    "name": "Data Analytics with Python Bootcamp",
+    "description": "Comprehensive session on data manipulation, visualization, and modeling using Python.",
+    "category": "Training",
+    "unit": "session",
+    "unit_price": "1127.29",
+    "unit_cost": "791.40",
+    "min_qty": 1,
+    "max_qty": 10,
+    "tags": [
+      "data",
+      "python",
+      "analytics"
+    ],
+    "aliases": [
+      "python analytics",
+      "bootcamp"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-TR-007",
+    "name": "Data Analytics with Python Pro Session",
+    "description": "Extended session focusing on machine learning pipelines and performance optimization.",
+    "category": "Training",
+    "unit": "session",
+    "unit_price": "829.25",
+    "unit_cost": "522.86",
+    "min_qty": 1,
+    "max_qty": null,
+    "tags": [
+      "data",
+      "python",
+      "ml"
+    ],
+    "aliases": [
+      "python ml",
+      "pro analytics"
+    ],
+    "tax_class": "services"
+  },
+  {
+    "id": "IT-TR-008",
+    "name": "Leadership for Tech Teams",
+    "description": "Session teaching managers effective communication, conflict resolution, and agile leadership.",
+    "category": "Training",
+    "unit": "session",
+    "unit_price": "813.51",
+    "unit_cost": "567.22",
+    "min_qty": 2,
+    "max_qty": 10,
+    "tags": [
+      "leadership",
+      "management",
+      "tech"
+    ],
+    "aliases": [
+      "tech lead",
+      "leadership"
+    ],
+    "tax_class": "services"
+  }
+]

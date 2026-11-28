@@ -1,0 +1,697 @@
+{
+  "currency": "USD",
+  "tier_rules": [
+    {
+      "item_id": "EV-CT-002",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-CT-007",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-TR-004",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-CT-014",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-DC-010",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-PM-006",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-012",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-TR-003",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-PM-009",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-DC-005",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-014",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-SF-003",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-VN-006",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-008",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-PM-010",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-TR-010",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-VN-008",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-VN-004",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-010",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-ST-002",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-PM-003",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-003",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-TR-001",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-013",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-009",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-004",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-PM-002",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-DC-003",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-PM-004",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-VN-001",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-TR-005",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-ST-001",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-CT-004",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-TR-009",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-002",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-VN-002",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-PM-008",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-AV-011",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-SF-005",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    },
+    {
+      "item_id": "EV-SF-007",
+      "category": null,
+      "brackets": [
+        [
+          3,
+          "5.0"
+        ],
+        [
+          8,
+          "10.0"
+        ],
+        [
+          18,
+          "15.0"
+        ]
+      ]
+    }
+  ],
+  "discount_rules": [
+    {
+      "id": "early_sign",
+      "kind": "early_sign",
+      "conditions": {},
+      "pct": "10.0",
+      "stackable": true
+    },
+    {
+      "id": "loyalty",
+      "kind": "loyalty",
+      "conditions": {},
+      "pct": "5.0",
+      "stackable": true
+    },
+    {
+      "id": "enterprise_loyalty",
+      "kind": "loyalty",
+      "conditions": {
+        "segment": "enterprise",
+        "min_subtotal": 8000
+      },
+      "pct": "4.0",
+      "stackable": true
+    }
+  ],
+  "tax_rules": [
+    {
+      "tax_class": "venue",
+      "rate_pct": "10.0"
+    },
+    {
+      "tax_class": "catering",
+      "rate_pct": "12.0"
+    },
+    {
+      "tax_class": "production",
+      "rate_pct": "8.0"
+    }
+  ],
+  "max_order_discount_pct": "15.0",
+  "rush_deadline_days": 7,
+  "rush_surcharge_pct": "10.0",
+  "margin_floor": "0.15"
+}

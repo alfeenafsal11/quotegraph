@@ -20,6 +20,7 @@ _CODE_FENCE_RE = re.compile(
     r"^\s*```(?:json)?\s*\n?(.*?)\n?\s*```\s*$",
     re.DOTALL | re.IGNORECASE,
 )
+_RETRY_AFTER_TEXT_RE = re.compile(r"try again in\s+(\d+(?:\.\d+)?)s", re.IGNORECASE)
 
 
 class LLMResponseError(RuntimeError):
@@ -50,10 +51,16 @@ class LLMClient:
         settings: Settings,
         transport: httpx.BaseTransport | None = None,
         sleep_fn: Callable[[float], None] = time.sleep,
+        max_completion_tokens: int | None = None,
+        reasoning_effort: str | None = None,
+        on_rate_limit: Callable[[str, float, str], None] | None = None,
     ) -> None:
         self.settings = settings
         self.counters = LLMCounters()
         self._sleep = sleep_fn
+        self._max_completion_tokens = max_completion_tokens
+        self._reasoning_effort = reasoning_effort
+        self._on_rate_limit = on_rate_limit
         self._logger = get_logger("quotegraph.llm_client")
         self._cache_dir = Path(settings.llm.cache_dir)
         self._cache_dir.mkdir(parents=True, exist_ok=True)
@@ -130,17 +137,18 @@ class LLMClient:
         """Generate and validate Pydantic-typed JSON with repair retries and caching."""
         temp = self.settings.llm.temperature if temperature is None else temperature
         schema_dict = schema.model_json_schema()
-        cache_key = stable_hash(
-            {
-                "kind": "json",
-                "provider": self.settings.env.llm_provider,
-                "model": self.settings.env.llm_model,
-                "system": system,
-                "user": user,
-                "temperature": temp,
-                "schema": schema_dict,
-            }
-        )
+        cache_payload: dict[str, Any] = {
+            "kind": "json",
+            "provider": self.settings.env.llm_provider,
+            "model": self.settings.env.llm_model,
+            "system": system,
+            "user": user,
+            "temperature": temp,
+            "schema": schema_dict,
+        }
+        if self._reasoning_effort is not None:
+            cache_payload["reasoning_effort"] = self._reasoning_effort
+        cache_key = stable_hash(cache_payload)
         cached = self._read_cache(cache_key)
         if cached is not None and "data" in cached:
             self.counters.cache_hits += 1
@@ -233,12 +241,42 @@ class LLMClient:
                 )
                 if status in retryable_codes and attempt < max_backoff:
                     self.counters.backoff_retries += 1
-                    self._sleep(base * (2**attempt))
+                    wait_s = base * (2**attempt)
+                    if status == 429:
+                        rl_headers = {
+                            k: v
+                            for k, v in exc.response.headers.items()
+                            if "rate" in k.lower() or "retry" in k.lower()
+                        }
+                        ra_hdr = exc.response.headers.get("retry-after")
+                        if ra_hdr:
+                            try:
+                                wait_s = max(wait_s, float(ra_hdr) + 0.5)
+                            except ValueError:
+                                pass
+                        m = _RETRY_AFTER_TEXT_RE.search(exc.response.text)
+                        if m:
+                            wait_s = max(wait_s, float(m.group(1)) + 0.5)
+                        body_upper = exc.response.text.upper()
+                        limit_type = next(
+                            (t for t in ("TPD", "TPM", "RPD", "RPM") if t in body_upper),
+                            "UNKNOWN",
+                        )
+                        self._logger.warning(
+                            "429 (%s) wait=%.2fs headers=%s body=%s",
+                            limit_type,
+                            wait_s,
+                            rl_headers,
+                            exc.response.text[:400],
+                        )
+                        if self._on_rate_limit is not None:
+                            self._on_rate_limit(limit_type, wait_s, exc.response.text[:300])
+                    self._sleep(wait_s)
                     continue
                 raise LLMResponseError(
                     f"Provider HTTP error {status}: {exc.response.text[:300]}"
                 ) from exc
-            except httpx.TimeoutException as exc:
+            except httpx.TransportError as exc:
                 elapsed = time.monotonic() - t0
                 self._logger.warning(
                     "LLM attempt %d/%d failed in %.2fs (%s)",
@@ -251,7 +289,7 @@ class LLMClient:
                     self.counters.backoff_retries += 1
                     self._sleep(base * (2**attempt))
                     continue
-                raise LLMResponseError(f"Provider request timed out: {exc}") from exc
+                raise LLMResponseError(f"Provider transport/timeout error: {exc}") from exc
 
         raise LLMResponseError("Exhausted backoff retries")
 
@@ -364,23 +402,36 @@ class LLMClient:
                     fallback_messages.insert(
                         0, {"role": "system", "content": "Respond in JSON."}
                     )
-            return {
+            out_body: dict[str, Any] = {
                 "model": self.settings.env.llm_model,
                 "messages": fallback_messages,
                 "temperature": temperature,
                 "response_format": {"type": "json_object"},
             }
+            if self._max_completion_tokens is not None:
+                out_body["max_completion_tokens"] = self._max_completion_tokens
+            if self._reasoning_effort is not None:
+                out_body["reasoning_effort"] = self._reasoning_effort
+            return out_body
 
         if json_schema is not None and provider_model in self._json_schema_unsupported:
             resp = self._http.post(
                 url, headers=headers, json=_prepare_json_object_body(messages)
             )
+            if resp.status_code == 400 and "json_validate_failed" in resp.text:
+                plain_body = _prepare_json_object_body(messages)
+                plain_body.pop("response_format", None)
+                resp = self._http.post(url, headers=headers, json=plain_body)
         else:
             body: dict[str, Any] = {
                 "model": self.settings.env.llm_model,
                 "messages": messages,
                 "temperature": temperature,
             }
+            if self._max_completion_tokens is not None:
+                body["max_completion_tokens"] = self._max_completion_tokens
+            if self._reasoning_effort is not None:
+                body["reasoning_effort"] = self._reasoning_effort
             if json_schema is not None:
                 body["response_format"] = {
                     "type": "json_schema",
@@ -401,6 +452,10 @@ class LLMClient:
                 resp = self._http.post(
                     url, headers=headers, json=_prepare_json_object_body(messages)
                 )
+                if resp.status_code == 400 and "json_validate_failed" in resp.text:
+                    plain_body = _prepare_json_object_body(messages)
+                    plain_body.pop("response_format", None)
+                    resp = self._http.post(url, headers=headers, json=plain_body)
 
         resp.raise_for_status()
         data = resp.json()
@@ -408,6 +463,10 @@ class LLMClient:
         choices = data.get("choices") or []
         if not choices:
             raise LLMResponseError("OpenAI-compatible response contained no choices")
+        if choices[0].get("finish_reason") == "length":
+            raise LLMResponseError(
+                "OpenAI-compatible response truncated (finish_reason=length)"
+            )
         text = choices[0].get("message", {}).get("content", "") or ""
         usage = data.get("usage", {})
         return (

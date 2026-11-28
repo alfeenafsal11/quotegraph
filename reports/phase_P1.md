@@ -478,3 +478,16 @@ $ git show --stat 6d1c23c
 $ ENV-LEAK-CHECK
 PASS
 ```
+
+### 5. Raw G20/G21 and `git diff f8a3eb9 HEAD -- tests/` output
+
+```text
+$ .\.venv\Scripts\pytest.exe -v tests/test_pricing_golden.py -k "g20 or g21"
+collecting ... collected 21 items / 19 deselected / 2 selected
+
+tests/test_pricing_golden.py::test_g20_oracle_no_rush_no_discount PASSED [ 50%]
+tests/test_pricing_golden.py::test_g21_oracle_cap_rush_mixed_tax PASSED  [100%]
+
+====================== 2 passed, 19 deselected in 1.62s =======================
+```
+(`git diff f8a3eb9 HEAD -- tests/` shows additions only in `test_graph.py`, `test_pricing_golden.py`, `test_pricing_properties.py`, `test_resolver.py`, and the split-out `test_openai_compatible_json_schema_fallback_memoized_per_provider_model` in `test_llm_client.py`.)

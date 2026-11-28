@@ -1,0 +1,134 @@
+domain: it_agency
+id_prefix: IT
+currency: USD
+max_order_discount_pct: "15.0"
+rush_deadline_days: 7
+rush_surcharge_pct: "10.0"
+margin_floor: "0.15"
+
+segments: [startup, smb, enterprise]
+
+tax_rules:
+  - tax_class: services
+    rate_pct: "10.0"
+  - tax_class: software
+    rate_pct: "8.0"
+  - tax_class: hosting
+    rate_pct: "12.0"
+
+discount_rules:
+  - id: early_sign
+    kind: early_sign
+    conditions: {}
+    pct: "8.0"
+    stackable: true
+  - id: loyalty
+    kind: loyalty
+    conditions: {}
+    pct: "5.0"
+    stackable: true
+  - id: enterprise_loyalty
+    kind: loyalty
+    conditions: {segment: enterprise, min_subtotal: 5000}
+    pct: "5.0"
+    stackable: true
+
+categories:
+  - name: Discovery
+    code: DS
+    count: 10
+    unit: workshop
+    tax_class: services
+    price_mu: 7.4
+    price_sigma: 0.35
+    min_qty_choices: [1, 1, 2]
+    max_qty_choices: [5, 10, null]
+  - name: Frontend
+    code: FE
+    count: 14
+    unit: sprint
+    tax_class: services
+    price_mu: 8.2
+    price_sigma: 0.3
+    min_qty_choices: [1, 1, 2]
+    max_qty_choices: [12, 20, null]
+  - name: Backend
+    code: BE
+    count: 14
+    unit: sprint
+    tax_class: services
+    price_mu: 8.35
+    price_sigma: 0.3
+    min_qty_choices: [1, 1, 2]
+    max_qty_choices: [12, 24, null]
+  - name: Integrations
+    code: IN
+    count: 12
+    unit: connector
+    tax_class: services
+    price_mu: 7.8
+    price_sigma: 0.35
+    min_qty_choices: [1, 1, 1]
+    max_qty_choices: [10, 15, null]
+  - name: Hosting
+    code: HO
+    count: 12
+    unit: month
+    tax_class: hosting
+    price_mu: 6.4
+    price_sigma: 0.45
+    min_qty_choices: [1, 3, 6]
+    max_qty_choices: [24, 36, null]
+  - name: Licenses
+    code: LI
+    count: 10
+    unit: seat
+    tax_class: software
+    price_mu: 5.5
+    price_sigma: 0.45
+    min_qty_choices: [1, 5, 10]
+    max_qty_choices: [100, 500, null]
+  - name: Support
+    code: SP
+    count: 10
+    unit: month
+    tax_class: services
+    price_mu: 7.1
+    price_sigma: 0.4
+    min_qty_choices: [1, 3, 6]
+    max_qty_choices: [24, 36, null]
+  - name: QA
+    code: QA
+    count: 10
+    unit: sprint
+    tax_class: services
+    price_mu: 7.7
+    price_sigma: 0.3
+    min_qty_choices: [1, 1, 2]
+    max_qty_choices: [10, 16, null]
+  - name: Training
+    code: TR
+    count: 8
+    unit: session
+    tax_class: services
+    price_mu: 6.9
+    price_sigma: 0.35
+    min_qty_choices: [1, 1, 2]
+    max_qty_choices: [10, 20, null]
+
+targets:
+  total_items: 100
+  near_dup_groups: 9
+  requires_edges: 40
+  max_depth: 3
+  excludes_pairs: 14
+  bundles: 9
+  tiered_item_ratio: 0.40
+  clauses: 12
+  requests:
+    stream_train: 60
+    dev: 30
+    test: 60
+  min_depth2_ratio: 0.32
+  min_bundle_or_tier_ratio: 0.18
+  min_exclusion_trap_ratio: 0.12

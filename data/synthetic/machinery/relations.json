@@ -1,0 +1,695 @@
+[
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-006",
+    "dst": "MC-MN-004",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MN-004",
+    "dst": "MC-SC-002",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-002",
+    "dst": "MC-LG-010",
+    "qty_rule": "ratio",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MA-003",
+    "dst": "MC-TL-014",
+    "qty_rule": "ratio",
+    "qty": 2.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-TL-014",
+    "dst": "MC-SC-004",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-004",
+    "dst": "MC-IS-011",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-PT-001",
+    "dst": "MC-MA-007",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MA-007",
+    "dst": "MC-TL-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-TL-009",
+    "dst": "MC-TL-016",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MA-006",
+    "dst": "MC-MN-013",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MN-013",
+    "dst": "MC-LG-008",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-LG-008",
+    "dst": "MC-TL-011",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MN-008",
+    "dst": "MC-TL-001",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-TL-001",
+    "dst": "MC-IS-009",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-IS-009",
+    "dst": "MC-PT-009",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-PT-005",
+    "dst": "MC-MA-008",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MA-008",
+    "dst": "MC-MA-010",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MA-010",
+    "dst": "MC-IS-012",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-LG-003",
+    "dst": "MC-SC-001",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-001",
+    "dst": "MC-PT-003",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-PT-003",
+    "dst": "MC-MA-015",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-012",
+    "dst": "MC-TL-015",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-TL-015",
+    "dst": "MC-MN-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MN-003",
+    "dst": "MC-IS-001",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-IS-008",
+    "dst": "MC-SC-002",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MN-003",
+    "dst": "MC-PT-013",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MA-013",
+    "dst": "MC-LG-008",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-010",
+    "dst": "MC-MN-014",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-PT-016",
+    "dst": "MC-IS-011",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-006",
+    "dst": "MC-MA-010",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-LG-007",
+    "dst": "MC-MA-005",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-IS-009",
+    "dst": "MC-MN-010",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-TL-007",
+    "dst": "MC-MA-017",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-TL-002",
+    "dst": "MC-MA-015",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-011",
+    "dst": "MC-MN-002",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-002",
+    "dst": "MC-TL-010",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-MA-005",
+    "dst": "MC-TL-013",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-LG-009",
+    "dst": "MC-MA-015",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-TL-014",
+    "dst": "MC-LG-006",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "MC-SC-011",
+    "dst": "MC-SC-007",
+    "qty_rule": "ratio",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MA-003",
+    "dst": "MC-MA-013",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MA-013",
+    "dst": "MC-MA-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-PT-005",
+    "dst": "MC-SC-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-SC-003",
+    "dst": "MC-PT-005",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MA-015",
+    "dst": "MC-TL-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-TL-009",
+    "dst": "MC-MA-015",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MA-008",
+    "dst": "MC-PT-004",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-PT-004",
+    "dst": "MC-MA-008",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MN-008",
+    "dst": "MC-MN-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MN-009",
+    "dst": "MC-MN-008",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-IS-004",
+    "dst": "MC-MA-015",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MA-015",
+    "dst": "MC-IS-004",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MN-006",
+    "dst": "MC-PT-001",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-PT-001",
+    "dst": "MC-MN-006",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-PT-009",
+    "dst": "MC-TL-008",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-TL-008",
+    "dst": "MC-PT-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-IS-003",
+    "dst": "MC-TL-016",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-TL-016",
+    "dst": "MC-IS-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-LG-012",
+    "dst": "MC-TL-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-TL-010",
+    "dst": "MC-LG-012",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-IS-010",
+    "dst": "MC-TL-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-TL-003",
+    "dst": "MC-IS-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-LG-011",
+    "dst": "MC-MN-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-MN-003",
+    "dst": "MC-LG-011",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-PT-002",
+    "dst": "MC-TL-013",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-TL-013",
+    "dst": "MC-PT-002",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-PT-010",
+    "dst": "MC-TL-016",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "MC-TL-016",
+    "dst": "MC-PT-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-MN-004",
+    "dst": "MC-MN-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "12.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-LG-001",
+    "dst": "MC-LG-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "5.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-PT-004",
+    "dst": "MC-PT-011",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "10.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-MN-009",
+    "dst": "MC-MN-012",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "8.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-LG-007",
+    "dst": "MC-LG-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "8.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-IS-009",
+    "dst": "MC-TL-012",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "10.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-MA-002",
+    "dst": "MC-MN-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "8.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-MN-006",
+    "dst": "MC-PT-015",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "5.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "MC-IS-003",
+    "dst": "MC-LG-012",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "5.0"
+  }
+]

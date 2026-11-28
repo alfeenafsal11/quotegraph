@@ -3,8 +3,8 @@ seed: 42
 llm:
   temperature: 0.0
   max_repair_retries: 2
-  max_backoff_retries: 3
-  backoff_base_seconds: 1.0
+  max_backoff_retries: 6
+  backoff_base_seconds: 2.0
   timeout_seconds: 60.0
   cache_dir: "data/stores/llm_cache"
 

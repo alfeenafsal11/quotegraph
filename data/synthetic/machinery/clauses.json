@@ -1,0 +1,183 @@
+[
+  {
+    "id": "CL-01",
+    "title": "Standard Payment Terms",
+    "category": "payment",
+    "text": "Payment shall be due within 30 days of invoice receipt.",
+    "values": {
+      "payment_days": 30
+    },
+    "applies_to": [
+      "MC-TL-012",
+      "MC-IS-012",
+      "MC-PT-003",
+      "MC-MA-005"
+    ]
+  },
+  {
+    "id": "CL-02",
+    "title": "Enterprise Net-45 Terms",
+    "category": "payment",
+    "text": "Enterprise invoices are payable net 45 days from the date of invoice.",
+    "values": {
+      "payment_days": 45
+    },
+    "applies_to": [
+      "MC-PT-010",
+      "MC-MN-010",
+      "MC-TL-014",
+      "MC-MN-008"
+    ]
+  },
+  {
+    "id": "CL-03",
+    "title": "Upfront Deposit",
+    "category": "payment",
+    "text": "Buyer shall provide an upfront deposit of 25% of the total contract price upon execution.",
+    "values": {
+      "deposit_pct": 25
+    },
+    "applies_to": [
+      "MC-LG-007",
+      "MC-PT-011",
+      "MC-IS-002",
+      "MC-MA-006"
+    ]
+  },
+  {
+    "id": "CL-04",
+    "title": "Standard Warranty",
+    "category": "warranty",
+    "text": "Seller warrants the machinery for 12 months from the date of acceptance.",
+    "values": {
+      "warranty_months": 12
+    },
+    "applies_to": [
+      "MC-PT-007",
+      "MC-SC-003",
+      "MC-LG-001",
+      "MC-TL-002"
+    ]
+  },
+  {
+    "id": "CL-05",
+    "title": "Extended Warranty",
+    "category": "warranty",
+    "text": "An extended warranty of 24 months is available upon mutual agreement.",
+    "values": {
+      "warranty_months": 24
+    },
+    "applies_to": [
+      "MC-MA-005",
+      "MC-LG-005",
+      "MC-TL-006",
+      "MC-LG-001"
+    ]
+  },
+  {
+    "id": "CL-06",
+    "title": "Standard Delivery SLA",
+    "category": "delivery",
+    "text": "Standard delivery shall occur within 14 days after receipt of a fully executed purchase order.",
+    "values": {
+      "delivery_days": 14
+    },
+    "applies_to": [
+      "MC-MN-014",
+      "MC-LG-011",
+      "MC-PT-016",
+      "MC-SC-007"
+    ]
+  },
+  {
+    "id": "CL-07",
+    "title": "Expedited Delivery SLA",
+    "category": "delivery",
+    "text": "Expedited delivery shall be completed within 5 days of order confirmation.",
+    "values": {
+      "delivery_days": 5
+    },
+    "applies_to": [
+      "MC-LG-005",
+      "MC-LG-001",
+      "MC-TL-001",
+      "MC-PT-001"
+    ]
+  },
+  {
+    "id": "CL-08",
+    "title": "Cancellation Policy",
+    "category": "cancellation",
+    "text": "Cancellation requires 14 days written notice and incurs a fee of 15% of the contract value.",
+    "values": {
+      "notice_days": 14,
+      "fee_pct": 15
+    },
+    "applies_to": [
+      "MC-MA-010",
+      "MC-IS-012",
+      "MC-PT-003",
+      "MC-TL-003"
+    ]
+  },
+  {
+    "id": "CL-09",
+    "title": "Change Order Policy",
+    "category": "scope",
+    "text": "Any change order must be approved within 3 business days of submission.",
+    "values": {
+      "approval_days": 3
+    },
+    "applies_to": [
+      "MC-MN-006",
+      "MC-PT-016",
+      "MC-MA-016",
+      "MC-MA-001"
+    ]
+  },
+  {
+    "id": "CL-10",
+    "title": "Support Response SLA",
+    "category": "sla",
+    "text": "Support requests will receive an initial response within 4 hours of receipt.",
+    "values": {
+      "response_hours": 4
+    },
+    "applies_to": [
+      "MC-LG-004",
+      "MC-MN-009",
+      "MC-LG-008",
+      "MC-TL-015"
+    ]
+  },
+  {
+    "id": "CL-11",
+    "title": "Confidentiality & IP",
+    "category": "legal",
+    "text": "Confidentiality obligations and IP rights shall survive for 3 years following termination.",
+    "values": {
+      "term_years": 3
+    },
+    "applies_to": [
+      "MC-MA-005",
+      "MC-TL-003",
+      "MC-MN-009",
+      "MC-LG-009"
+    ]
+  },
+  {
+    "id": "CL-12",
+    "title": "Quote Validity",
+    "category": "general",
+    "text": "All quoted prices are valid for 30 days from the date of issuance.",
+    "values": {
+      "validity_days": 30
+    },
+    "applies_to": [
+      "MC-MN-005",
+      "MC-MA-016",
+      "MC-SC-007",
+      "MC-MN-002"
+    ]
+  }
+]

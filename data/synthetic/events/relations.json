@@ -1,0 +1,695 @@
+[
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-002",
+    "dst": "EV-DC-008",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-DC-008",
+    "dst": "EV-PM-001",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-PM-001",
+    "dst": "EV-AV-009",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-PM-004",
+    "dst": "EV-ST-010",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-ST-010",
+    "dst": "EV-ST-006",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-ST-006",
+    "dst": "EV-DC-007",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-IN-005",
+    "dst": "EV-TR-010",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-010",
+    "dst": "EV-VN-006",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-VN-006",
+    "dst": "EV-DC-010",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-004",
+    "dst": "EV-VN-010",
+    "qty_rule": "ratio",
+    "qty": 2.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-VN-010",
+    "dst": "EV-CT-006",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-CT-006",
+    "dst": "EV-SF-005",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-IN-008",
+    "dst": "EV-TR-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-003",
+    "dst": "EV-VN-008",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-VN-008",
+    "dst": "EV-IN-002",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-009",
+    "dst": "EV-AV-004",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-AV-004",
+    "dst": "EV-TR-001",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-001",
+    "dst": "EV-VN-009",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-CT-014",
+    "dst": "EV-SF-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-SF-009",
+    "dst": "EV-DC-001",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-DC-001",
+    "dst": "EV-SF-004",
+    "qty_rule": "ratio",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-PM-002",
+    "dst": "EV-TR-007",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-007",
+    "dst": "EV-AV-007",
+    "qty_rule": "ratio",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-AV-007",
+    "dst": "EV-CT-008",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-008",
+    "dst": "EV-IN-002",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-ST-009",
+    "dst": "EV-VN-001",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-VN-002",
+    "dst": "EV-ST-012",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-ST-012",
+    "dst": "EV-CT-005",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-IN-008",
+    "dst": "EV-DC-010",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-DC-008",
+    "dst": "EV-AV-013",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-IN-008",
+    "dst": "EV-VN-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-IN-003",
+    "dst": "EV-SF-012",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-CT-009",
+    "dst": "EV-CT-004",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-004",
+    "dst": "EV-SF-007",
+    "qty_rule": "ratio",
+    "qty": 4.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-PM-009",
+    "dst": "EV-AV-013",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-TR-004",
+    "dst": "EV-PM-010",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-PM-002",
+    "dst": "EV-ST-007",
+    "qty_rule": "fixed",
+    "qty": 2.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-VN-001",
+    "dst": "EV-DC-003",
+    "qty_rule": "ratio",
+    "qty": 5.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-CT-010",
+    "dst": "EV-DC-003",
+    "qty_rule": "per_unit",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "REQUIRES",
+    "src": "EV-AV-003",
+    "dst": "EV-VN-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "sum",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-CT-001",
+    "dst": "EV-SF-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-SF-010",
+    "dst": "EV-CT-001",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-CT-008",
+    "dst": "EV-DC-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-DC-003",
+    "dst": "EV-CT-008",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-PM-008",
+    "dst": "EV-VN-004",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-VN-004",
+    "dst": "EV-PM-008",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-CT-001",
+    "dst": "EV-PM-007",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-PM-007",
+    "dst": "EV-CT-001",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-SF-002",
+    "dst": "EV-ST-001",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-ST-001",
+    "dst": "EV-SF-002",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-CT-010",
+    "dst": "EV-PM-006",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-PM-006",
+    "dst": "EV-CT-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-DC-008",
+    "dst": "EV-PM-007",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-PM-007",
+    "dst": "EV-DC-008",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-PM-009",
+    "dst": "EV-VN-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-VN-003",
+    "dst": "EV-PM-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-AV-009",
+    "dst": "EV-ST-001",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-ST-001",
+    "dst": "EV-AV-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-AV-012",
+    "dst": "EV-PM-007",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-PM-007",
+    "dst": "EV-AV-012",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-SF-001",
+    "dst": "EV-TR-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-TR-010",
+    "dst": "EV-SF-001",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-VN-001",
+    "dst": "EV-VN-007",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-VN-007",
+    "dst": "EV-VN-001",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-SF-009",
+    "dst": "EV-TR-001",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-TR-001",
+    "dst": "EV-SF-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-IN-003",
+    "dst": "EV-TR-009",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "EXCLUDES",
+    "src": "EV-TR-009",
+    "dst": "EV-IN-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": null
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-SF-008",
+    "dst": "EV-SF-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "8.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-CT-003",
+    "dst": "EV-VN-004",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "8.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-CT-014",
+    "dst": "EV-IN-006",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "10.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-CT-011",
+    "dst": "EV-VN-004",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "10.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-ST-010",
+    "dst": "EV-VN-003",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "12.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-CT-002",
+    "dst": "EV-IN-005",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "8.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-CT-001",
+    "dst": "EV-IN-006",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "5.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-PM-010",
+    "dst": "EV-TR-010",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "5.0"
+  },
+  {
+    "type": "BUNDLES_WITH",
+    "src": "EV-ST-006",
+    "dst": "EV-TR-006",
+    "qty_rule": "fixed",
+    "qty": 1.0,
+    "aggregate": "max",
+    "bundle_discount_pct": "12.0"
+  }
+]

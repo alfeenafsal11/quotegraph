@@ -1,0 +1,183 @@
+[
+  {
+    "id": "CL-01",
+    "title": "Standard Payment Terms",
+    "category": "payment",
+    "text": "Payment is due within 30 days of invoice receipt.",
+    "values": {
+      "payment_days": 30
+    },
+    "applies_to": [
+      "EV-VN-002",
+      "EV-CT-002",
+      "EV-VN-006",
+      "EV-IN-007"
+    ]
+  },
+  {
+    "id": "CL-02",
+    "title": "Enterprise Net-45 Terms",
+    "category": "payment",
+    "text": "Enterprise invoices are payable within 45 days of receipt.",
+    "values": {
+      "payment_days": 45
+    },
+    "applies_to": [
+      "EV-AV-003",
+      "EV-CT-012",
+      "EV-VN-008",
+      "EV-IN-005"
+    ]
+  },
+  {
+    "id": "CL-03",
+    "title": "Upfront Deposit",
+    "category": "payment",
+    "text": "A 25% upfront deposit is required prior to commencement of services.",
+    "values": {
+      "deposit_pct": 25
+    },
+    "applies_to": [
+      "EV-CT-010",
+      "EV-AV-002",
+      "EV-CT-011",
+      "EV-TR-002"
+    ]
+  },
+  {
+    "id": "CL-04",
+    "title": "Standard Warranty",
+    "category": "warranty",
+    "text": "The product includes a 12\u2011month warranty covering defects.",
+    "values": {
+      "warranty_months": 12
+    },
+    "applies_to": [
+      "EV-IN-002",
+      "EV-PM-005",
+      "EV-CT-008",
+      "EV-VN-007"
+    ]
+  },
+  {
+    "id": "CL-05",
+    "title": "Extended Warranty",
+    "category": "warranty",
+    "text": "An extended warranty of 24 months is provided.",
+    "values": {
+      "warranty_months": 24
+    },
+    "applies_to": [
+      "EV-SF-001",
+      "EV-AV-010",
+      "EV-AV-005",
+      "EV-TR-008"
+    ]
+  },
+  {
+    "id": "CL-06",
+    "title": "Standard Delivery SLA",
+    "category": "delivery",
+    "text": "Standard delivery shall occur within 14 days after order acceptance.",
+    "values": {
+      "delivery_days": 14
+    },
+    "applies_to": [
+      "EV-AV-009",
+      "EV-CT-011",
+      "EV-DC-005",
+      "EV-CT-012"
+    ]
+  },
+  {
+    "id": "CL-07",
+    "title": "Expedited Delivery SLA",
+    "category": "delivery",
+    "text": "Expedited delivery will be completed within 5 days of order confirmation.",
+    "values": {
+      "delivery_days": 5
+    },
+    "applies_to": [
+      "EV-ST-001",
+      "EV-AV-014",
+      "EV-CT-014",
+      "EV-CT-009"
+    ]
+  },
+  {
+    "id": "CL-08",
+    "title": "Cancellation Policy",
+    "category": "cancellation",
+    "text": "Cancellation requires 14 days' notice and incurs a 15% fee of the contract value.",
+    "values": {
+      "notice_days": 14,
+      "fee_pct": 15
+    },
+    "applies_to": [
+      "EV-AV-011",
+      "EV-SF-008",
+      "EV-SF-007",
+      "EV-IN-005"
+    ]
+  },
+  {
+    "id": "CL-09",
+    "title": "Change Order Policy",
+    "category": "scope",
+    "text": "Change orders must be approved within 3 days of submission.",
+    "values": {
+      "approval_days": 3
+    },
+    "applies_to": [
+      "EV-CT-014",
+      "EV-ST-005",
+      "EV-TR-009",
+      "EV-TR-007"
+    ]
+  },
+  {
+    "id": "CL-10",
+    "title": "Support Response SLA",
+    "category": "sla",
+    "text": "Support requests will receive an initial response within 4 hours.",
+    "values": {
+      "response_hours": 4
+    },
+    "applies_to": [
+      "EV-ST-009",
+      "EV-SF-002",
+      "EV-DC-002",
+      "EV-TR-004"
+    ]
+  },
+  {
+    "id": "CL-11",
+    "title": "Confidentiality & IP",
+    "category": "legal",
+    "text": "Confidentiality obligations and IP rights survive for 3 years after termination.",
+    "values": {
+      "term_years": 3
+    },
+    "applies_to": [
+      "EV-VN-007",
+      "EV-PM-002",
+      "EV-DC-010",
+      "EV-AV-001"
+    ]
+  },
+  {
+    "id": "CL-12",
+    "title": "Quote Validity",
+    "category": "general",
+    "text": "Quotes are valid for 30 days from the date of issuance.",
+    "values": {
+      "validity_days": 30
+    },
+    "applies_to": [
+      "EV-DC-010",
+      "EV-ST-011",
+      "EV-TR-008",
+      "EV-DC-001"
+    ]
+  }
+]

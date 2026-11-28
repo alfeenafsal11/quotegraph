@@ -1,0 +1,59 @@
+domain: events
+apply_probability: 0.9
+policies:
+- id: HP-01
+  description: If segment == enterprise and subtotal >= 5000, add EV-IN-001
+  condition:
+    segment: enterprise
+    min_subtotal: 5000
+  action:
+    type: add_item
+    item_id: EV-IN-001
+    qty: 1
+- id: HP-02
+  description: If EV-VN-001 qty < 2 for smb/enterprise, set qty to 2
+  condition:
+    segment_in:
+    - smb
+    - enterprise
+    item_id: EV-VN-001
+    max_qty: 1
+  action:
+    type: set_qty
+    item_id: EV-VN-001
+    qty: 2
+- id: HP-03
+  description: Cap order discount at 5% for segment == startup
+  condition:
+    segment: startup
+  action:
+    type: cap_discount
+    max_pct: '5.0'
+- id: HP-04
+  description: If deadline_days <= 5, ensure rush surcharge >= 12%
+  condition:
+    max_deadline_days: 5
+  action:
+    type: set_surcharge
+    pct: '12.0'
+- id: HP-05
+  description: Enterprise orders get Net-45 payment term clause
+  condition:
+    segment: enterprise
+  action:
+    type: add_term
+    clause_id: CL-02
+- id: HP-06
+  description: Startup orders require upfront deposit clause
+  condition:
+    segment: startup
+  action:
+    type: add_term
+    clause_id: CL-03
+- id: HP-07
+  description: Maintain category margin floor >= 0.20 on Venue
+  condition:
+    category: Venue
+  action:
+    type: margin_floor
+    floor: '0.20'

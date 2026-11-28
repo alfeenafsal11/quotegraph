@@ -6,3 +6,4 @@ httpx==0.29.0
 pytest==9.2.0
 hypothesis==6.170.23
 networkx==3.6.1
+reportlab==5.1.2
