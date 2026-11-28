@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 import sys
 from pathlib import Path
 
@@ -35,11 +34,6 @@ def main() -> int:
     if provider == "openai_compatible" and settings.env.openai_api_key is None:
         print("NOT RUN: OPENAI_API_KEY is not set in .env or environment.")
         return 2
-
-    smoke_cache = Path("data/stores/llm_cache_smoke")
-    if smoke_cache.exists():
-        shutil.rmtree(smoke_cache)
-    settings.llm.cache_dir = smoke_cache
 
     client = LLMClient(settings)
     try:

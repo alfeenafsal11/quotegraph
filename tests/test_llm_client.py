@@ -63,11 +63,51 @@ def _gemini_ok(text: str, prompt_tok: int = 10, comp_tok: int = 5) -> httpx.Resp
     )
 
 
-def test_secret_str_never_leaks_in_repr(tmp_path: Path) -> None:
+def test_secret_str_never_leaks_in_repr_or_logs(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    import logging
+
     settings = _make_settings(tmp_path)
     rendered = repr(settings) + str(settings)
     assert "secret-gemini-key" not in rendered
     assert "secret-openai-key" not in rendered
+
+    with caplog.at_level(logging.DEBUG):
+        client = LLMClient(
+            settings,
+            transport=httpx.MockTransport(lambda req: _gemini_ok('{"item": "x", "qty": 1}')),
+        )
+        client._logger.info("Using settings: %s", settings.env)
+        client.generate_json("s", "u", SampleSchema)
+
+    assert "secret-gemini-key" not in caplog.text
+    assert "secret-openai-key" not in caplog.text
+
+
+def test_cache_key_includes_model_and_schema(tmp_path: Path) -> None:
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return _gemini_ok('{"item": "widget", "qty": 3}')
+
+    transport = httpx.MockTransport(handler)
+    s1 = _make_settings(tmp_path, model="gemini-2.5-flash")
+    c1 = LLMClient(s1, transport=transport)
+    c1.generate_json("sys", "usr", SampleSchema)
+    assert calls == 1
+
+    # Different model must miss cache
+    s2 = _make_settings(tmp_path, model="gemini-2.5-pro")
+    c2 = LLMClient(s2, transport=transport)
+    c2.generate_json("sys", "usr", SampleSchema)
+    assert calls == 2
+
+    # Different schema must miss cache
+    c1.generate_json("sys", "usr", OtherSchema)
+    assert calls == 3
 
 
 def test_cache_hit_miss_and_key_dimensions(tmp_path: Path) -> None:
@@ -217,7 +257,7 @@ def test_all_three_provider_adapters_mocked_http(tmp_path: Path) -> None:
         assert str(request.url) == "https://api.example.com/v1/chat/completions"
         assert request.headers["authorization"] == "Bearer secret-openai-key"
         body = json.loads(request.content.decode("utf-8"))
-        assert body["response_format"] == {"type": "json_object"}
+        assert body["response_format"]["type"] == "json_schema"
         return httpx.Response(
             200,
             json={
@@ -254,6 +294,37 @@ def test_all_three_provider_adapters_mocked_http(tmp_path: Path) -> None:
     )
     assert c_oll.generate_json("s", "u", SampleSchema).item == "l"
     assert c_oll.counters.prompt_tokens == 15
+
+
+def test_openai_compatible_json_schema_fallback_to_json_object(tmp_path: Path) -> None:
+    seen_bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        seen_bodies.append(body)
+        if len(seen_bodies) == 1:
+            assert body["response_format"]["type"] == "json_schema"
+            return httpx.Response(
+                400,
+                json={"error": {"message": "response_format json_schema not supported"}},
+            )
+        assert body["response_format"] == {"type": "json_object"}
+        assert any("json" in m["content"].lower() for m in body["messages"])
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"item": "fb", "qty": 7}'}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            },
+        )
+
+    client = LLMClient(
+        _make_settings(tmp_path, provider="openai_compatible", model="llama-3.3-70b-versatile"),
+        transport=httpx.MockTransport(handler),
+    )
+    res = client.generate_json("Be concise.", "Pick item.", SampleSchema)
+    assert res == SampleSchema(item="fb", qty=7)
+    assert len(seen_bodies) == 2
 
 
 def test_load_settings_defaults(tmp_path: Path) -> None:

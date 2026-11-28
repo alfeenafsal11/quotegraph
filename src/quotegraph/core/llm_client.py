@@ -203,15 +203,33 @@ class LLMClient:
         retryable_codes = {429, 500, 502, 503, 504}
 
         for attempt in range(max_backoff + 1):
+            t0 = time.monotonic()
             try:
                 self.counters.live_calls += 1
-                return self._dispatch_provider(
+                result = self._dispatch_provider(
                     messages=messages,
                     temperature=temperature,
                     json_schema=json_schema,
                 )
+                elapsed = time.monotonic() - t0
+                self._logger.debug(
+                    "LLM attempt %d/%d succeeded in %.2fs",
+                    attempt + 1,
+                    max_backoff + 1,
+                    elapsed,
+                )
+                return result
             except httpx.HTTPStatusError as exc:
+                elapsed = time.monotonic() - t0
                 status = exc.response.status_code
+                self._logger.warning(
+                    "LLM attempt %d/%d failed in %.2fs (%s: HTTP %d)",
+                    attempt + 1,
+                    max_backoff + 1,
+                    elapsed,
+                    type(exc).__name__,
+                    status,
+                )
                 if status in retryable_codes and attempt < max_backoff:
                     self.counters.backoff_retries += 1
                     self._sleep(base * (2**attempt))
@@ -220,6 +238,14 @@ class LLMClient:
                     f"Provider HTTP error {status}: {exc.response.text[:300]}"
                 ) from exc
             except httpx.TimeoutException as exc:
+                elapsed = time.monotonic() - t0
+                self._logger.warning(
+                    "LLM attempt %d/%d failed in %.2fs (%s)",
+                    attempt + 1,
+                    max_backoff + 1,
+                    elapsed,
+                    type(exc).__name__,
+                )
                 if attempt < max_backoff:
                     self.counters.backoff_retries += 1
                     self._sleep(base * (2**attempt))
@@ -316,22 +342,49 @@ class LLMClient:
 
         base_url = self.settings.env.openai_base_url.rstrip("/")
         url = f"{base_url}/chat/completions"
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key.get_secret_value()}",
+        }
         body: dict[str, Any] = {
             "model": self.settings.env.llm_model,
             "messages": messages,
             "temperature": temperature,
         }
         if json_schema is not None:
-            body["response_format"] = {"type": "json_object"}
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "response",
+                    "strict": True,
+                    "schema": json_schema,
+                },
+            }
 
-        resp = self._http.post(
-            url,
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key.get_secret_value()}",
-            },
-            json=body,
-        )
+        resp = self._http.post(url, headers=headers, json=body)
+        if (
+            json_schema is not None
+            and resp.status_code in {400, 422}
+        ):
+            self._logger.info(
+                "json_schema rejected (HTTP %d); falling back to json_object",
+                resp.status_code,
+            )
+            fallback_messages = [dict(m) for m in messages]
+            has_json_word = any(
+                "json" in m["content"].lower() for m in fallback_messages
+            )
+            if not has_json_word:
+                if fallback_messages and fallback_messages[0]["role"] == "system":
+                    fallback_messages[0]["content"] += " Respond in JSON."
+                else:
+                    fallback_messages.insert(
+                        0, {"role": "system", "content": "Respond in JSON."}
+                    )
+            body["messages"] = fallback_messages
+            body["response_format"] = {"type": "json_object"}
+            resp = self._http.post(url, headers=headers, json=body)
+
         resp.raise_for_status()
         data = resp.json()
 
