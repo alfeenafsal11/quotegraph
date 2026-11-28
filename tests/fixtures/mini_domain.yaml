@@ -1,0 +1,152 @@
+domain: mini_domain
+currency: USD
+max_order_discount_pct: "15.0"
+rush_deadline_days: 7
+rush_surcharge_pct: "10.0"
+margin_floor: "0.15"
+
+items:
+  - id: A1
+    name: Core Implementation
+    description: Primary implementation package
+    category: Services
+    unit: sprint
+    unit_price: "100.00"
+    unit_cost: "60.00"
+    min_qty: 1
+    max_qty: 100
+    tags: [core]
+    aliases: [main build]
+    tax_class: svc
+  - id: A2
+    name: Integration Setup
+    description: API integration setup
+    category: Services
+    unit: sprint
+    unit_price: "50.00"
+    unit_cost: "30.00"
+    min_qty: 1
+    max_qty: 50
+    tags: [integration]
+    aliases: [api setup]
+    tax_class: svc
+  - id: A3
+    name: Dedicated Appliance
+    description: On-prem hardware unit
+    category: Hardware
+    unit: unit
+    unit_price: "200.00"
+    unit_cost: "140.00"
+    min_qty: 2
+    max_qty: 10
+    tags: [hardware]
+    aliases: [appliance]
+    tax_class: hw
+  - id: B1
+    name: Support Retainer
+    description: Monthly support retainer
+    category: Support
+    unit: month
+    unit_price: "40.00"
+    unit_cost: "20.00"
+    min_qty: 1
+    max_qty: null
+    tags: [support]
+    aliases: [retainer]
+    tax_class: svc
+  - id: B2
+    name: Legacy Cloud Host
+    description: Legacy cloud hosting
+    category: Support
+    unit: month
+    unit_price: "80.00"
+    unit_cost: "50.00"
+    min_qty: 1
+    max_qty: null
+    tags: [hosting]
+    aliases: [legacy host]
+    tax_class: svc
+  - id: X1
+    name: Security Token
+    description: Hardware security token
+    category: Hardware
+    unit: unit
+    unit_price: "25.00"
+    unit_cost: "10.00"
+    min_qty: 1
+    max_qty: 20
+    tags: [security]
+    aliases: [token]
+    tax_class: hw
+
+relations:
+  - type: REQUIRES
+    src: A1
+    dst: A2
+    qty_rule: per_unit
+    qty: 1.0
+    aggregate: max
+  - type: REQUIRES
+    src: A2
+    dst: B1
+    qty_rule: ratio
+    qty: 4.0
+    aggregate: max
+  - type: REQUIRES
+    src: B1
+    dst: X1
+    qty_rule: fixed
+    qty: 1.0
+    aggregate: max
+  - type: EXCLUDES
+    src: A3
+    dst: B2
+  - type: EXCLUDES
+    src: B2
+    dst: A3
+  - type: BUNDLES_WITH
+    src: A1
+    dst: A3
+    bundle_discount_pct: "10.0"
+  - type: BUNDLES_WITH
+    src: A1
+    dst: B2
+    bundle_discount_pct: "5.0"
+
+tier_rules:
+  - item_id: A1
+    category: null
+    brackets:
+      - [5, "10.0"]
+      - [10, "20.0"]
+  - item_id: null
+    category: Services
+    brackets:
+      - [5, "5.0"]
+      - [10, "15.0"]
+
+discount_rules:
+  - id: early
+    kind: early_sign
+    conditions: {}
+    pct: "10.0"
+    stackable: true
+  - id: loyal
+    kind: loyalty
+    conditions: {}
+    pct: "8.0"
+    stackable: true
+
+tax_rules:
+  - tax_class: svc
+    rate_pct: "10.0"
+  - tax_class: hw
+    rate_pct: "20.0"
+
+clauses:
+  - id: C1
+    title: Payment Terms
+    category: payment
+    text: Net 30 days from invoice date.
+    values: {payment_days: 30}
+    applies_to: [A1]

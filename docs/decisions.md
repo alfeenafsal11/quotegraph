@@ -11,3 +11,17 @@ Log of deviations, deferrals, and clarifications from the base specification.
 - **Context:** During G0 verification, Gemini `gemini-2.5-flash` returned HTTP 404 (no longer available to new users), and `gemini-3.8-flash` returned HTTP 503 (`UNAVAILABLE` — high demand) across plain, `responseSchema`, and `thinkingBudget=0` diagnostic calls (`scripts/diag_gemini.py`). OpenAI `gpt-4o-mini` returned HTTP 429 (`credit_balance_exhausted`).
 - **Decision:** Use Groq (`https://api.groq.com/openai/v1`, model `openai/gpt-oss-120b`) via the existing `openai_compatible` adapter as the verified live provider for G0. Added automatic fallback in `_call_openai_compatible` from `response_format={"type": "json_schema", ...}` (HTTP 400/422) to `response_format={"type": "json_object"}` with `"JSON"` ensured in the prompt. No cross-provider failover was added.
 - **Status:** `openai_compatible` (Groq `openai/gpt-oss-120b`) verified live; Gemini adapter is **mocked only, live NOT VERIFIED**; Ollama adapter is **mocked only, live NOT RUN**.
+
+## D-003 (P1): Deterministic KG, Resolution, and Pricing Rules
+- A bundle's `bundle_discount_pct` applies to **both** member lines when both are present; if a line is in several active bundles, use the `max` pct (no stacking).
+- Tier bracket lookup uses the line's **final qty** (after closure). Item-level tier rule overrides category-level.
+- Closure never clamps quantities: `min_qty`/`max_qty` violations are returned in `Resolution.violations` and `status = "needs_review"`.
+- `REQUIRES` with several parents combines by `relation.aggregate` (default `max`).
+- Order-level discount: sum eligible pct, cap at `max_order_discount_pct` (config default `15`), pro-rate to lines by largest remainder, ties broken by `item_id` order.
+- Surcharge applies to the discounted subtotal (`subtotal - order_discount_total`), is allocated to lines by largest remainder (ties by `item_id`), and **tax applies per line to `line_net` (after discount and including allocated surcharge)** using each line's `tax_class`.
+- **Rounding points (exact):**
+  - Steps 1–3 (`line_base`, volume tier, bundle) in full `Decimal` precision; quantize each line to `0.01` (`ROUND_HALF_UP`) after the bundle step.
+  - `subtotal` = sum of those quantized lines. `order_discount_total = quantize(subtotal * capped_pct / 100)`. Allocate to lines in cents by largest remainder (ties by `item_id`).
+  - `surcharge_total = quantize((subtotal - order_discount_total) * rush_pct / 100)`. Allocate to lines in cents by largest remainder (ties by `item_id`).
+  - `line_net = line - alloc_discount + alloc_surcharge`. `tax_line = quantize(line_net * rate / 100)`. All totals are sums of the rounded lines.
+- All money is `Decimal`, never `float`; JSON stores money as strings.
