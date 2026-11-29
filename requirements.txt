@@ -8,3 +8,6 @@ hypothesis==6.170.23
 networkx==3.6.1
 reportlab==5.1.2
 pymupdf==2.2
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+chromadb==1.5.9

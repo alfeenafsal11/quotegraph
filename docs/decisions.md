@@ -42,3 +42,6 @@ Log of deviations, deferrals, and clarifications from the base specification.
 ## D-007 (P3): PyMuPDF default PDF backend (`use_docling=False`)
 - **Context:** Docling pulls heavy Windows/CUDA dependencies (`torch` + OCR models).
 - **Decision:** Use `pymupdf` (`fitz`) as the default PDF parser in `ingest/parser.py` with `use_docling=True` supported behind a flag when Docling is installed.
+
+## D-008 (P4): Retrieval dependencies pinned
+- **Decision:** Pinned `rank-bm25==0.2.2`, `sentence-transformers==6.3.0`, and `chromadb==1.5.9` in `requirements.txt` for P4 hybrid retrieval and P6 lesson memory.

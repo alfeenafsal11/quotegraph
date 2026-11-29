@@ -226,3 +226,85 @@ class Needs(BaseModel):
     special_terms: list[str] = Field(default_factory=list)
     ambiguity_flags: list[str] = Field(default_factory=list)
     clarifying_questions: list[str] = Field(default_factory=list)
+
+
+class Candidate(BaseModel):
+    """Retrieved catalog item or clause candidate with per-stage scores."""
+
+    item_id: str
+    text: str
+    bm25_score: float = 0.0
+    dense_score: float = 0.0
+    rrf_score: float = 0.0
+    rerank_score: float = 0.0
+    meta: dict[str, Any] = Field(default_factory=dict)
+
+
+class SelectedItem(BaseModel):
+    """Item choice made by the selector agent for a single extracted need."""
+
+    need_index: int
+    item_id: str
+    qty: int = Field(default=1, ge=1)
+
+
+class SelectionResult(BaseModel):
+    """Structured output of selector_agent."""
+
+    selections: list[SelectedItem] = Field(default_factory=list)
+
+
+class DraftProposalText(BaseModel):
+    """Generated proposal and email text from verified Quote JSON."""
+
+    subject: str
+    email_body: str
+    proposal_summary: str
+    cited_clause_ids: list[str] = Field(default_factory=list)
+
+
+class PipelineResult(BaseModel):
+    """End-to-end pipeline output (S1-S11)."""
+
+    arm: str
+    needs: Needs | None = None
+    selected_items: dict[str, int] = Field(default_factory=dict)
+    unmatched: list[str] = Field(default_factory=list)
+    resolution: Resolution | None = None
+    quote: Quote | None = None
+    proposal: DraftProposalText | None = None
+    faithfulness_ok: bool = True
+    faithfulness_violations: list[str] = Field(default_factory=list)
+    status: Literal["ready", "needs_review"] = "ready"
+
+
+class EditOp(BaseModel):
+    """Typed edit operation between draft_quote and approved_quote."""
+
+    op: Literal[
+        "ADD_ITEM",
+        "REMOVE_ITEM",
+        "SET_QTY",
+        "SET_DISCOUNT",
+        "SET_TERM",
+        "SET_SURCHARGE",
+    ]
+    target: str
+    old_value: Any = None
+    new_value: Any = None
+
+
+class Episode(BaseModel):
+    """Logged HITL review episode."""
+
+    id: str
+    domain: str
+    request_id: str
+    needs: Needs
+    context_tags: dict[str, str]
+    draft_quote: Quote
+    approved_quote: Quote
+    edit_ops: list[EditOp] = Field(default_factory=list)
+    outcome: Literal["Won", "Lost_Price", "Lost_Scope", "Ghosted"] = "Won"
+    lessons_applied: list[str] = Field(default_factory=list)
+    ts: str
