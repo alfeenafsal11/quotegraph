@@ -506,3 +506,27 @@ def test_dns_failure_stops_after_2_attempts_and_logs_hostname_only(
     assert "host=api.cloudflare.com" in caplog.text
     assert "acct_secret_999" not in caplog.text
     assert "secret-openai-key" not in caplog.text
+
+
+def test_cloudflare_sends_max_tokens_instead_of_max_completion_tokens(
+    tmp_path: Path,
+) -> None:
+    seen_bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_bodies.append(json.loads(request.content.decode("utf-8")))
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"item": "cf", "qty": 1}'}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            },
+        )
+
+    s = _make_settings(tmp_path, provider="openai_compatible", model="@cf/meta/llama-3.2-3b-instruct")
+    s.env.openai_base_url = "https://api.cloudflare.com/client/v4/accounts/00001111222233334444555566667777/ai/v1"
+    client = LLMClient(s, transport=httpx.MockTransport(handler))
+    res = client.generate_json("s", "u", SampleSchema)
+    assert res == SampleSchema(item="cf", qty=1)
+    assert seen_bodies[0]["max_tokens"] == 1500
+    assert "max_completion_tokens" not in seen_bodies[0]

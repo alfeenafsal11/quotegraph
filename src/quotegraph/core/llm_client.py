@@ -461,6 +461,14 @@ class LLMClient:
             self.settings.env.llm_model,
         )
 
+        is_cloudflare = "cloudflare.com" in base_url
+
+        def _apply_token_limit(payload: dict[str, Any]) -> None:
+            if is_cloudflare:
+                payload["max_tokens"] = self._max_completion_tokens or 1500
+            elif self._max_completion_tokens is not None:
+                payload["max_completion_tokens"] = self._max_completion_tokens
+
         def _prepare_json_object_body(base_msgs: list[dict[str, str]]) -> dict[str, Any]:
             fallback_messages = [dict(m) for m in base_msgs]
             has_json_word = any(
@@ -479,8 +487,7 @@ class LLMClient:
                 "temperature": temperature,
                 "response_format": {"type": "json_object"},
             }
-            if self._max_completion_tokens is not None:
-                out_body["max_completion_tokens"] = self._max_completion_tokens
+            _apply_token_limit(out_body)
             if self._reasoning_effort is not None:
                 out_body["reasoning_effort"] = self._reasoning_effort
             return out_body
@@ -499,8 +506,7 @@ class LLMClient:
                 "messages": messages,
                 "temperature": temperature,
             }
-            if self._max_completion_tokens is not None:
-                body["max_completion_tokens"] = self._max_completion_tokens
+            _apply_token_limit(body)
             if self._reasoning_effort is not None:
                 body["reasoning_effort"] = self._reasoning_effort
             if json_schema is not None:

@@ -15,9 +15,9 @@ if str(_SRC) not in sys.path:
 
 from quotegraph.agents.writer_agent import check_numeric_faithfulness, write_proposal
 from quotegraph.core.config import load_settings
-from quotegraph.core.llm_client import DailyQuotaExhaustedError, LLMClient
+from quotegraph.core.llm_client import DailyQuotaExhaustedError, LLMClient, LLMResponseError
 from quotegraph.core.schema import OrderContext
-from quotegraph.core.util import set_seed
+from quotegraph.core.util import get_logger, set_seed
 from quotegraph.ingest.parser import parse, parse_text
 from quotegraph.kg.builder import build_graph, load_domain
 from quotegraph.kg.resolver import resolve
@@ -27,6 +27,8 @@ from quotegraph.retrieval.embedder import SentenceTransformerEmbedder
 from quotegraph.retrieval.index import DomainIndex
 from quotegraph.retrieval.reranker import CrossEncoderReranker
 from quotegraph.retrieval.retriever import Retriever
+
+logger = get_logger("quotegraph.eval_pipeline")
 
 
 def evaluate_e3(
@@ -77,18 +79,29 @@ def evaluate_e3(
             )
             ctx = OrderContext.model_validate(rec["context"])
             gold_sel = {g["item_id"]: g["qty"] for g in rec["gold"]["items"]}
-            res = run_pipeline(
-                parsed=parsed,
-                spec=spec,
-                graph=graph,
-                retriever=retriever,
-                client=client,
-                order_ctx=ctx,
-                arm=arm,
-                seed_mode=seed_mode,
-                gold_items=gold_sel if seed_mode == "gold" else None,
-                run_writer=False,
-            )
+            try:
+                res = run_pipeline(
+                    parsed=parsed,
+                    spec=spec,
+                    graph=graph,
+                    retriever=retriever,
+                    client=client,
+                    order_ctx=ctx,
+                    arm=arm,
+                    seed_mode=seed_mode,
+                    gold_items=gold_sel if seed_mode == "gold" else None,
+                    run_writer=False,
+                )
+            except DailyQuotaExhaustedError:
+                raise
+            except LLMResponseError as exc:
+                logger.warning("[E3 %s %s] %s failed: %s", domain, arm, rec["id"], exc)
+                gold_closure = {c["item_id"] for c in rec["gold"]["closure"]}
+                dep_fn += len(gold_closure)
+                d_lvl = min(3, max(1, int(rec["gold"].get("depth", 1))))
+                depth_stats[d_lvl][1] += len(gold_closure)
+                abs_pct_err_sum += 1.0
+                continue
 
             gold_closure = {c["item_id"] for c in rec["gold"]["closure"]}
             pred_final = set(res.quote.lines[i].item_id for i in range(len(res.quote.lines))) if res.quote else set()
@@ -157,7 +170,16 @@ def evaluate_e4(
         allowed_clause_ids = {c.id for c in clauses}
 
         # Without faithfulness check (max_retries=0)
-        draft0, ok0, _ = write_proposal(quote, clauses, client, max_retries=0)
+        try:
+            draft0, ok0, _ = write_proposal(quote, clauses, client, max_retries=0)
+        except DailyQuotaExhaustedError:
+            raise
+        except LLMResponseError as exc:
+            logger.warning("[E4 %s] %s failed on initial draft: %s", domain, rec["id"], exc)
+            viol_before += 1
+            viol_after += 1
+            continue
+
         if not ok0:
             viol_before += 1
 
@@ -165,7 +187,14 @@ def evaluate_e4(
         if ok0:
             draft_final, ok_final = draft0, True
         else:
-            draft_final, ok_final, _ = write_proposal(quote, clauses, client, max_retries=2)
+            try:
+                draft_final, ok_final, _ = write_proposal(quote, clauses, client, max_retries=2)
+            except DailyQuotaExhaustedError:
+                raise
+            except LLMResponseError as exc:
+                logger.warning("[E4 %s] %s failed on retry: %s", domain, rec["id"], exc)
+                viol_after += 1
+                continue
         if not ok_final:
             viol_after += 1
 
