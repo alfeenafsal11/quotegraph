@@ -211,13 +211,15 @@ def _render_request_text(
     system = (
         "You are simulating a B2B client writing a quotation request. Return ONLY valid JSON. "
         "Every requested item MUST be clearly named or described in `text`, and for each item_id "
-        "you MUST return `mention` as an EXACT verbatim substring of `text`."
+        "you MUST return `mention` as an EXACT verbatim substring of `text`. "
+        "Use `deadline_days` strictly as the client's required delivery timeline (never a quote-response deadline), "
+        "and never use placeholder names such as `[Name]` or `[Company]`."
     )
     user = (
         f"Domain: {domain}\n"
         f"Style: {style_desc}\n"
         f"Client segment: {ctx.segment}\n"
-        f"Deadline days: {ctx.deadline_days}\n"
+        f"Required delivery timeline (days): {ctx.deadline_days}\n"
         f"Requested items:\n{json.dumps(item_lines, indent=2)}\n\n"
         "Write realistic client request text (do NOT include internal item_ids like IT-BE-001 in the text). "
         "Return JSON with `text` and `mentions` [{item_id, mention}]."
@@ -587,12 +589,8 @@ def main() -> int:
     all_stats: list[dict[str, Any]] = []
     total_counters = {}
     for d in domains:
-        # Preserve it_agency cache keys (reasoning_effort=None); use low reasoning on new gpt-oss domains
-        effort = (
-            "low"
-            if d != "it_agency" and "gpt-oss" in settings.env.llm_model.lower()
-            else None
-        )
+        # D-013: uniform low reasoning on all domains for gpt-oss
+        effort = "low" if "gpt-oss" in settings.env.llm_model.lower() else None
         print(
             f"[START] domain={d} provider={settings.env.llm_provider} "
             f"model={settings.env.llm_model} reasoning_effort={effort} "

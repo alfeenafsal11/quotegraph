@@ -472,3 +472,37 @@ def test_llm_env_file_override_and_daily_quota_error(
     client = LLMClient(cfg, transport=httpx.MockTransport(handler_tpd))
     with pytest.raises(DailyQuotaExhaustedError):
         client.generate_json("s", "u", SampleSchema)
+
+
+def test_malformed_base_url_raises_clear_error(tmp_path: Path) -> None:
+    for bad_url in [
+        "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+        "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1",
+        "api.cloudflare.com/v1",
+        "https://api.cloudflare.com/v1 ",
+    ]:
+        s = _make_settings(tmp_path, provider="openai_compatible", model="@cf/meta/llama-3.2-3b-instruct")
+        s.env.openai_base_url = bad_url
+        with pytest.raises(LLMResponseError, match="Malformed base URL"):
+            LLMClient(s)
+
+
+def test_dns_failure_stops_after_2_attempts_and_logs_hostname_only(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    import logging
+
+    def handler_dns(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("[Errno 11001] getaddrinfo failed")
+
+    s = _make_settings(tmp_path, provider="openai_compatible", model="@cf/meta/llama-3.2-3b-instruct")
+    s.env.openai_base_url = "https://api.cloudflare.com/client/v4/accounts/acct_secret_999/ai/v1"
+    with caplog.at_level(logging.INFO):
+        client = LLMClient(s, transport=httpx.MockTransport(handler_dns), sleep_fn=lambda _: None)
+        with pytest.raises(LLMResponseError, match="DNS resolution failed after 2 attempts"):
+            client.generate_json("s", "u", SampleSchema)
+
+    assert client.counters.live_calls == 2
+    assert "host=api.cloudflare.com" in caplog.text
+    assert "acct_secret_999" not in caplog.text
+    assert "secret-openai-key" not in caplog.text

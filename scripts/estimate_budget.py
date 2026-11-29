@@ -1,4 +1,4 @@
-"""Estimate LLM call counts and token budget under v1.1 reduced scope (D-005 & MV ladder)."""
+"""Estimate LLM call counts and token/neuron budget under v1.3 (D-013, D-014, D-015)."""
 
 from __future__ import annotations
 
@@ -14,66 +14,76 @@ from quotegraph.core.config import load_settings
 
 def main() -> int:
     settings = load_settings(env_path=None)
-    cache_files = list(Path("data/stores/llm_cache").glob("*.json"))
-    cached_count = len(cache_files)
+    groq_cfg = settings.providers.get("groq")
+    cf_cfg = settings.providers.get("cloudflare")
+    groq_tpd = (groq_cfg.tpd_cap if groq_cfg and groq_cfg.tpd_cap else 200_000)
 
-    # Under D-005: 98 renders/domain (30 dev + 60 test + 8 fewshot)
-    # Approx 102 cached it_agency entries already exist (30 catalog + ~72+ renders)
-    rem_it = max(0, 98 - max(0, cached_count - 30))
-
-    # MV ladder + reduced scope rows
-    rows = [
-        ("P2 `it_agency` remaining (D-005: 98 total)", rem_it, 313, 591, "measured (`task-325` 5-call avg)", "measured"),
-        ("P2 `machinery` + `events` (D-005: 196 total, low reasoning)", 196, 313, 250, "prompt measured (`task-325`), completion estimated (low reasoning)", "mixed"),
-        ("E1 Extraction MV (3 domains x 60 test)", 180, 550, 220, "estimated (prompt/schema size)", "estimated"),
-        ("E2 Retrieval (R0-R4)", 0, 0, 0, "no LLM", "exact"),
-        ("E3 A0 MV (3 domains x 60 test, e2e)", 120, 900, 300, "estimated (whole-request + writer)", "estimated"),
-        ("E3 A1-A4 MV (gold mode, 4 arms x 180 x 2 calls)", 1440, 850, 280, "estimated (selector + writer)", "estimated"),
-        ("E3 A1-A4 MV (e2e mode, 4 arms x 180 x 2 calls)", 1440, 950, 300, "estimated (selector + writer)", "estimated"),
-        ("E4 Writer faithfulness MV (3 domains x 20)", 60, 700, 350, "estimated (writer + retry)", "estimated"),
-        ("E5 Learning L0-L3 MV (2 orders x 3 domains x 120, gold-needs)", 2880, 750, 250, "estimated (adjust + reflect)", "estimated"),
+    # Generator (Groq gpt-oss-120b, uniform low reasoning per D-013, 98 renders/domain per D-005 = 294)
+    gen_rows = [
+        ("P2 `it_agency` + `machinery` + `events` (294 renders, low reasoning)", 294, 313, 250, "prompt measured (`task-325`), completion estimated (low reasoning)", "mixed"),
     ]
 
-    groq_tpd = settings.providers.get("groq").tpd_cap if "groq" in settings.providers else 200_000
-    cer_tpd = settings.providers.get("cerebras").tpd_cap if "cerebras" in settings.providers else 1_000_000
-    mis_tpd = settings.providers.get("mistral").tpd_cap if "mistral" in settings.providers else 500_000
+    # Evaluator (Cloudflare Workers AI Llama-family per D-015, with D-014 cuts)
+    # D-014 cuts:
+    # - E3 stops after pricing (writer runs only in E4) -> E3 gold = 0 LLM calls; E3 e2e shares extract cache + 1 select/req
+    # - L0 makes 0 LLM calls; adjuster skipped when no active lesson (~0.5/req) -> L2 = ~1.5 calls/req
+    eval_rows = [
+        ("D-015 Pilot (`it_agency` dev, n=10: extract + select)", 20, 600, 220, "estimated", "estimated"),
+        ("E1 Extraction MV (3 domains x 60 test)", 180, 550, 220, "estimated", "estimated"),
+        ("E2 Retrieval (R0-R4)", 0, 0, 0, "no LLM", "exact"),
+        ("E3 A0 MV (3 domains x 60 test, e2e)", 180, 900, 300, "estimated", "estimated"),
+        ("E3 A1-A4 MV (gold mode: 0 LLM calls per D-014)", 0, 0, 0, "D-014 (writer in E4 only)", "exact"),
+        ("E3 A1-A4 MV (e2e mode: shared extract + 4 arms select)", 720, 850, 220, "estimated (D-014)", "estimated"),
+        ("E4 Writer faithfulness MV (3 domains x 20)", 60, 700, 350, "estimated", "estimated"),
+        ("E5 Learning L0 MV (0 LLM calls per D-014)", 0, 0, 0, "D-014", "exact"),
+        ("E5 Learning L2+L3 MV (2 orders x 3 domains, 1.5 calls/req)", 2160, 750, 250, "estimated (D-014)", "estimated"),
+    ]
+
+    cf_cap = cf_cfg.daily_neurons_cap if cf_cfg else None
+    cf_npc = cf_cfg.neurons_per_call if cf_cfg else None
 
     md_lines = [
-        "# Token & Call Budget Estimate (v1.1 Reduced Scope — D-005 & MV Ladder)",
+        "# Token & Neuron Budget Estimate (v1.3 — D-013, D-014, D-015)",
         "",
-        f"- **Current disk cache entries:** `{cached_count}`",
-        f"- **Configured daily caps (`config/settings.yaml` `providers:`):** Groq `{groq_tpd:,} TPD`, Cerebras `{cer_tpd:,} TPD`, Mistral `{mis_tpd:,} TPD`",
+        f"- **Generator (Groq `openai/gpt-oss-120b`):** `{groq_tpd:,} TPD`",
+        f"- **Evaluator (Cloudflare Workers AI):** `daily_neurons_cap={cf_cap or 'TBD (fill config/settings.yaml)'}`, `neurons_per_call={cf_npc or 'TBD (measure in pilot)'}`",
         "",
-        "| Stage (MV Ladder) | Calls | Avg Prompt | Avg Completion | Total Tokens | Label | Source / Basis | Days @ Groq 200K | Days @ Mistral |",
-        "|---|---:|---:|---:|---:|---|---|---:|---:|",
+        "## Generator Budget (Groq)",
+        "| Stage | Calls | Avg Prompt | Avg Completion | Total Tokens | Label | Days @ Groq 200K TPD |",
+        "|---|---:|---:|---:|---:|---|---:|",
     ]
-    total_calls = 0
-    total_tokens = 0
-    for name, calls, avg_p, avg_c, basis, label in rows:
+    gen_tot = 0
+    for name, calls, avg_p, avg_c, basis, label in gen_rows:
         tot = calls * (avg_p + avg_c)
-        total_calls += calls
-        total_tokens += tot
-        md_lines.append(
-            f"| {name} | {calls:,} | {avg_p:,} | {avg_c:,} | {tot:,} | {label} | {basis} | {tot / groq_tpd:.2f} | {tot / mis_tpd:.2f} |"
-        )
+        gen_tot += tot
+        md_lines.append(f"| {name} | {calls:,} | {avg_p:,} | {avg_c:,} | {tot:,} | {label} ({basis}) | {tot / groq_tpd:.2f} |")
 
-    md_lines.append(
-        f"| **TOTAL (MV)** | **{total_calls:,}** | — | — | **{total_tokens:,}** | — | — | **{total_tokens / groq_tpd:.2f}** | **{total_tokens / mis_tpd:.2f}** |"
-    )
-    md_lines.extend(
-        [
-            "",
-            "## Measured Counter Sources",
-            "- **`task-325` (`generate_requests --domain it_agency --n 5`):** `live_calls=10` (5 `json_schema` 400s + 5 `json_object` 200s), `prompt_tokens=1,565` (313/req), `completion_tokens=2,956` (591/req).",
-            "- **`task-349` (`generate_catalogs --domain all`):** `live_calls=53`, `prompt_tokens=11,751`, `completion_tokens=32,280`.",
-            "- **`measure_reasoning.py` (1 live `machinery` render call):** `prompt=162`, `completion=357` (`reasoning_tokens=272`, `visible=85`).",
-            "- **15% token reserve:** keep ≥ 15% headroom for post-P10 re-runs if needed.",
-        ]
-    )
+    md_lines.extend([
+        "",
+        "## Evaluator Budget (Cloudflare Workers AI, with D-014 Cuts)",
+        "| Experiment (MV Ladder) | Calls | Avg Prompt | Avg Completion | Total Tokens | Label | Projected Days (Cloudflare) |",
+        "|---|---:|---:|---:|---:|---|---:|",
+    ])
+    eval_calls = 0
+    eval_tokens = 0
+    for name, calls, avg_p, avg_c, basis, label in eval_rows:
+        tot = calls * (avg_p + avg_c)
+        eval_calls += calls
+        eval_tokens += tot
+        if cf_cap and cf_npc and calls > 0:
+            days_str = f"{(calls * cf_npc) / cf_cap:.2f}"
+        elif calls == 0:
+            days_str = "0.00"
+        else:
+            days_str = "TBD (neurons)"
+        md_lines.append(f"| {name} | {calls:,} | {avg_p:,} | {avg_c:,} | {tot:,} | {label} ({basis}) | {days_str} |")
+
+    tot_cf_days = f"{(eval_calls * cf_npc) / cf_cap:.2f}" if (cf_cap and cf_npc) else "TBD (fill neurons in settings.yaml)"
+    md_lines.append(f"| **TOTAL EVAL (MV)** | **{eval_calls:,}** | — | — | **{eval_tokens:,}** | — | **{tot_cf_days}** |")
 
     out_path = Path("reports/token_budget.md")
     out_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
-    print(f"Wrote {out_path} (total_calls={total_calls}, total_tokens={total_tokens})")
+    print(f"Wrote {out_path} (gen_tokens={gen_tot}, eval_calls={eval_calls}, eval_tokens={eval_tokens})")
     return 0
 
 

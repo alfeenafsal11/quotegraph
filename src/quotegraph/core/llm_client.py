@@ -7,6 +7,7 @@ import re
 import time
 from pathlib import Path
 from typing import Any, Callable, TypeVar
+from urllib.parse import urlparse
 
 import httpx
 from pydantic import BaseModel, ValidationError
@@ -47,6 +48,22 @@ def _strip_code_fences(raw: str) -> str:
     return match.group(1).strip() if match else raw.strip()
 
 
+def _validate_base_url(url: str) -> str:
+    """Validate HTTP/HTTPS base URL without placeholders or whitespace."""
+    if not url or any(ch.isspace() for ch in url):
+        raise LLMResponseError(f"Malformed base URL (empty or whitespace): {url!r}")
+    if any(ch in url for ch in "{}<>"):
+        raise LLMResponseError(
+            f"Malformed base URL (contains placeholder braces/brackets): {url!r}"
+        )
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        raise LLMResponseError(
+            f"Malformed base URL (missing valid http/https scheme or host): {url!r}"
+        )
+    return url.rstrip("/")
+
+
 class LLMClient:
     """Unified LLM client supporting Gemini, OpenAI-compatible, and Ollama."""
 
@@ -73,6 +90,10 @@ class LLMClient:
             transport=transport,
         )
         self._json_schema_unsupported: set[tuple[str, str]] = set()
+        if settings.env.llm_provider == "openai_compatible":
+            _validate_base_url(settings.env.openai_base_url)
+        elif settings.env.llm_provider == "ollama":
+            _validate_base_url(settings.env.ollama_base_url)
         self._logger.info(
             "LLMClient initialized: provider=%s model=%s timeout=%.1fs thinking_budget=%s",
             settings.env.llm_provider,
@@ -306,6 +327,12 @@ class LLMClient:
                 ) from exc
             except httpx.TransportError as exc:
                 elapsed = time.monotonic() - t0
+                err_str = str(exc)
+                is_dns = (
+                    "getaddrinfo failed" in err_str.lower()
+                    or "nameresolutionerror" in err_str.lower()
+                    or "nodename nor servname" in err_str.lower()
+                )
                 self._logger.warning(
                     "LLM attempt %d/%d failed in %.2fs (%s)",
                     attempt + 1,
@@ -313,6 +340,10 @@ class LLMClient:
                     elapsed,
                     type(exc).__name__,
                 )
+                if is_dns and attempt >= 1:
+                    raise LLMResponseError(
+                        f"DNS resolution failed after 2 attempts: {exc}"
+                    ) from exc
                 if attempt < max_backoff:
                     self.counters.backoff_retries += 1
                     self._sleep(base * (2**attempt))
@@ -411,8 +442,9 @@ class LLMClient:
         if api_key is None:
             raise LLMResponseError("OPENAI_API_KEY is not configured")
 
-        base_url = self.settings.env.openai_base_url.rstrip("/")
+        base_url = _validate_base_url(self.settings.env.openai_base_url)
         url = f"{base_url}/chat/completions"
+        self._logger.info("Calling OpenAI-compatible host=%s", urlparse(url).hostname)
         headers = {
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key.get_secret_value()}",

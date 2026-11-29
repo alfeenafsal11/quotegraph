@@ -75,9 +75,11 @@ class EnvConfig(BaseModel):
 class ProviderCap(BaseModel):
     """Configured rate/daily caps for a provider."""
 
-    tpd_cap: int = 200000
-    rpd_cap: int = 1000
-    tpm_cap: int = 8000
+    tpd_cap: int | None = None
+    rpd_cap: int | None = None
+    tpm_cap: int | None = None
+    daily_neurons_cap: int | None = None
+    neurons_per_call: float | None = None
 
 
 class Settings(BaseModel):

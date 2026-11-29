@@ -1,23 +1,23 @@
-# Token & Call Budget Estimate (v1.1 Reduced Scope — D-005 & MV Ladder)
+# Token & Neuron Budget Estimate (v1.3 — D-013, D-014, D-015)
 
-- **Current disk cache entries:** `141`
-- **Configured daily caps (`config/settings.yaml` `providers:`):** Groq `200,000 TPD`, Cerebras `1,000,000 TPD`, Mistral `500,000 TPD`
+- **Generator (Groq `openai/gpt-oss-120b`):** `200,000 TPD`
+- **Evaluator (Cloudflare Workers AI):** `daily_neurons_cap=TBD (fill config/settings.yaml)`, `neurons_per_call=TBD (measure in pilot)`
 
-| Stage (MV Ladder) | Calls | Avg Prompt | Avg Completion | Total Tokens | Label | Source / Basis | Days @ Groq 200K | Days @ Mistral |
-|---|---:|---:|---:|---:|---|---|---:|---:|
-| P2 `it_agency` remaining (D-005: 98 total) | 0 | 313 | 591 | 0 | measured | measured (`task-325` 5-call avg) | 0.00 | 0.00 |
-| P2 `machinery` + `events` (D-005: 196 total, low reasoning) | 196 | 313 | 250 | 110,348 | mixed | prompt measured (`task-325`), completion estimated (low reasoning) | 0.55 | 0.22 |
-| E1 Extraction MV (3 domains x 60 test) | 180 | 550 | 220 | 138,600 | estimated | estimated (prompt/schema size) | 0.69 | 0.28 |
-| E2 Retrieval (R0-R4) | 0 | 0 | 0 | 0 | exact | no LLM | 0.00 | 0.00 |
-| E3 A0 MV (3 domains x 60 test, e2e) | 120 | 900 | 300 | 144,000 | estimated | estimated (whole-request + writer) | 0.72 | 0.29 |
-| E3 A1-A4 MV (gold mode, 4 arms x 180 x 2 calls) | 1,440 | 850 | 280 | 1,627,200 | estimated | estimated (selector + writer) | 8.14 | 3.25 |
-| E3 A1-A4 MV (e2e mode, 4 arms x 180 x 2 calls) | 1,440 | 950 | 300 | 1,800,000 | estimated | estimated (selector + writer) | 9.00 | 3.60 |
-| E4 Writer faithfulness MV (3 domains x 20) | 60 | 700 | 350 | 63,000 | estimated | estimated (writer + retry) | 0.32 | 0.13 |
-| E5 Learning L0-L3 MV (2 orders x 3 domains x 120, gold-needs) | 2,880 | 750 | 250 | 2,880,000 | estimated | estimated (adjust + reflect) | 14.40 | 5.76 |
-| **TOTAL (MV)** | **6,316** | — | — | **6,763,148** | — | — | **33.82** | **13.53** |
+## Generator Budget (Groq)
+| Stage | Calls | Avg Prompt | Avg Completion | Total Tokens | Label | Days @ Groq 200K TPD |
+|---|---:|---:|---:|---:|---|---:|
+| P2 `it_agency` + `machinery` + `events` (294 renders, low reasoning) | 294 | 313 | 250 | 165,522 | mixed (prompt measured (`task-325`), completion estimated (low reasoning)) | 0.83 |
 
-## Measured Counter Sources
-- **`task-325` (`generate_requests --domain it_agency --n 5`):** `live_calls=10` (5 `json_schema` 400s + 5 `json_object` 200s), `prompt_tokens=1,565` (313/req), `completion_tokens=2,956` (591/req).
-- **`task-349` (`generate_catalogs --domain all`):** `live_calls=53`, `prompt_tokens=11,751`, `completion_tokens=32,280`.
-- **`measure_reasoning.py` (1 live `machinery` render call):** `prompt=162`, `completion=357` (`reasoning_tokens=272`, `visible=85`).
-- **15% token reserve:** keep ≥ 15% headroom for post-P10 re-runs if needed.
+## Evaluator Budget (Cloudflare Workers AI, with D-014 Cuts)
+| Experiment (MV Ladder) | Calls | Avg Prompt | Avg Completion | Total Tokens | Label | Projected Days (Cloudflare) |
+|---|---:|---:|---:|---:|---|---:|
+| D-015 Pilot (`it_agency` dev, n=10: extract + select) | 20 | 600 | 220 | 16,400 | estimated (estimated) | TBD (neurons) |
+| E1 Extraction MV (3 domains x 60 test) | 180 | 550 | 220 | 138,600 | estimated (estimated) | TBD (neurons) |
+| E2 Retrieval (R0-R4) | 0 | 0 | 0 | 0 | exact (no LLM) | 0.00 |
+| E3 A0 MV (3 domains x 60 test, e2e) | 180 | 900 | 300 | 216,000 | estimated (estimated) | TBD (neurons) |
+| E3 A1-A4 MV (gold mode: 0 LLM calls per D-014) | 0 | 0 | 0 | 0 | exact (D-014 (writer in E4 only)) | 0.00 |
+| E3 A1-A4 MV (e2e mode: shared extract + 4 arms select) | 720 | 850 | 220 | 770,400 | estimated (estimated (D-014)) | TBD (neurons) |
+| E4 Writer faithfulness MV (3 domains x 20) | 60 | 700 | 350 | 63,000 | estimated (estimated) | TBD (neurons) |
+| E5 Learning L0 MV (0 LLM calls per D-014) | 0 | 0 | 0 | 0 | exact (D-014) | 0.00 |
+| E5 Learning L2+L3 MV (2 orders x 3 domains, 1.5 calls/req) | 2,160 | 750 | 250 | 2,160,000 | estimated (estimated (D-014)) | TBD (neurons) |
+| **TOTAL EVAL (MV)** | **3,320** | — | — | **3,364,400** | — | **TBD (fill neurons in settings.yaml)** |

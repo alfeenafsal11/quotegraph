@@ -40,11 +40,6 @@ providers:
     tpd_cap: 200000
     rpd_cap: 1000
     tpm_cap: 8000
-  cerebras:
-    tpd_cap: 1000000
-    rpd_cap: 14400
-    tpm_cap: 30000
-  mistral:
-    tpd_cap: 500000
-    rpd_cap: 1000
-    tpm_cap: 500000
+  cloudflare:
+    daily_neurons_cap: null
+    neurons_per_call: null

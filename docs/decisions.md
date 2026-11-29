@@ -45,3 +45,12 @@ Log of deviations, deferrals, and clarifications from the base specification.
 
 ## D-008 (P4): Retrieval dependencies pinned
 - **Decision:** Pinned `rank-bm25==0.2.2`, `sentence-transformers==6.3.0`, and `chromadb==1.5.9` in `requirements.txt` for P4 hybrid retrieval and P6 lesson memory.
+
+## D-009 to D-015 (v1.2–v1.3 Alignment)
+- **D-009:** Render prompt specifies `deadline_days` as client's required delivery timeline (never quote-response deadline) and forbids placeholder names like `[Name]`.
+- **D-010:** Segment, loyalty, early-sign, and currency are customer-profile metadata supplied with each request, not extracted from text; E1 grades items/qty/deadline/budget only.
+- **D-011:** Gold-status audit: if >20% of non-trap gold quotes are `needs_review`, fix sampler before rendering.
+- **D-012:** Dataset stats computed from gold for all rows of all domains; rendered counts reported separately.
+- **D-013:** Cerebras dropped; all 3 domains rendered on Groq `gpt-oss-120b` with uniform `reasoning_effort="low"`, `max_completion_tokens=1200`.
+- **D-014:** Budget cuts: E3 stops after pricing (writer runs only in E4); L0 makes 0 LLM calls; adjuster skipped when no active lesson applies.
+- **D-015:** Mistral dropped; evaluation (E1, E3, E4, E5) runs on Cloudflare Workers AI (`.env.cloudflare`, OpenAI-compatible endpoint) subject to a 10-request `scripts/pilot_evaluator.py` capability pilot before E1.

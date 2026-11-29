@@ -46,19 +46,23 @@ def main() -> int:
     if args.n is not None:
         est_calls = min(est_calls, args.n * 3)
     est_tokens = est_calls * est_tok_per_call
-    tpd_cap = 200_000
-    for p_name, cap in settings.providers.items():
-        if p_name in settings.env.openai_base_url.lower() or p_name == settings.env.llm_provider:
-            tpd_cap = cap.tpd_cap
-            break
+    cf_cap = settings.providers.get("cloudflare")
+    is_cf = "cloudflare" in settings.env.openai_base_url.lower()
+    if is_cf and cf_cap and cf_cap.daily_neurons_cap and cf_cap.neurons_per_call:
+        proj_str = f"est_days_at_cap({cf_cap.daily_neurons_cap:,} neurons)={(est_calls * cf_cap.neurons_per_call) / cf_cap.daily_neurons_cap:.2f}"
+    elif is_cf:
+        proj_str = "est_days_at_cap=TBD (fill cloudflare neurons in config/settings.yaml)"
+    else:
+        groq_cap = settings.providers.get("groq")
+        tpd_cap = groq_cap.tpd_cap if groq_cap and groq_cap.tpd_cap else 200_000
+        proj_str = f"est_days_at_cap({tpd_cap:,} TPD)={est_tokens / max(1, tpd_cap):.2f}"
 
     print(
         f"[RUN {args.stage}] provider={settings.env.llm_provider} model={settings.env.llm_model} "
         f"env_file={os.getenv('LLM_ENV_FILE', '.env')}"
     )
     print(
-        f"[PROJECTION] est_calls={est_calls:,} est_tokens={est_tokens:,} "
-        f"est_days_at_cap({tpd_cap:,} TPD)={est_tokens / max(1, tpd_cap):.2f}"
+        f"[PROJECTION] est_calls={est_calls:,} est_tokens={est_tokens:,} {proj_str}"
     )
 
     cmd = [sys.executable, "-m", module_name, "--domain", args.domain]
