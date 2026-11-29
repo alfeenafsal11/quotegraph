@@ -54,3 +54,9 @@ Log of deviations, deferrals, and clarifications from the base specification.
 - **D-013:** Cerebras dropped; all 3 domains rendered on Groq `gpt-oss-120b` with uniform `reasoning_effort="low"`, `max_completion_tokens=1200`.
 - **D-014:** Budget cuts: E3 stops after pricing (writer runs only in E4); L0 makes 0 LLM calls; adjuster skipped when no active lesson applies.
 - **D-015:** Mistral dropped; evaluation (E1, E3, E4, E5) runs on Cloudflare Workers AI (`.env.cloudflare`, OpenAI-compatible endpoint) subject to a 10-request `scripts/pilot_evaluator.py` capability pilot before E1.
+
+## D-016 to D-019 (v1.4 Same-Day Completion Mode)
+- **D-016 (Template request renderer):** Added `--template-render` to `scripts/generate_requests.py` to render all 5 request styles (`clean_email`, `casual_email`, `noisy_thread`, `bullet_list`, `pdf_table` via ReportLab) deterministically in Python without LLM calls, embedding every gold item's `name` or `aliases` verbatim.
+- **D-017 (Same-day eval scope):** Keep E2 (all 3 domains, full split, 0 LLM calls) and E3 gold mode (all 3 domains, full test split, 0 LLM calls) at 100%; support `--n` cleanly in `run_experiments.py` for E1/E3 e2e (`--n 20`) and E4 (`--n 10`).
+- **D-018 (Deferred scope):** Live E5, E6, E7, `fetch_external.py`, and `docling` are deferred to future work; P6/P7/P8 remain implemented and verified via unit tests; `memory/lessons.py` stays JSON + cosine similarity.
+- **D-019 (Evaluator fallback):** If `.env.cloudflare` fails `pilot_evaluator.py`, fall back to local Ollama (`LLM_ENV_FILE=.env.ollama`) or Groq (`qwen/qwen3.8-27b`) and record the evaluator in `MANIFEST.json`.

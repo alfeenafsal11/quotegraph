@@ -123,7 +123,11 @@ def _sample_gold_selections(
                 tid = rng.choice(list(tiered_by_item))
                 tr = tiered_by_item[tid]
                 b_qty = tr.brackets[0][0]
-                selection[tid] = max(items_by_id[tid].min_qty, b_qty + rng.choice([-1, 0, 1]))
+                it_t = items_by_id[tid]
+                q_cand = max(it_t.min_qty, b_qty + rng.choice([-1, 0, 1]))
+                if it_t.max_qty is not None:
+                    q_cand = min(q_cand, it_t.max_qty)
+                selection[tid] = q_cand
         elif mode_roll == 6 and excl_pairs:
             # Force exclusion trap (10%+) -> add one more in idx%20==15 for ~15%
             a, b = rng.choice(excl_pairs)
@@ -164,6 +168,14 @@ def _sample_gold_selections(
             currency=spec.currency,
         )
         quote = price(res, ctx, spec)
+        # D-011: if non-trap quote is needs_review due to closure qty violation, clamp initial qty or log
+        if not has_excl_trap and res.violations:
+            for v in res.violations:
+                if v.item_id in selection and v.max_qty is not None and selection[v.item_id] > v.max_qty:
+                    selection[v.item_id] = v.max_qty
+            res = resolve(selection, graph)
+            quote = price(res, ctx, spec)
+
         depth = _compute_closure_depth(selection, res.final_items, res.added_because)
 
         samples.append(
@@ -179,7 +191,75 @@ def _sample_gold_selections(
                 "has_exclusion_trap": has_excl_trap,
             }
         )
+
+    # D-011: audit non-trap needs_review rate
+    non_trap = [s for s in samples if not s["has_exclusion_trap"]]
+    nr_count = sum(1 for s in non_trap if s["quote"].status == "needs_review")
+    if non_trap and (nr_count / len(non_trap)) > 0.20:
+        logger.warning(
+            "D-011 audit: %.1f%% (%d/%d) non-trap gold quotes have status=needs_review (>20%%)",
+            100.0 * nr_count / len(non_trap),
+            nr_count,
+            len(non_trap),
+        )
     return samples
+
+
+def _render_request_template(
+    domain: str,
+    style: str,
+    selection: dict[str, int],
+    ctx: OrderContext,
+    items_by_id: dict[str, Any],
+    rng: random.Random,
+) -> tuple[str, dict[str, str]]:
+    """Deterministic template renderer covering all 5 styles with verbatim mentions (D-016)."""
+    personas = ["Alex Rivera", "Priya Nair", "Jordan Chen", "Samira Patel", "Morgan Lee"]
+    sender = rng.choice(personas)
+    dl_text = (
+        f" We need delivery within {ctx.deadline_days} days."
+        if ctx.deadline_days is not None
+        else ""
+    )
+
+    mention_map: dict[str, str] = {}
+    phrases: list[str] = []
+    for iid, qty in sorted(selection.items()):
+        it = items_by_id[iid]
+        # Alternate deterministically between exact name and alias (when present)
+        use_alias = bool(it.aliases) and (rng.random() < 0.25)
+        mention_str = it.aliases[0] if use_alias else it.name
+        mention_map[iid] = mention_str
+        phrases.append(f"{qty} {it.unit} of {mention_str}")
+
+    if style == "clean_email":
+        body = (
+            f"Hello,\n\nWe are requesting a formal quotation for: {', '.join(phrases)}."
+            f"{dl_text}\n\nBest regards,\n{sender}"
+        )
+    elif style == "casual_email":
+        body = (
+            f"Hi team, could you send over pricing for {' and '.join(phrases)}? "
+            f"{dl_text.strip()} Thanks, {sender}"
+        ).strip()
+    elif style == "noisy_thread":
+        body = (
+            f"Hi, please quote the items below.{dl_text}\n\n"
+            f"Scope: {'; '.join(phrases)}.\n\n"
+            f"--- Forwarded message ---\nFrom: {sender}\n"
+            "Subject: Re: Upcoming procurement\nPlease loop in vendor ops.\n"
+            "--\nSent from mobile"
+        )
+    elif style == "bullet_list":
+        bullets = "\n".join(f"- {p}" for p in phrases)
+        body = f"Please quote the following scope:{dl_text}\n{bullets}\n\nRegards,\n{sender}"
+    else:  # pdf_table
+        body = (
+            f"Please find our RFQ line items below ({'; '.join(phrases)})."
+            f"{dl_text} Contact: {sender}."
+        )
+
+    return body, mention_map
 
 
 def _render_request_text(
@@ -317,10 +397,11 @@ def _compute_data_hash(dom_dir: Path) -> str:
 
 def generate_domain_requests(
     domain_name: str,
-    client: LLMClient,
+    client: LLMClient | None,
     seed: int,
     n_limit: int | None = None,
     splits_arg: str = "dev,test,fewshot:8",
+    template_render: bool = False,
 ) -> dict[str, Any]:
     dom_dir = Path("data/synthetic") / domain_name
     spec = load_domain(dom_dir)
@@ -361,18 +442,25 @@ def generate_domain_requests(
         if should_render:
             if split == "stream_train":
                 train_rendered += 1
-            text, rendered_mentions = _render_request_text(
-                client, domain_name, s["style"], s["selection"], s["context"], items_by_id
-            )
+            if template_render or client is None:
+                text, rendered_mentions = _render_request_template(
+                    domain_name, s["style"], s["selection"], s["context"], items_by_id, rng
+                )
+            else:
+                text, rendered_mentions = _render_request_text(
+                    client, domain_name, s["style"], s["selection"], s["context"], items_by_id
+                )
             mention_map = dict(rendered_mentions)
             if s["style"] == "pdf_table":
                 pdf_rel = f"pdf/{req_id}.pdf"
                 _render_pdf(dom_dir / pdf_rel, req_id, text, s["selection"], items_by_id)
 
         if i % 10 == 0 or i == len(samples):
+            live_c = client.counters.live_calls if client is not None else 0
+            cache_c = client.counters.cache_hits if client is not None else 0
             print(
                 f"[{domain_name}] progress {i}/{len(samples)} "
-                f"(live={client.counters.live_calls}, cache={client.counters.cache_hits})"
+                f"(live={live_c}, cache={cache_c})"
             )
 
         res = s["resolution"]
@@ -395,10 +483,17 @@ def generate_domain_requests(
             "id": req_id,
             "split": s["split"],
             "style": s["style"],
-            "generator": {
-                "provider": client.settings.env.llm_provider,
-                "model": client.settings.env.llm_model,
-            },
+            "generator": (
+                {
+                    "provider": "template",
+                    "model": "deterministic_v1.4",
+                }
+                if template_render or client is None
+                else {
+                    "provider": client.settings.env.llm_provider,
+                    "model": client.settings.env.llm_model,
+                }
+            ),
             "text": text,
             "pdf": pdf_rel,
             "context": s["context"].model_dump(mode="json"),
@@ -453,13 +548,23 @@ def generate_domain_requests(
         "bundle_or_tier": bundle_or_tier,
         "exclusion_traps": excl_traps,
         "data_hash": _compute_data_hash(dom_dir),
-        "generator": {
-            "provider": client.settings.env.llm_provider,
-            "model": client.settings.env.llm_model,
-            "max_completion_tokens": client._max_completion_tokens,
-            "reasoning_effort": client._reasoning_effort,
-            "thinking_budget": client.settings.env.llm_thinking_budget,
-        },
+        "generator": (
+            {
+                "provider": "template",
+                "model": "deterministic_v1.4",
+                "max_completion_tokens": None,
+                "reasoning_effort": None,
+                "thinking_budget": None,
+            }
+            if template_render or client is None
+            else {
+                "provider": client.settings.env.llm_provider,
+                "model": client.settings.env.llm_model,
+                "max_completion_tokens": client._max_completion_tokens,
+                "reasoning_effort": client._reasoning_effort,
+                "thinking_budget": client.settings.env.llm_thinking_budget,
+            }
+        ),
     }
     logger.info("Generated %s requests: %s", domain_name, stats)
     return stats
@@ -523,7 +628,33 @@ def _write_manifest_and_stats(all_stats: list[dict[str, Any]], settings: Any) ->
         )
     lines.extend(["", "## Style Distribution", ""])
     for s in all_stats:
-        lines.append(f"- **`{s['domain']}`:** {s['styles']}")
+        lines.append(
+            f"- **`{s['domain']}`:** rendered={s.get('rendered_requests', s['requests'])}/{s['requests']} | styles={s['styles']}"
+        )
+
+    # D-012: Cross-domain item/text overlap check
+    domain_names = sorted(merged_domains)
+    item_sets: dict[str, set[str]] = {}
+    text_sets: dict[str, set[str]] = {}
+    for d in domain_names:
+        cat_p = Path("data/synthetic") / d / "catalog.json"
+        req_p = Path("data/synthetic") / d / "requests.jsonl"
+        if cat_p.exists():
+            item_sets[d] = {it["name"].strip().lower() for it in json.loads(cat_p.read_text(encoding="utf-8"))}
+        if req_p.exists():
+            text_sets[d] = {
+                r["text"].strip().lower()
+                for r in (json.loads(ln) for ln in req_p.read_text(encoding="utf-8").splitlines() if ln.strip())
+                if r.get("text")
+            }
+
+    lines.extend(["", "## Cross-Domain Overlap (D-012)", ""])
+    for i, d1 in enumerate(domain_names):
+        for d2 in domain_names[i + 1 :]:
+            it_ov = len(item_sets.get(d1, set()) & item_sets.get(d2, set()))
+            tx_ov = len(text_sets.get(d1, set()) & text_sets.get(d2, set()))
+            lines.append(f"- `{d1}` vs `{d2}`: item_name_overlap={it_ov}, request_text_overlap={tx_ov}")
+
     Path("reports/dataset_stats.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -547,15 +678,31 @@ def main() -> int:
         default=True,
         help="Resume from disk cache (default: enabled)",
     )
+    parser.add_argument(
+        "--template-render",
+        action="store_true",
+        help="Render all 5 request styles deterministically in Python without LLM calls (D-016)",
+    )
     args = parser.parse_args()
 
-    settings = load_settings()
+    settings = load_settings(env_path=None if args.template_render else Path(".env"))
     set_seed(settings.seed)
     domains = (
         ["it_agency", "machinery", "events"]
         if args.domain == "all"
         else [args.domain]
     )
+
+    if args.template_render:
+        all_stats = [
+            generate_domain_requests(
+                d, None, settings.seed, args.n, args.splits, template_render=True
+            )
+            for d in domains
+        ]
+        _write_manifest_and_stats(all_stats, settings)
+        print("Template rendering complete (0 LLM calls).")
+        return 0
 
     # D-006: Print generator at start and guard against silent generator changes
     manifest_path = Path("data/synthetic/MANIFEST.json")
