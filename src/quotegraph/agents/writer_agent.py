@@ -93,8 +93,8 @@ def write_proposal(
         for c in clauses
     ]
     user = (
-        f"Verified Quote JSON:\n{json.dumps(quote_payload, indent=2)}\n\n"
-        f"Applicable Clauses:\n{json.dumps(clauses_payload, indent=2)}"
+        f"Verified Quote JSON:\n{json.dumps(quote_payload, separators=(',', ':'))}\n\n"
+        f"Applicable Clauses:\n{json.dumps(clauses_payload, separators=(',', ':'))}"
     )
 
     last_draft: DraftProposalText | None = None
@@ -109,7 +109,11 @@ def write_proposal(
                 "present in the Quote JSON."
             )
         draft = client.generate_json(
-            system, prompt_user, DraftProposalText, temperature=0.0
+            system,
+            prompt_user,
+            DraftProposalText,
+            temperature=0.0,
+            max_completion_tokens=1500,
         )
         combined_text = f"{draft.subject}\n{draft.email_body}\n{draft.proposal_summary}"
         violations = check_numeric_faithfulness(combined_text, quote, clauses)

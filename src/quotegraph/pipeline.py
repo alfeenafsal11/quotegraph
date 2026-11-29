@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
+import re
 from typing import Any, Callable, Literal
 
 import networkx as nx
@@ -40,6 +41,17 @@ _NAIVE_PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "naive_quote.
 class NaiveQuoteOutput(BaseModel):
     selections: list[SelectedItem] = Field(default_factory=list)
     estimated_total: str = "0.00"
+
+
+def _parse_estimated_total(raw: str) -> Decimal:
+    cleaned = str(raw).replace(",", "")
+    m = re.search(r"-?\d+(?:\.\d+)?", cleaned)
+    if not m:
+        return Decimal("0")
+    try:
+        return Decimal(m.group(0))
+    except InvalidOperation:
+        return Decimal("0")
 
 
 def run_pipeline(
@@ -94,7 +106,7 @@ def run_pipeline(
                 for s in naive_out.selections
                 if s.item_id in allowed
             }
-            est_tot = Decimal(str(naive_out.estimated_total).replace(",", ""))
+            est_tot = _parse_estimated_total(naive_out.estimated_total)
             dummy_quote = Quote(
                 currency=spec.currency,
                 lines=[

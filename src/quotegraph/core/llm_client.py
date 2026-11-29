@@ -166,6 +166,7 @@ class LLMClient:
         user: str,
         schema: type[T],
         temperature: float | None = None,
+        max_completion_tokens: int | None = None,
     ) -> T:
         """Generate and validate Pydantic-typed JSON with repair retries and caching."""
         temp = self.settings.llm.temperature if temperature is None else temperature
@@ -196,40 +197,46 @@ class LLMClient:
         max_repairs = self.settings.llm.max_repair_retries
         last_error: Exception | None = None
 
-        for attempt in range(max_repairs + 1):
-            raw_text, p_tok, c_tok = self._call_with_backoff(
-                messages=messages,
-                temperature=temp,
-                json_schema=schema_dict,
-            )
-            self.counters.prompt_tokens += p_tok
-            self.counters.completion_tokens += c_tok
+        prev_mct = self._max_completion_tokens
+        if max_completion_tokens is not None:
+            self._max_completion_tokens = max(prev_mct or 0, max_completion_tokens)
+        try:
+            for attempt in range(max_repairs + 1):
+                raw_text, p_tok, c_tok = self._call_with_backoff(
+                    messages=messages,
+                    temperature=temp,
+                    json_schema=schema_dict,
+                )
+                self.counters.prompt_tokens += p_tok
+                self.counters.completion_tokens += c_tok
 
-            cleaned = _strip_code_fences(raw_text)
-            try:
-                parsed = json.loads(cleaned)
-                validated = schema.model_validate(parsed)
-                self._write_cache(
-                    cache_key,
-                    {"data": validated.model_dump(mode="json")},
-                )
-                return validated
-            except (json.JSONDecodeError, ValidationError) as exc:
-                last_error = exc
-                if attempt >= max_repairs:
-                    break
-                self.counters.repair_retries += 1
-                messages.append({"role": "assistant", "content": raw_text})
-                messages.append(
-                    {
-                        "role": "user",
-                        "content": (
-                            "Your previous output failed JSON/schema validation with:\n"
-                            f"{exc}\n\n"
-                            "Return ONLY valid JSON matching the required schema."
-                        ),
-                    }
-                )
+                cleaned = _strip_code_fences(raw_text)
+                try:
+                    parsed = json.loads(cleaned)
+                    validated = schema.model_validate(parsed)
+                    self._write_cache(
+                        cache_key,
+                        {"data": validated.model_dump(mode="json")},
+                    )
+                    return validated
+                except (json.JSONDecodeError, ValidationError) as exc:
+                    last_error = exc
+                    if attempt >= max_repairs:
+                        break
+                    self.counters.repair_retries += 1
+                    messages.append({"role": "assistant", "content": raw_text})
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": (
+                                "Your previous output failed JSON/schema validation with:\n"
+                                f"{exc}\n\n"
+                                "Return ONLY valid JSON matching the required schema."
+                            ),
+                        }
+                    )
+        finally:
+            self._max_completion_tokens = prev_mct
 
         raise LLMResponseError(
             f"Failed to produce valid {schema.__name__} after "

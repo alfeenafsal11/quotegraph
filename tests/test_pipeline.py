@@ -114,3 +114,36 @@ def test_pipeline_e2e_a0_vs_a4() -> None:
     assert res_a4.resolution is not None
     assert res_a4.resolution.final_items == {"B1": 1, "X1": 1}
     assert str(res_a4.quote.total) == "74.00"
+
+
+def test_pipeline_a0_dirty_estimated_total_strings() -> None:
+    from decimal import Decimal
+
+    spec = load_domain(MINI_PATH)
+    graph = build_graph(spec)
+    idx = DomainIndex(spec, embedder=FakeEmbedder(), chroma_dir=None)
+    ret = Retriever(idx, reranker=FakeReranker(), dense_top_k=5, bm25_top_k=5, rrf_top_k=5)
+
+    for raw_tot, expected in [("$1,250.50 USD", Decimal("1250.50")), ("N/A", Decimal("0"))]:
+        fake = FakeLLM(
+            responses=[
+                Needs(items=[ExtractedItem(mention="Support Retainer", qty=1)]),
+                NaiveQuoteOutput(
+                    selections=[SelectedItem(need_index=0, item_id="B1", qty=1)],
+                    estimated_total=raw_tot,
+                ),
+            ]
+        )
+        res = run_pipeline(
+            parsed=parse_text("1 Support Retainer"),
+            spec=spec,
+            graph=graph,
+            retriever=ret,
+            client=fake,
+            order_ctx=OrderContext(segment="smb", deadline_days=14),
+            arm="A0",
+            seed_mode="e2e",
+            run_writer=False,
+        )
+        assert res.quote is not None
+        assert res.quote.total == expected

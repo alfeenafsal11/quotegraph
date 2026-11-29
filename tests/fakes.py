@@ -57,6 +57,7 @@ class FakeLLM:
         user: str,
         schema: type[T],
         temperature: float | None = None,
+        max_completion_tokens: int | None = None,
     ) -> T:
         self.calls.append(
             {
