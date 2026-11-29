@@ -38,3 +38,7 @@ Log of deviations, deferrals, and clarifications from the base specification.
 ## D-006 (P2): Per-process env files (`LLM_ENV_FILE`) and generator guard
 - **Context:** Shell env var leaks caused cross-provider runs.
 - **Decision:** Support `LLM_ENV_FILE` (e.g. `.env.groq`, `.env.cerebras`, `.env.mistral`), gitignore `.env.*` (included in secret scan), print generator settings at start, and refuse to run a domain whose recorded generator in `MANIFEST.json` differs unless `--allow-generator-change` is passed.
+
+## D-007 (P3): PyMuPDF default PDF backend (`use_docling=False`)
+- **Context:** Docling pulls heavy Windows/CUDA dependencies (`torch` + OCR models).
+- **Decision:** Use `pymupdf` (`fitz`) as the default PDF parser in `ingest/parser.py` with `use_docling=True` supported behind a flag when Docling is installed.

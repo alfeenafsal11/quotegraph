@@ -197,3 +197,32 @@ class Lesson(BaseModel):
     evidence_count: int = 1
     trials: int = 0
     successes: int = 0
+
+
+class ParsedDoc(BaseModel):
+    """Normalized document output from ingest/parser.py."""
+
+    text_md: str
+    tables_md: list[str] = Field(default_factory=list)
+    meta: dict[str, Any] = Field(default_factory=dict)
+
+
+class ExtractedItem(BaseModel):
+    """Single item need extracted from a client request."""
+
+    mention: str
+    qty: int | None = None
+    unit: str | None = None
+    attributes: dict[str, Any] = Field(default_factory=dict)
+
+
+class Needs(BaseModel):
+    """Structured requirements extracted from a client request."""
+
+    items: list[ExtractedItem] = Field(default_factory=list)
+    deadline_days: int | None = None
+    budget: str | None = None
+    segment_guess: str | None = None
+    special_terms: list[str] = Field(default_factory=list)
+    ambiguity_flags: list[str] = Field(default_factory=list)
+    clarifying_questions: list[str] = Field(default_factory=list)
