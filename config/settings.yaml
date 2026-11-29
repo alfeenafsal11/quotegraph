@@ -34,3 +34,17 @@ memory:
   lesson_top_k: 3
   episodes_db_path: "data/stores/episodes.sqlite"
   chroma_dir: "data/stores/chroma"
+
+providers:
+  groq:
+    tpd_cap: 200000
+    rpd_cap: 1000
+    tpm_cap: 8000
+  cerebras:
+    tpd_cap: 1000000
+    rpd_cap: 14400
+    tpm_cap: 30000
+  mistral:
+    tpd_cap: 500000
+    rpd_cap: 1000
+    tpm_cap: 500000

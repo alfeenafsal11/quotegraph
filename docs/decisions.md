@@ -26,3 +26,15 @@ Log of deviations, deferrals, and clarifications from the base specification.
   - `surcharge_total = quantize((subtotal - order_discount_total) * rush_pct / 100)`. Allocate to lines in cents by largest remainder (ties by `item_id`).
   - `line_net = line - alloc_discount + alloc_surcharge`. `tax_line = quantize(line_net * rate / 100)`. All totals are sums of the rounded lines.
 - All money is `Decimal`, never `float`; JSON stores money as strings.
+
+## D-004 (P2): Gemini free tier dropped for bulk generation
+- **Context:** Gemini `gemini-3.6-flash` / `gemini-3.8-flash` exhibited a free request quota of 20, 18–77 s per trivial call, HTTP 503s, and timeouts (`scripts/diag_gemini.py`).
+- **Decision:** Drop Gemini for bulk generation/experiments; keep the adapter as "verified once".
+
+## D-005 (P2): Scoped request rendering (`--splits dev,test,fewshot:8`)
+- **Context:** Full 450-request rendering exceeds free-tier daily token caps, and E5 runs in gold-needs mode without reading `stream_train` text.
+- **Decision:** Default `--splits dev,test,fewshot:8` renders `dev` (30), `test` (60), and 8 `stream_train` few-shot rows per domain (~98/domain). Unrendered `stream_train` rows keep `gold` and `context` with `text: null`; validators check verbatim mentions only where `text` is non-null. Existing cached `it_agency` renders are preserved.
+
+## D-006 (P2): Per-process env files (`LLM_ENV_FILE`) and generator guard
+- **Context:** Shell env var leaks caused cross-provider runs.
+- **Decision:** Support `LLM_ENV_FILE` (e.g. `.env.groq`, `.env.cerebras`, `.env.mistral`), gitignore `.env.*` (included in secret scan), print generator settings at start, and refuse to run a domain whose recorded generator in `MANIFEST.json` differs unless `--allow-generator-change` is passed.

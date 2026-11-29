@@ -1,20 +1,23 @@
-# Token & Call Budget Estimate
+# Token & Call Budget Estimate (v1.1 Reduced Scope — D-005 & MV Ladder)
 
-- **Current disk cache entries:** `136`
-- **Groq `openai/gpt-oss-120b` caps:** `200,000 TPD`, `1,000 RPD`, `8,000 TPM`
+- **Current disk cache entries:** `141`
+- **Configured daily caps (`config/settings.yaml` `providers:`):** Groq `200,000 TPD`, Cerebras `1,000,000 TPD`, Mistral `500,000 TPD`
 
-| Stage | Calls | Avg Prompt | Avg Completion | Total Tokens | Source | Days @ 200k TPD |
-|---|---:|---:|---:|---:|---|---:|
-| P2 remaining (`it_agency` unrestricted) | 44 | 313 | 591 | 39,776 | measured | 0.20 |
-| P2 remaining (`machinery` + `events`, low reasoning) | 300 | 313 | 250 | 168,900 | estimated (low reasoning) | 0.84 |
-| E1 Extraction (3 domains x 90 dev+test) | 270 | 550 | 220 | 207,900 | estimated | 1.04 |
-| E3 A0 (3 domains x 90, e2e) | 180 | 900 | 300 | 216,000 | estimated | 1.08 |
-| E3 A1-A4 (gold mode, 4 arms x 270 x 2 calls) | 2,160 | 850 | 280 | 2,440,800 | estimated | 12.20 |
-| E3 A1-A4 (e2e mode, 4 arms x 270 x 2 calls) | 2,160 | 950 | 300 | 2,700,000 | estimated | 13.50 |
-| E4 Writer + faithfulness (included in E3; +20% retry) | 108 | 700 | 350 | 113,400 | estimated | 0.57 |
-| E5 Learning L0-L3 (3 orders x 3 domains x 120, gold-needs) | 4,320 | 750 | 250 | 4,320,000 | estimated | 21.60 |
-| **TOTAL** | **9,542** | — | — | **10,206,776** | — | **51.03** |
+| Stage (MV Ladder) | Calls | Avg Prompt | Avg Completion | Total Tokens | Label | Source / Basis | Days @ Groq 200K | Days @ Mistral |
+|---|---:|---:|---:|---:|---|---|---:|---:|
+| P2 `it_agency` remaining (D-005: 98 total) | 0 | 313 | 591 | 0 | measured | measured (`task-325` 5-call avg) | 0.00 | 0.00 |
+| P2 `machinery` + `events` (D-005: 196 total, low reasoning) | 196 | 313 | 250 | 110,348 | mixed | prompt measured (`task-325`), completion estimated (low reasoning) | 0.55 | 0.22 |
+| E1 Extraction MV (3 domains x 60 test) | 180 | 550 | 220 | 138,600 | estimated | estimated (prompt/schema size) | 0.69 | 0.28 |
+| E2 Retrieval (R0-R4) | 0 | 0 | 0 | 0 | exact | no LLM | 0.00 | 0.00 |
+| E3 A0 MV (3 domains x 60 test, e2e) | 120 | 900 | 300 | 144,000 | estimated | estimated (whole-request + writer) | 0.72 | 0.29 |
+| E3 A1-A4 MV (gold mode, 4 arms x 180 x 2 calls) | 1,440 | 850 | 280 | 1,627,200 | estimated | estimated (selector + writer) | 8.14 | 3.25 |
+| E3 A1-A4 MV (e2e mode, 4 arms x 180 x 2 calls) | 1,440 | 950 | 300 | 1,800,000 | estimated | estimated (selector + writer) | 9.00 | 3.60 |
+| E4 Writer faithfulness MV (3 domains x 20) | 60 | 700 | 350 | 63,000 | estimated | estimated (writer + retry) | 0.32 | 0.13 |
+| E5 Learning L0-L3 MV (2 orders x 3 domains x 120, gold-needs) | 2,880 | 750 | 250 | 2,880,000 | estimated | estimated (adjust + reflect) | 14.40 | 5.76 |
+| **TOTAL (MV)** | **6,316** | — | — | **6,763,148** | — | — | **33.82** | **13.53** |
 
-## Notes
-- Measured baselines: P2 catalog batch (`53` calls: `11,751` prompt, `32,280` completion); P2 request render (`5` calls: `1,565` prompt, `2,956` completion; single-call breakdown: `162` prompt, `357` completion = `272` reasoning + `85` visible).
-- Using `--n 30` dev subsets first and `reasoning_effort='low'` reduces E1/E3/E5 consumption substantially.
+## Measured Counter Sources
+- **`task-325` (`generate_requests --domain it_agency --n 5`):** `live_calls=10` (5 `json_schema` 400s + 5 `json_object` 200s), `prompt_tokens=1,565` (313/req), `completion_tokens=2,956` (591/req).
+- **`task-349` (`generate_catalogs --domain all`):** `live_calls=53`, `prompt_tokens=11,751`, `completion_tokens=32,280`.
+- **`measure_reasoning.py` (1 live `machinery` render call):** `prompt=162`, `completion=357` (`reasoning_tokens=272`, `visible=85`).
+- **15% token reserve:** keep ≥ 15% headroom for post-P10 re-runs if needed.

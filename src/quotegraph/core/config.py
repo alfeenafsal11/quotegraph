@@ -69,6 +69,15 @@ class EnvConfig(BaseModel):
     openai_api_key: SecretStr | None = None
     openai_base_url: str = "https://api.openai.com/v1"
     ollama_base_url: str = "http://localhost:11434"
+    llm_thinking_budget: int | None = None
+
+
+class ProviderCap(BaseModel):
+    """Configured rate/daily caps for a provider."""
+
+    tpd_cap: int = 200000
+    rpd_cap: int = 1000
+    tpm_cap: int = 8000
 
 
 class Settings(BaseModel):
@@ -79,6 +88,7 @@ class Settings(BaseModel):
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
     pricing: PricingConfig = Field(default_factory=PricingConfig)
     memory: MemoryConfig = Field(default_factory=MemoryConfig)
+    providers: dict[str, ProviderCap] = Field(default_factory=dict)
     env: EnvConfig = Field(default_factory=EnvConfig)
 
 
@@ -92,8 +102,14 @@ def load_settings(
     config_path: Path | str = Path("config/settings.yaml"),
     env_path: Path | str | None = Path(".env"),
 ) -> Settings:
-    """Load YAML settings and overlay .env provider/secret variables."""
-    if env_path is not None and Path(env_path).exists():
+    """Load YAML settings and overlay LLM_ENV_FILE (or .env) variables."""
+    env_file_override = os.getenv("LLM_ENV_FILE")
+    if env_file_override:
+        p_override = Path(env_file_override.strip())
+        if not p_override.exists():
+            raise FileNotFoundError(f"LLM_ENV_FILE not found: {p_override}")
+        load_dotenv(dotenv_path=p_override, override=True)
+    elif env_path is not None and Path(env_path).exists():
         load_dotenv(dotenv_path=Path(env_path), override=False)
 
     yaml_data: dict = {}
@@ -104,6 +120,13 @@ def load_settings(
             if isinstance(loaded, dict):
                 yaml_data = loaded
 
+    timeout_env = os.getenv("LLM_TIMEOUT_S")
+    if timeout_env is not None and timeout_env.strip() != "":
+        yaml_data.setdefault("llm", {})["timeout_seconds"] = float(timeout_env.strip())
+
+    tb_env = os.getenv("LLM_THINKING_BUDGET")
+    thinking_budget = int(tb_env.strip()) if tb_env is not None and tb_env.strip() != "" else None
+
     env_cfg = EnvConfig(
         llm_provider=os.getenv("LLM_PROVIDER", "gemini").strip(),  # type: ignore[arg-type]
         llm_model=os.getenv("LLM_MODEL", "gemini-2.5-flash").strip(),
@@ -113,6 +136,7 @@ def load_settings(
             "OPENAI_BASE_URL", "https://api.openai.com/v1"
         ).strip(),
         ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").strip(),
+        llm_thinking_budget=thinking_budget,
     )
 
     return Settings(**yaml_data, env=env_cfg)

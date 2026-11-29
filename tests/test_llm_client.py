@@ -138,6 +138,23 @@ def test_cache_hit_miss_and_key_dimensions(tmp_path: Path) -> None:
     assert res3 == OtherSchema(item="widget", qty=3)
     assert client.counters.live_calls == 2
 
+    # Different provider misses cache
+    s_oai = _make_settings(tmp_path, provider="openai_compatible", model="gemini-2.5-flash")
+    c_oai = LLMClient(
+        s_oai,
+        transport=httpx.MockTransport(
+            lambda req: httpx.Response(
+                200,
+                json={
+                    "choices": [{"message": {"content": '{"item": "widget", "qty": 3}'}}],
+                    "usage": {"prompt_tokens": 5, "completion_tokens": 5},
+                },
+            )
+        ),
+    )
+    c_oai.generate_json("sys", "usr", SampleSchema)
+    assert c_oai.counters.live_calls == 1
+
     # Different temperature misses cache
     client.generate_json("sys", "usr", SampleSchema, temperature=0.2)
     assert client.counters.live_calls == 3
@@ -386,3 +403,72 @@ def test_finish_reason_length_raises_and_never_caches(tmp_path: Path) -> None:
     with pytest.raises(LLMResponseError, match="finish_reason=length"):
         client.generate_json("s", "u", SampleSchema)
     assert list((tmp_path / "llm_cache").glob("*.json")) == []
+
+
+def test_llm_timeout_s_env_override_and_log(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    import logging
+
+    monkeypatch.setenv("LLM_TIMEOUT_S", "120")
+    cfg = load_settings(config_path=Path("config/settings.yaml"), env_path=None)
+    assert cfg.llm.timeout_seconds == 120.0
+
+    with caplog.at_level(logging.INFO):
+        client = LLMClient(
+            cfg,
+            transport=httpx.MockTransport(lambda req: _gemini_ok('{"item": "t", "qty": 1}')),
+        )
+    assert client._http.timeout.read == 120.0
+    assert "timeout=120.0s" in caplog.text
+
+
+def test_gemini_thinking_budget_sent_and_in_cache_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen_bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_bodies.append(json.loads(request.content.decode("utf-8")))
+        return _gemini_ok('{"item": "g", "qty": 1}')
+
+    s1 = _make_settings(tmp_path, provider="gemini", model="gemini-3.6-flash")
+    s1.env.llm_thinking_budget = 0
+    c1 = LLMClient(s1, transport=httpx.MockTransport(handler))
+    res1 = c1.generate_json("sys", "usr", SampleSchema)
+    assert res1 == SampleSchema(item="g", qty=1)
+    assert seen_bodies[0]["generationConfig"]["thinkingConfig"] == {"thinkingBudget": 0}
+
+    # Changing thinking_budget must miss cache
+    s2 = _make_settings(tmp_path, provider="gemini", model="gemini-3.6-flash")
+    s2.env.llm_thinking_budget = 128
+    c2 = LLMClient(s2, transport=httpx.MockTransport(handler))
+    c2.generate_json("sys", "usr", SampleSchema)
+    assert len(seen_bodies) == 2
+    assert seen_bodies[1]["generationConfig"]["thinkingConfig"] == {"thinkingBudget": 128}
+
+
+def test_llm_env_file_override_and_daily_quota_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from quotegraph.core.llm_client import DailyQuotaExhaustedError
+
+    env_f = tmp_path / ".env.cerebras"
+    env_f.write_text(
+        "LLM_PROVIDER=openai_compatible\nLLM_MODEL=gpt-oss-120b\nOPENAI_BASE_URL=https://api.cerebras.ai/v1\nOPENAI_API_KEY=sk-test-123\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("LLM_ENV_FILE", str(env_f))
+    cfg = load_settings(config_path=Path("config/settings.yaml"), env_path=None)
+    assert cfg.env.llm_model == "gpt-oss-120b"
+    assert cfg.env.openai_base_url == "https://api.cerebras.ai/v1"
+
+    def handler_tpd(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            429,
+            text='{"error":{"message":"Rate limit reached on tokens per day (TPD): Limit 200000"}}',
+        )
+
+    client = LLMClient(cfg, transport=httpx.MockTransport(handler_tpd))
+    with pytest.raises(DailyQuotaExhaustedError):
+        client.generate_json("s", "u", SampleSchema)

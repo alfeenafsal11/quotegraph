@@ -67,17 +67,26 @@ def test_domain_catalog_and_requests_valid(domain: str) -> None:
     assert bundle_or_tier / len(records) >= 0.15
     assert excl_traps / len(records) >= 0.10
 
-    # Verbatim mentions, PDFs, and exact gold quote recomputation
+    # D-005: dev (30) + test (60) fully rendered; stream_train >= 8 rendered few-shot rows
+    dev_rendered = [r for r in records if r["split"] == "dev" and r["text"] is not None]
+    test_rendered = [r for r in records if r["split"] == "test" and r["text"] is not None]
+    train_rendered = [r for r in records if r["split"] == "stream_train" and r["text"] is not None]
+    assert len(dev_rendered) == 30
+    assert len(test_rendered) == 60
+    assert len(train_rendered) >= 8
+
+    # Verbatim mentions (where text exists), PDFs, and exact gold quote recomputation
     for rec in records:
         text = rec["text"]
-        for g_item in rec["gold"]["items"]:
-            assert g_item["mention"] in text, (
-                f"{rec['id']}: mention {g_item['mention']!r} not verbatim in text"
-            )
-        if rec["style"] == "pdf_table":
-            assert rec["pdf"] is not None
-            pdf_file = dom_dir / rec["pdf"]
-            assert pdf_file.exists() and pdf_file.stat().st_size > 0
+        if text is not None:
+            for g_item in rec["gold"]["items"]:
+                assert g_item["mention"] is not None and g_item["mention"] in text, (
+                    f"{rec['id']}: mention {g_item['mention']!r} not verbatim in text"
+                )
+            if rec["style"] == "pdf_table":
+                assert rec["pdf"] is not None
+                pdf_file = dom_dir / rec["pdf"]
+                assert pdf_file.exists() and pdf_file.stat().st_size > 0
 
         sel = {g["item_id"]: g["qty"] for g in rec["gold"]["items"]}
         re_res = resolve(sel, graph)

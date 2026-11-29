@@ -27,6 +27,10 @@ class LLMResponseError(RuntimeError):
     """Raised when the LLM fails to produce valid output after retries."""
 
 
+class DailyQuotaExhaustedError(LLMResponseError):
+    """Raised when a daily token/request cap (TPD/RPD) is exhausted."""
+
+
 class LLMCounters(BaseModel):
     """Per-client call, cache, retry, and token counters."""
 
@@ -69,6 +73,13 @@ class LLMClient:
             transport=transport,
         )
         self._json_schema_unsupported: set[tuple[str, str]] = set()
+        self._logger.info(
+            "LLMClient initialized: provider=%s model=%s timeout=%.1fs thinking_budget=%s",
+            settings.env.llm_provider,
+            settings.env.llm_model,
+            settings.llm.timeout_seconds,
+            settings.env.llm_thinking_budget,
+        )
 
     def close(self) -> None:
         """Close the underlying HTTP client."""
@@ -98,16 +109,17 @@ class LLMClient:
     ) -> str:
         """Generate plain text with disk caching and rate-limit backoff."""
         temp = self.settings.llm.temperature if temperature is None else temperature
-        cache_key = stable_hash(
-            {
-                "kind": "text",
-                "provider": self.settings.env.llm_provider,
-                "model": self.settings.env.llm_model,
-                "system": system,
-                "user": user,
-                "temperature": temp,
-            }
-        )
+        text_cache_payload: dict[str, Any] = {
+            "kind": "text",
+            "provider": self.settings.env.llm_provider,
+            "model": self.settings.env.llm_model,
+            "system": system,
+            "user": user,
+            "temperature": temp,
+        }
+        if self.settings.env.llm_thinking_budget is not None:
+            text_cache_payload["thinking_budget"] = self.settings.env.llm_thinking_budget
+        cache_key = stable_hash(text_cache_payload)
         cached = self._read_cache(cache_key)
         if cached is not None and "text" in cached:
             self.counters.cache_hits += 1
@@ -148,6 +160,8 @@ class LLMClient:
         }
         if self._reasoning_effort is not None:
             cache_payload["reasoning_effort"] = self._reasoning_effort
+        if self.settings.env.llm_thinking_budget is not None:
+            cache_payload["thinking_budget"] = self.settings.env.llm_thinking_budget
         cache_key = stable_hash(cache_payload)
         cached = self._read_cache(cache_key)
         if cached is not None and "data" in cached:
@@ -271,8 +285,22 @@ class LLMClient:
                         )
                         if self._on_rate_limit is not None:
                             self._on_rate_limit(limit_type, wait_s, exc.response.text[:300])
+                        if limit_type in {"TPD", "RPD"}:
+                            raise DailyQuotaExhaustedError(
+                                f"Daily cap {limit_type} exhausted (wait={wait_s:.1f}s): {exc.response.text[:300]}"
+                            ) from exc
+                    elif status == 503 or "UNAVAILABLE" in exc.response.text.upper():
+                        self._logger.warning(
+                            "503/UNAVAILABLE transient error; backing off %.2fs", wait_s
+                        )
                     self._sleep(wait_s)
                     continue
+                if status == 429:
+                    body_up = exc.response.text.upper()
+                    if "TPD" in body_up or "RPD" in body_up:
+                        raise DailyQuotaExhaustedError(
+                            f"Daily cap exhausted: {exc.response.text[:300]}"
+                        ) from exc
                 raise LLMResponseError(
                     f"Provider HTTP error {status}: {exc.response.text[:300]}"
                 ) from exc
@@ -335,6 +363,10 @@ class LLMClient:
             if m["role"] != "system"
         ]
         gen_cfg: dict[str, Any] = {"temperature": temperature}
+        if self.settings.env.llm_thinking_budget is not None:
+            gen_cfg["thinkingConfig"] = {
+                "thinkingBudget": self.settings.env.llm_thinking_budget
+            }
         if json_schema is not None:
             gen_cfg["responseMimeType"] = "application/json"
             gen_cfg["responseJsonSchema"] = json_schema

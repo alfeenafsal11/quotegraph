@@ -1,8 +1,7 @@
-"""Estimate LLM call counts and token budget against provider daily caps."""
+"""Estimate LLM call counts and token budget under v1.1 reduced scope (D-005 & MV ladder)."""
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -10,62 +9,65 @@ _SRC = Path(__file__).resolve().parents[1] / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
+from quotegraph.core.config import load_settings
+
 
 def main() -> int:
+    settings = load_settings(env_path=None)
     cache_files = list(Path("data/stores/llm_cache").glob("*.json"))
     cached_count = len(cache_files)
 
-    # Measured baselines from P2 runs on openai/gpt-oss-120b
-    # Render (unrestricted): 1565 prompt / 2956 completion across 5 calls -> 313p / 591c
-    # Render (measured 1-call reasoning breakdown): 162p / 357c (272 reasoning, 85 visible)
-    # Catalog batch (measured 53 calls): 11751p / 32280c -> 222p / 609c
-    rem_it = max(0, 150 - max(0, cached_count - 30))
-    rem_p2_calls = rem_it + 150 + 150
+    # Under D-005: 98 renders/domain (30 dev + 60 test + 8 fewshot)
+    # Approx 102 cached it_agency entries already exist (30 catalog + ~72+ renders)
+    rem_it = max(0, 98 - max(0, cached_count - 30))
 
+    # MV ladder + reduced scope rows
     rows = [
-        ("P2 remaining (`it_agency` unrestricted)", rem_it, 313, 591, "measured"),
-        ("P2 remaining (`machinery` + `events`, low reasoning)", 300, 313, 250, "estimated (low reasoning)"),
-        ("E1 Extraction (3 domains x 90 dev+test)", 270, 550, 220, "estimated"),
-        ("E3 A0 (3 domains x 90, e2e)", 180, 900, 300, "estimated"),
-        ("E3 A1-A4 (gold mode, 4 arms x 270 x 2 calls)", 2160, 850, 280, "estimated"),
-        ("E3 A1-A4 (e2e mode, 4 arms x 270 x 2 calls)", 2160, 950, 300, "estimated"),
-        ("E4 Writer + faithfulness (included in E3; +20% retry)", 108, 700, 350, "estimated"),
-        ("E5 Learning L0-L3 (3 orders x 3 domains x 120, gold-needs)", 4320, 750, 250, "estimated"),
+        ("P2 `it_agency` remaining (D-005: 98 total)", rem_it, 313, 591, "measured (`task-325` 5-call avg)", "measured"),
+        ("P2 `machinery` + `events` (D-005: 196 total, low reasoning)", 196, 313, 250, "prompt measured (`task-325`), completion estimated (low reasoning)", "mixed"),
+        ("E1 Extraction MV (3 domains x 60 test)", 180, 550, 220, "estimated (prompt/schema size)", "estimated"),
+        ("E2 Retrieval (R0-R4)", 0, 0, 0, "no LLM", "exact"),
+        ("E3 A0 MV (3 domains x 60 test, e2e)", 120, 900, 300, "estimated (whole-request + writer)", "estimated"),
+        ("E3 A1-A4 MV (gold mode, 4 arms x 180 x 2 calls)", 1440, 850, 280, "estimated (selector + writer)", "estimated"),
+        ("E3 A1-A4 MV (e2e mode, 4 arms x 180 x 2 calls)", 1440, 950, 300, "estimated (selector + writer)", "estimated"),
+        ("E4 Writer faithfulness MV (3 domains x 20)", 60, 700, 350, "estimated (writer + retry)", "estimated"),
+        ("E5 Learning L0-L3 MV (2 orders x 3 domains x 120, gold-needs)", 2880, 750, 250, "estimated (adjust + reflect)", "estimated"),
     ]
 
-    tpd_cap = 200_000
-    rpd_cap = 1_000
+    groq_tpd = settings.providers.get("groq").tpd_cap if "groq" in settings.providers else 200_000
+    cer_tpd = settings.providers.get("cerebras").tpd_cap if "cerebras" in settings.providers else 1_000_000
+    mis_tpd = settings.providers.get("mistral").tpd_cap if "mistral" in settings.providers else 500_000
 
     md_lines = [
-        "# Token & Call Budget Estimate",
+        "# Token & Call Budget Estimate (v1.1 Reduced Scope — D-005 & MV Ladder)",
         "",
         f"- **Current disk cache entries:** `{cached_count}`",
-        f"- **Groq `openai/gpt-oss-120b` caps:** `{tpd_cap:,} TPD`, `{rpd_cap:,} RPD`, `8,000 TPM`",
+        f"- **Configured daily caps (`config/settings.yaml` `providers:`):** Groq `{groq_tpd:,} TPD`, Cerebras `{cer_tpd:,} TPD`, Mistral `{mis_tpd:,} TPD`",
         "",
-        "| Stage | Calls | Avg Prompt | Avg Completion | Total Tokens | Source | Days @ 200k TPD |",
-        "|---|---:|---:|---:|---:|---|---:|",
+        "| Stage (MV Ladder) | Calls | Avg Prompt | Avg Completion | Total Tokens | Label | Source / Basis | Days @ Groq 200K | Days @ Mistral |",
+        "|---|---:|---:|---:|---:|---|---|---:|---:|",
     ]
     total_calls = 0
     total_tokens = 0
-    for name, calls, avg_p, avg_c, src in rows:
+    for name, calls, avg_p, avg_c, basis, label in rows:
         tot = calls * (avg_p + avg_c)
         total_calls += calls
         total_tokens += tot
-        days = tot / tpd_cap
         md_lines.append(
-            f"| {name} | {calls:,} | {avg_p:,} | {avg_c:,} | {tot:,} | {src} | {days:.2f} |"
+            f"| {name} | {calls:,} | {avg_p:,} | {avg_c:,} | {tot:,} | {label} | {basis} | {tot / groq_tpd:.2f} | {tot / mis_tpd:.2f} |"
         )
 
     md_lines.append(
-        f"| **TOTAL** | **{total_calls:,}** | — | — | **{total_tokens:,}** | — | **{total_tokens / tpd_cap:.2f}** |"
+        f"| **TOTAL (MV)** | **{total_calls:,}** | — | — | **{total_tokens:,}** | — | — | **{total_tokens / groq_tpd:.2f}** | **{total_tokens / mis_tpd:.2f}** |"
     )
     md_lines.extend(
         [
             "",
-            "## Notes",
-            "- Measured baselines: P2 catalog batch (`53` calls: `11,751` prompt, `32,280` completion); "
-            "P2 request render (`5` calls: `1,565` prompt, `2,956` completion; single-call breakdown: `162` prompt, `357` completion = `272` reasoning + `85` visible).",
-            "- Using `--n 30` dev subsets first and `reasoning_effort='low'` reduces E1/E3/E5 consumption substantially.",
+            "## Measured Counter Sources",
+            "- **`task-325` (`generate_requests --domain it_agency --n 5`):** `live_calls=10` (5 `json_schema` 400s + 5 `json_object` 200s), `prompt_tokens=1,565` (313/req), `completion_tokens=2,956` (591/req).",
+            "- **`task-349` (`generate_catalogs --domain all`):** `live_calls=53`, `prompt_tokens=11,751`, `completion_tokens=32,280`.",
+            "- **`measure_reasoning.py` (1 live `machinery` render call):** `prompt=162`, `completion=357` (`reasoning_tokens=272`, `visible=85`).",
+            "- **15% token reserve:** keep ≥ 15% headroom for post-P10 re-runs if needed.",
         ]
     )
 

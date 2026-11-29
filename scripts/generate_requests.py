@@ -23,7 +23,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from quotegraph.core.config import load_settings
-from quotegraph.core.llm_client import LLMClient
+from quotegraph.core.llm_client import DailyQuotaExhaustedError, LLMClient
 from quotegraph.core.schema import DomainSpec, OrderContext
 from quotegraph.core.util import get_logger, set_seed, stable_hash
 from quotegraph.kg.builder import build_graph, load_domain, validate_graph
@@ -293,11 +293,32 @@ def _render_pdf(
     doc.build(story)
 
 
+def _parse_splits_arg(splits_arg: str) -> tuple[bool, bool, int]:
+    parts = [p.strip() for p in splits_arg.split(",") if p.strip()]
+    render_dev = "dev" in parts or "all" in parts
+    render_test = "test" in parts or "all" in parts
+    fewshot_n = 60 if "all" in parts or "stream_train" in parts else 0
+    for p in parts:
+        if p.startswith("fewshot:"):
+            fewshot_n = int(p.split(":", 1)[1])
+    return render_dev, render_test, fewshot_n
+
+
+def _compute_data_hash(dom_dir: Path) -> str:
+    payload = {}
+    for fname in ("catalog.json", "relations.json", "rules.json", "clauses.json", "requests.jsonl"):
+        fpath = dom_dir / fname
+        if fpath.exists():
+            payload[fname] = stable_hash(fpath.read_text(encoding="utf-8"))
+    return stable_hash(payload)
+
+
 def generate_domain_requests(
     domain_name: str,
     client: LLMClient,
     seed: int,
     n_limit: int | None = None,
+    splits_arg: str = "dev,test,fewshot:8",
 ) -> dict[str, Any]:
     dom_dir = Path("data/synthetic") / domain_name
     spec = load_domain(dom_dir)
@@ -316,23 +337,41 @@ def generate_domain_requests(
     items_by_id = {it.id: it for it in spec.items}
     samples = _sample_gold_selections(spec, graph, domain_cfg, rng, total_n)
 
+    render_dev, render_test, fewshot_n = _parse_splits_arg(splits_arg)
+    train_rendered = 0
     out_path = dom_dir / "requests.jsonl"
+    tmp_path = dom_dir / "requests.jsonl.tmp"
     records: list[dict[str, Any]] = []
 
     for i, s in enumerate(samples, start=1):
         req_id = f"{prefix}-R-{s['idx']:04d}"
-        text, mention_map = _render_request_text(
-            client, domain_name, s["style"], s["selection"], s["context"], items_by_id
+        split = s["split"]
+        should_render = (
+            (split == "dev" and render_dev)
+            or (split == "test" and render_test)
+            or (split == "stream_train" and train_rendered < fewshot_n)
         )
+
+        text: str | None = None
+        mention_map: dict[str, str | None] = {iid: None for iid in s["selection"]}
+        pdf_rel: str | None = None
+
+        if should_render:
+            if split == "stream_train":
+                train_rendered += 1
+            text, rendered_mentions = _render_request_text(
+                client, domain_name, s["style"], s["selection"], s["context"], items_by_id
+            )
+            mention_map = dict(rendered_mentions)
+            if s["style"] == "pdf_table":
+                pdf_rel = f"pdf/{req_id}.pdf"
+                _render_pdf(dom_dir / pdf_rel, req_id, text, s["selection"], items_by_id)
+
         if i % 10 == 0 or i == len(samples):
             print(
                 f"[{domain_name}] progress {i}/{len(samples)} "
                 f"(live={client.counters.live_calls}, cache={client.counters.cache_hits})"
             )
-        pdf_rel: str | None = None
-        if s["style"] == "pdf_table":
-            pdf_rel = f"pdf/{req_id}.pdf"
-            _render_pdf(dom_dir / pdf_rel, req_id, text, s["selection"], items_by_id)
 
         res = s["resolution"]
         quote = s["quote"]
@@ -372,9 +411,12 @@ def generate_domain_requests(
         }
         records.append(rec)
 
-    with out_path.open("w", encoding="utf-8") as fh:
+    with tmp_path.open("w", encoding="utf-8") as fh:
         for rec in records:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    tmp_path.replace(out_path)
+
+    rendered_count = sum(1 for r in records if r["text"] is not None)
 
     # Compute stats
     depth_ge2 = sum(1 for r in records if r["gold"]["depth"] >= 2)
@@ -401,16 +443,20 @@ def generate_domain_requests(
         "tiered_items": len(spec.tier_rules),
         "clauses": len(spec.clauses),
         "requests": len(records),
+        "rendered_requests": rendered_count,
+        "splits_arg": splits_arg,
         "splits": split_counts,
         "styles": style_counts,
         "depth_ge2": depth_ge2,
         "bundle_or_tier": bundle_or_tier,
         "exclusion_traps": excl_traps,
+        "data_hash": _compute_data_hash(dom_dir),
         "generator": {
             "provider": client.settings.env.llm_provider,
             "model": client.settings.env.llm_model,
             "max_completion_tokens": client._max_completion_tokens,
             "reasoning_effort": client._reasoning_effort,
+            "thinking_budget": client.settings.env.llm_thinking_budget,
         },
     }
     logger.info("Generated %s requests: %s", domain_name, stats)
@@ -418,21 +464,39 @@ def generate_domain_requests(
 
 
 def _write_manifest_and_stats(all_stats: list[dict[str, Any]], settings: Any) -> None:
+    manifest_path = Path("data/synthetic/MANIFEST.json")
+    existing_domains: dict[str, Any] = {}
+    if manifest_path.exists():
+        try:
+            existing_domains = json.loads(manifest_path.read_text(encoding="utf-8")).get(
+                "domains", {}
+            )
+        except Exception:
+            existing_domains = {}
+
+    merged_domains = dict(existing_domains)
+    for s in all_stats:
+        merged_domains[s["domain"]] = s
+
     cfg_hashes = {
         d: stable_hash((Path("config/domains") / f"{d}.yaml").read_text(encoding="utf-8"))
-        for d in [s["domain"] for s in all_stats]
+        for d in sorted(merged_domains)
+        if (Path("config/domains") / f"{d}.yaml").exists()
     }
     manifest = {
         "provider": settings.env.llm_provider,
         "model": settings.env.llm_model,
         "seed": settings.seed,
-        "config_hash": stable_hash({"settings": settings.model_dump(mode="json", exclude={"env"}), "domains": cfg_hashes}),
+        "config_hash": stable_hash(
+            {
+                "settings": settings.model_dump(mode="json", exclude={"env"}),
+                "domains": cfg_hashes,
+            }
+        ),
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "domains": {s["domain"]: s for s in all_stats},
+        "domains": merged_domains,
     }
-    Path("data/synthetic/MANIFEST.json").write_text(
-        json.dumps(manifest, indent=2), encoding="utf-8"
-    )
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     lines = [
         "# QuoteGraph-Bench Dataset Statistics",
@@ -466,6 +530,16 @@ def main() -> int:
     parser.add_argument("--domain", default="all", help="Domain name or 'all'")
     parser.add_argument("--n", type=int, default=None, help="Limit requests per domain")
     parser.add_argument(
+        "--splits",
+        default="dev,test,fewshot:8",
+        help="Comma-separated splits to render (default: dev,test,fewshot:8)",
+    )
+    parser.add_argument(
+        "--allow-generator-change",
+        action="store_true",
+        help="Allow running even if MANIFEST records a different generator for a domain",
+    )
+    parser.add_argument(
         "--resume",
         action="store_true",
         default=True,
@@ -481,6 +555,32 @@ def main() -> int:
         else [args.domain]
     )
 
+    # D-006: Print generator at start and guard against silent generator changes
+    manifest_path = Path("data/synthetic/MANIFEST.json")
+    recorded_domains: dict[str, Any] = {}
+    if manifest_path.exists():
+        try:
+            recorded_domains = json.loads(manifest_path.read_text(encoding="utf-8")).get(
+                "domains", {}
+            )
+        except Exception:
+            recorded_domains = {}
+
+    for d in domains:
+        rec_gen = recorded_domains.get(d, {}).get("generator")
+        if rec_gen and not args.allow_generator_change:
+            if (
+                rec_gen.get("provider") != settings.env.llm_provider
+                or rec_gen.get("model") != settings.env.llm_model
+            ):
+                print(
+                    f"ERROR (D-006 generator guard): {d} was generated with "
+                    f"{rec_gen.get('provider')}/{rec_gen.get('model')}, current is "
+                    f"{settings.env.llm_provider}/{settings.env.llm_model}. "
+                    "Pass --allow-generator-change to override."
+                )
+                return 2
+
     def _on_rate_limit(limit_type: str, wait_s: float, body_snip: str) -> None:
         print(f"[429 {limit_type}] wait={wait_s:.2f}s | {body_snip[:160]}")
 
@@ -493,6 +593,12 @@ def main() -> int:
             if d != "it_agency" and "gpt-oss" in settings.env.llm_model.lower()
             else None
         )
+        print(
+            f"[START] domain={d} provider={settings.env.llm_provider} "
+            f"model={settings.env.llm_model} reasoning_effort={effort} "
+            f"thinking_budget={settings.env.llm_thinking_budget} "
+            f"max_completion_tokens=1200 splits={args.splits}"
+        )
         client = LLMClient(
             settings,
             max_completion_tokens=1200,
@@ -500,8 +606,13 @@ def main() -> int:
             on_rate_limit=_on_rate_limit,
         )
         try:
-            all_stats.append(generate_domain_requests(d, client, settings.seed, args.n))
+            all_stats.append(
+                generate_domain_requests(d, client, settings.seed, args.n, args.splits)
+            )
             total_counters[d] = client.counters.model_dump()
+        except DailyQuotaExhaustedError as exc:
+            print(f"[EXIT 75] Daily quota exhausted on {d}: {exc}")
+            return 75
         finally:
             client.close()
 
