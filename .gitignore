@@ -21,3 +21,4 @@ data/stores/
 # OS / IDE
 .DS_Store
 Thumbs.db
+*.lnk
