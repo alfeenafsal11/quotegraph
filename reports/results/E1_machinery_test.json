@@ -1,0 +1,37 @@
+{
+  "domain": "machinery",
+  "split": "test",
+  "n": 20,
+  "item_precision": 0.96,
+  "item_recall": 0.5106,
+  "item_f1": 0.6667,
+  "qty_exact_match": 0.9167,
+  "deadline_em": 1.0,
+  "by_style": {
+    "bullet_list": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1
+    },
+    "clean_email": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 4
+    },
+    "pdf_table": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 7
+    },
+    "casual_email": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 3
+    },
+    "noisy_thread": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 8
+    }
+  }
+}

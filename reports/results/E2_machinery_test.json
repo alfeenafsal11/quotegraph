@@ -1,0 +1,56 @@
+{
+  "domain": "machinery",
+  "split": "test",
+  "arms": {
+    "R0": {
+      "queries": 146,
+      "recall@1": 0.9932,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9966,
+      "ndcg@10": 0.9975,
+      "hard_neg_confusion": 0.0
+    },
+    "R1": {
+      "queries": 146,
+      "recall@1": 0.9658,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9829,
+      "ndcg@10": 0.9874,
+      "hard_neg_confusion": 0.0205
+    },
+    "R2": {
+      "queries": 146,
+      "recall@1": 0.9932,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9966,
+      "ndcg@10": 0.9975,
+      "hard_neg_confusion": 0.0068
+    },
+    "R3": {
+      "queries": 146,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "hard_neg_confusion": 0.0
+    },
+    "R4": {
+      "queries": 146,
+      "recall@1": 0.9932,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9966,
+      "ndcg@10": 0.9975,
+      "hard_neg_confusion": 0.0068
+    }
+  }
+}

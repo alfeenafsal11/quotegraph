@@ -1,0 +1,37 @@
+{
+  "domain": "it_agency",
+  "split": "test",
+  "n": 20,
+  "item_precision": 0.9318,
+  "item_recall": 0.8913,
+  "item_f1": 0.9111,
+  "qty_exact_match": 0.9268,
+  "deadline_em": 1.0,
+  "by_style": {
+    "pdf_table": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 3
+    },
+    "clean_email": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "bullet_list": {
+      "tp": 13,
+      "fp": 2,
+      "fn": 2
+    },
+    "casual_email": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0
+    },
+    "noisy_thread": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    }
+  }
+}

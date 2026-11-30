@@ -1,0 +1,29 @@
+{
+  "it_agency": {
+    "domain": "it_agency",
+    "split": "test",
+    "n": 10,
+    "violation_rate_before": 0.9,
+    "violation_rate_after": 0.7,
+    "clause_citation_validity": 1.0,
+    "section_coverage": 0.8
+  },
+  "machinery": {
+    "domain": "machinery",
+    "split": "test",
+    "n": 10,
+    "violation_rate_before": 0.8,
+    "violation_rate_after": 0.7,
+    "clause_citation_validity": 1.0,
+    "section_coverage": 0.5
+  },
+  "events": {
+    "domain": "events",
+    "split": "test",
+    "n": 10,
+    "violation_rate_before": 0.4,
+    "violation_rate_after": 0.4,
+    "clause_citation_validity": 1.0,
+    "section_coverage": 0.8
+  }
+}

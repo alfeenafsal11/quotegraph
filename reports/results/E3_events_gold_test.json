@@ -1,0 +1,55 @@
+{
+  "domain": "events",
+  "split": "test",
+  "seed_mode": "gold",
+  "arms": {
+    "A1": {
+      "n": 60,
+      "dep_recall": 0.0138,
+      "dep_recall_by_depth": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0217
+      },
+      "silent_excl_violations": 11,
+      "total_em": 0.25,
+      "mape": 0.3716
+    },
+    "A2": {
+      "n": 60,
+      "dep_recall": 0.0138,
+      "dep_recall_by_depth": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0217
+      },
+      "silent_excl_violations": 11,
+      "total_em": 0.25,
+      "mape": 0.3716
+    },
+    "A3": {
+      "n": 60,
+      "dep_recall": 0.0138,
+      "dep_recall_by_depth": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0217
+      },
+      "silent_excl_violations": 11,
+      "total_em": 0.25,
+      "mape": 0.3716
+    },
+    "A4": {
+      "n": 60,
+      "dep_recall": 1.0,
+      "dep_recall_by_depth": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "silent_excl_violations": 0,
+      "total_em": 1.0,
+      "mape": 0.0
+    }
+  }
+}

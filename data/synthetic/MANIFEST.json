@@ -1,0 +1,114 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "seed": 42,
+  "config_hash": "1ee66348b26b891ea733498aa8c3074cc9e9f3a9e33e811f63385fdeb05f85c4",
+  "generated_at": "2026-11-29T06:54:05.411033+00:00",
+  "domains": {
+    "it_agency": {
+      "domain": "it_agency",
+      "items": 100,
+      "requires": 40,
+      "excludes_pairs": 14,
+      "bundles": 9,
+      "tiered_items": 40,
+      "clauses": 12,
+      "requests": 150,
+      "rendered_requests": 98,
+      "splits_arg": "dev,test,fewshot:8",
+      "splits": {
+        "stream_train": 60,
+        "dev": 30,
+        "test": 60
+      },
+      "styles": {
+        "clean_email": 30,
+        "casual_email": 30,
+        "noisy_thread": 30,
+        "bullet_list": 30,
+        "pdf_table": 30
+      },
+      "depth_ge2": 79,
+      "bundle_or_tier": 59,
+      "exclusion_traps": 23,
+      "data_hash": "2844a278d1d0fec545497686ccae44ba8bc60b8cc109c31a42544d1425c26919",
+      "generator": {
+        "provider": "template",
+        "model": "deterministic_v1.4",
+        "max_completion_tokens": null,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      }
+    },
+    "machinery": {
+      "domain": "machinery",
+      "items": 100,
+      "requires": 40,
+      "excludes_pairs": 14,
+      "bundles": 9,
+      "tiered_items": 40,
+      "clauses": 12,
+      "requests": 150,
+      "rendered_requests": 98,
+      "splits_arg": "dev,test,fewshot:8",
+      "splits": {
+        "stream_train": 60,
+        "dev": 30,
+        "test": 60
+      },
+      "styles": {
+        "clean_email": 30,
+        "casual_email": 30,
+        "noisy_thread": 30,
+        "bullet_list": 30,
+        "pdf_table": 30
+      },
+      "depth_ge2": 88,
+      "bundle_or_tier": 73,
+      "exclusion_traps": 24,
+      "data_hash": "dedd6c6ae4269f4dcf2fa1fde42cb73d8b201457e5e430128cfe116e1393f0f6",
+      "generator": {
+        "provider": "template",
+        "model": "deterministic_v1.4",
+        "max_completion_tokens": null,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      }
+    },
+    "events": {
+      "domain": "events",
+      "items": 100,
+      "requires": 40,
+      "excludes_pairs": 14,
+      "bundles": 9,
+      "tiered_items": 40,
+      "clauses": 12,
+      "requests": 150,
+      "rendered_requests": 98,
+      "splits_arg": "dev,test,fewshot:8",
+      "splits": {
+        "stream_train": 60,
+        "dev": 30,
+        "test": 60
+      },
+      "styles": {
+        "clean_email": 30,
+        "casual_email": 30,
+        "noisy_thread": 30,
+        "bullet_list": 30,
+        "pdf_table": 30
+      },
+      "depth_ge2": 90,
+      "bundle_or_tier": 76,
+      "exclusion_traps": 25,
+      "data_hash": "d73381c420d1bebd7d38cae84dd5d9a9015300f7efe5745fee370895d5b61860",
+      "generator": {
+        "provider": "template",
+        "model": "deterministic_v1.4",
+        "max_completion_tokens": null,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      }
+    }
+  }
+}

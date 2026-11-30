@@ -1,0 +1,56 @@
+{
+  "domain": "it_agency",
+  "split": "test",
+  "arms": {
+    "R0": {
+      "queries": 141,
+      "recall@1": 0.9787,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9894,
+      "ndcg@10": 0.9921,
+      "hard_neg_confusion": 0.0
+    },
+    "R1": {
+      "queries": 141,
+      "recall@1": 0.8936,
+      "recall@3": 0.9504,
+      "recall@5": 0.9645,
+      "recall@10": 0.9645,
+      "mrr": 0.9255,
+      "ndcg@10": 0.9355,
+      "hard_neg_confusion": 0.0426
+    },
+    "R2": {
+      "queries": 141,
+      "recall@1": 0.9716,
+      "recall@3": 0.9929,
+      "recall@5": 0.9929,
+      "recall@10": 0.9929,
+      "mrr": 0.9811,
+      "ndcg@10": 0.9841,
+      "hard_neg_confusion": 0.0
+    },
+    "R3": {
+      "queries": 141,
+      "recall@1": 0.9858,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9929,
+      "ndcg@10": 0.9948,
+      "hard_neg_confusion": 0.0
+    },
+    "R4": {
+      "queries": 141,
+      "recall@1": 0.9929,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9965,
+      "ndcg@10": 0.9974,
+      "hard_neg_confusion": 0.0
+    }
+  }
+}

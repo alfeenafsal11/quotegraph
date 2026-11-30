@@ -73,7 +73,7 @@ All LLM outputs are cached; commit the generated data files so the benchmark is 
 | Bundles | 8–10 |
 | Tiered items | ~40% |
 | Clauses | 10–15 |
-| Requests | 150 = **60 stream-train / 30 dev / 60 test** |
+| Requests | 150 = **60 stream-train / 30 dev / 60 test**; rendered text for dev, test and 8 few-shot train rows (≈ 98 per domain) |
 | Request depth | ≥ 30% need closure depth ≥ 2 |
 | Bundle/tier boundary | ≥ 15% |
 | Exclusion traps | ≥ 10% |
@@ -82,7 +82,7 @@ All LLM outputs are cached; commit the generated data files so the benchmark is 
 ### 2.5 Split usage
 | Split | Used for |
 |---|---|
-| stream-train (60) | Few-shot examples for extraction; sequential stream for the learning loop (E5) |
+| stream-train (60) | Sequential stream for the learning loop (E5, **gold-needs mode: no request text is read**); 8 rows per domain are rendered as few-shot examples for extraction, the other 52 keep gold and context with `text = null` (D-005) |
 | dev (30) | Prompt and hyperparameter tuning only |
 | test (60) | Final reported numbers; never used for tuning; frozen memory evaluation in E5 |
 
@@ -173,7 +173,8 @@ git clone https://github.com/kushalchawla/CaSiNo data\external\casino
 ## 7. Readiness Checklist
 - [ ] Domain YAMLs written and reviewed
 - [ ] Catalogs generated, validators green, structure targets met
-- [ ] Requests generated, mentions verbatim, splits fixed, PDFs rendered
+- [ ] Requests generated for dev, test and 8 few-shot train rows (D-005), mentions verbatim, splits fixed, PDFs rendered
+- [ ] `MANIFEST.json` records generator provider, model, reasoning effort and settings per domain; data hash frozen before experiments
 - [ ] `sim/` files generated and excluded from runtime access (leakage test green)
 - [ ] 20 requests per domain spot-checked by a human
 - [ ] Enron boilerplate sample extracted (optional but recommended)
