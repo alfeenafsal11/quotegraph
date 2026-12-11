@@ -2,6 +2,7 @@
 
 A constraint-aware GraphRAG and deterministic pricing system for human-in-the-loop (HITL) commercial quotation. QuoteGraph transforms unstructured client requests (`.txt`, `.eml`, `.pdf`) into constraint-verified, `Decimal`-exact quotes and client-ready PDF proposals across multi-hop catalog dependencies, mutual exclusions, tiered pricing, and margin/tax rules.
 
+**Live WebApp:** https://quotegraph.streamlit.app/
 ---
 
 ## Architecture & Actions Implemented
